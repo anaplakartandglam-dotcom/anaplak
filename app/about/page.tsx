@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import Image from "next/image"
-import Script from "next/script"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import PageHeader from "@/components/page-header"
@@ -74,7 +73,7 @@ export default function AboutPage() {
     return (
         <>
             {/* SEO schema */}
-            <Script
+            <script
                 id="about-page-schema"
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
@@ -87,9 +86,9 @@ export default function AboutPage() {
                         "mainEntity": {
                             "@type": "BeautySalon",
                             "name": "Anaplak Art And Glam Salon",
-                            "foundingDate": "2020",
+                            "foundingDate": businessInfo.foundingDate,
                             "slogan": "Transform Your Look with Expert Care",
-                            "award": "Best Salon in Maduravoyal 2026"
+                            "@id": `${businessInfo.url}/#salon`
                         },
                         "breadcrumb": {
                             "@type": "BreadcrumbList",
@@ -113,7 +112,7 @@ export default function AboutPage() {
             />
 
             {/* FAQ Schema */}
-            <Script
+            <script
                 id="faq-schema"
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{

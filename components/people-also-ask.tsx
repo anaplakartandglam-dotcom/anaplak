@@ -1,11 +1,10 @@
-import Script from "next/script"
 import { HOMEPAGE_FAQS } from "@/data/paaData"
 import { businessInfo } from "@/data/businessInfo"
 
 export default function PeopleAlsoAsk() {
   return (
     <section className="py-24 bg-[#0F0F0F]">
-      <Script
+      <script
         id="homepage-faq-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{

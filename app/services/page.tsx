@@ -4,7 +4,6 @@ import { useEffect, useState } from "react"
 import { Sparkles, Scissors, Palette, Heart, Crown } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
-import Script from "next/script"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import PageHeader from "@/components/page-header"
@@ -78,7 +77,7 @@ export default function ServicesSection() {
 
   return (
     <>
-      <Script
+      <script
         id="services-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -92,9 +91,13 @@ export default function ServicesSection() {
               "@type": "Service",
               "position": index + 1,
               "name": service.title,
-              "provider": { "@type": "BeautySalon", "name": businessInfo.name },
+              "provider": {
+                "@type": "BeautySalon",
+                "name": businessInfo.legalName,
+                "@id": `${businessInfo.url}/#salon`,
+              },
               "serviceType": service.category,
-              "areaServed": "Chennai",
+              "areaServed": businessInfo.areaServed.map((name) => ({ "@type": "Place", name })),
               "url": `${businessInfo.url}/services/${service.slug}`,
               "description": service.description,
             })),
@@ -102,7 +105,7 @@ export default function ServicesSection() {
         }}
       />
 
-      <Script
+      <script
         id="services-breadcrumb"
         type="application/ld+json"
         dangerouslySetInnerHTML={{

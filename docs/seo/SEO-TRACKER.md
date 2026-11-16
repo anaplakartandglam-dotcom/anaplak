@@ -116,6 +116,7 @@ Priority order: S8 → S3 → S2 → S5 → S7 → S9 → S4 → S6 → S1.
 | T29 | SEO-name the five bridal blog covers | 🟡 | Albin | S | Deploy | Not committed/released | User-supplied images renamed to `*-2026.webp` to bust the Next image cache; fixed missing “s” in the South Indian filename; all five are distinct real images |
 | T30 | Centralise NAP + socials in `data/businessInfo.ts` | 🟡 | Albin | S | Deploy | Not committed/released | Full legal name, street address order, Maps profile URL, areaServed, Google rating/review count and socials now read from one config; hard-coded phone/address/social strings removed; build + typecheck + check:seo pass |
 | T31 | 301 `www` → non-www, one canonical host | 🟡 | Albin | S | Deploy | Not committed/released | `next.config.mjs` host-based 301 preserves path + query; nginx snippet in `docs/nginx-redirect.md`; all canonicals and internal links are already non-www; local curl returns `301` → `https://anaplakartandglamsalon.com/about` |
+| T32 | Server-render all JSON-LD + enrich BeautySalon | 🟡 | Albin | M | Deploy | Not committed/released | New `components/json-ld.tsx`; all `next/script` schema replaced with plain `<script>`; BeautySalon uses legal GBP name, `#salon` @id, logo, hasMap, socials, areaServed, OfferCatalog; service schema provider → `#salon`; fake `award` removed; local raw HTML shows 4 tags on `/` and 6 on a service page; zero `aggregateRating` |
 
 ---
 
@@ -316,3 +317,4 @@ real process + timings · aftercare · 8–10 FAQs + FAQPage schema · trust box
 | 2026-10-30 | C15 | update | Dates set in order: trial 26 Oct, HD vs airbrush 27, oily skin 28, dusky skin 29, South Indian 30 |
 | 2026-11-16 | T30 | ⬜ → 🟡 | NAP/socials centralised in `data/businessInfo.ts`; schema uses legal GBP name; build, `tsc --noEmit` and `check:seo` pass. Note: `npm run lint` cannot run because `eslint` is not installed in this repo |
 | 2026-11-16 | T31 | ⬜ → 🟡 | Host-based 301 added for `www` (path + query preserved) plus nginx snippet; local `curl -I -H "Host: www…"` returns `301 location: https://anaplakartandglamsalon.com/about`; no `www` internal links or canonicals remain |
+| 2026-11-16 | T32 | ⬜ → 🟡 | JSON-LD moved from `next/script` to server-rendered tags; BeautySalon name = "Anaplak Art And Glam Salon", @id `#salon`, hasMap, socials, areaServed; removed unsupported `award`; build + typecheck pass; raw HTML verified |

@@ -4,7 +4,6 @@ import { useState } from "react"
 import { Phone, MapPin, Clock, Star, Sparkles, Scissors, Palette, Heart, ArrowRight, CheckCircle, ChevronRight } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
-import Script from "next/script"
 import dynamic from "next/dynamic"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
@@ -67,7 +66,7 @@ export default function BestSalonPage() {
 
     return (
         <>
-            <Script id="best-salon-schema" type="application/ld+json" dangerouslySetInnerHTML={{
+            <script id="best-salon-schema" type="application/ld+json" dangerouslySetInnerHTML={{
                 __html: JSON.stringify({
                     "@context": "https://schema.org",
                     "@type": "WebPage",

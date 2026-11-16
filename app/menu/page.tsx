@@ -1,6 +1,5 @@
 "use client"
 
-import Script from "next/script"
 import Image from "next/image"
 import Link from "next/link"
 import Header from "@/components/header"
@@ -326,7 +325,7 @@ export default function PricingPage() {
 
     return (
         <>
-            <Script
+            <script
                 id="pricing-page-schema"
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{

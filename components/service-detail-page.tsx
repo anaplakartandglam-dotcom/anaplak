@@ -1,10 +1,10 @@
 import { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
-import Script from "next/script"
 import { MapPin } from "lucide-react"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
+import JsonLd from "@/components/json-ld"
 import { getRelatedServices, getServiceBySlug, ServicePageData } from "@/data/serviceData"
 import { businessInfo, mapsEmbedSrc, whatsappDeepLink } from "@/data/businessInfo"
 import { PAA_BY_SERVICE } from "@/data/paaData"
@@ -90,6 +90,7 @@ export default function ServiceDetailPage({ data, customSection }: { data: Servi
     const serviceSchema = {
         "@context": "https://schema.org",
         "@type": "Service",
+        "@id": `${serviceUrl}#service`,
         name: data.title,
         description: data.description,
         serviceType: data.category,
@@ -97,13 +98,13 @@ export default function ServiceDetailPage({ data, customSection }: { data: Servi
         image: `${businessInfo.url}${data.image}`,
         provider: {
             "@type": "BeautySalon",
-            name: businessInfo.name,
+            name: businessInfo.legalName,
             url: businessInfo.url,
             telephone: businessInfo.phone.primary,
             image: `${businessInfo.url}/images/brand/anaplak-art-and-glam-logo.webp`,
-            "@id": `${businessInfo.url}#organization`,
+            "@id": `${businessInfo.url}/#salon`,
         },
-        areaServed: { "@type": "City", name: "Chennai" },
+        areaServed: businessInfo.areaServed.map((name) => ({ "@type": "Place", name })),
         brand: { "@type": "Brand", name: businessInfo.name },
         ...(priceDigits ? {
             offers: {
@@ -147,9 +148,9 @@ export default function ServiceDetailPage({ data, customSection }: { data: Servi
 
     return (
         <main className="min-h-screen bg-black">
-            <Script id={`service-schema-${data.slug}`} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
-            <Script id={`service-faq-${data.slug}`} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-            <Script id={`service-breadcrumb-${data.slug}`} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+            <JsonLd id={`service-schema-${data.slug}`} data={serviceSchema} />
+            <JsonLd id={`service-faq-${data.slug}`} data={faqSchema} />
+            <JsonLd id={`service-breadcrumb-${data.slug}`} data={breadcrumbSchema} />
             <Header />
 
             {/* Hero */}

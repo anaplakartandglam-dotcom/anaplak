@@ -1,13 +1,18 @@
-import Script from 'next/script'
-import { businessInfo } from '@/data/businessInfo'
+import JsonLd from "@/components/json-ld"
+import { businessInfo } from "@/data/businessInfo"
 
 export default function StructuredData() {
+    const logoUrl = `${businessInfo.url}/images/brand/anaplak-art-and-glam-logo.webp`
+
     const localBusinessSchema = {
         "@context": "https://schema.org",
         "@type": "BeautySalon",
-        "name": businessInfo.name,
-        "image": `${businessInfo.url}/images/brand/anaplak-art-and-glam-logo.webp`,
-        "@id": businessInfo.url,
+        "@id": `${businessInfo.url}/#salon`,
+        "name": businessInfo.legalName,
+        "alternateName": businessInfo.name,
+        "description": businessInfo.description,
+        "image": logoUrl,
+        "logo": logoUrl,
         "url": businessInfo.url,
         "telephone": businessInfo.phone.primary,
         "priceRange": "$$",
@@ -32,7 +37,12 @@ export default function StructuredData() {
                 "closes": businessInfo.hours.closes
             }
         ],
-        "sameAs": businessInfo.sameAs,
+        "hasMap": businessInfo.maps.profileUrl,
+        "sameAs": [businessInfo.maps.profileUrl, ...businessInfo.sameAs],
+        "areaServed": businessInfo.areaServed.map((name) => ({
+            "@type": "Place",
+            "name": name
+        })),
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
             "name": "Beauty Services",
@@ -81,14 +91,14 @@ export default function StructuredData() {
         }
     }
 
-    // Organization Schema for better brand recognition
     const organizationSchema = {
         "@context": "https://schema.org",
         "@type": "Organization",
-        "name": businessInfo.name,
-        "alternateName": businessInfo.alternateName,
+        "@id": `${businessInfo.url}/#organization`,
+        "name": businessInfo.legalName,
+        "alternateName": businessInfo.name,
         "url": businessInfo.url,
-        "logo": `${businessInfo.url}/images/brand/anaplak-art-and-glam-logo.webp`,
+        "logo": logoUrl,
         "description": businessInfo.description,
         "email": businessInfo.email,
         "contactPoint": {
@@ -98,41 +108,23 @@ export default function StructuredData() {
             "areaServed": "IN",
             "availableLanguage": ["English", "Tamil", "Hindi"]
         },
-        "sameAs": businessInfo.sameAs
+        "sameAs": [businessInfo.maps.profileUrl, ...businessInfo.sameAs]
     }
 
-    // WebSite Schema
     const websiteSchema = {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": businessInfo.name,
-        "alternateName": businessInfo.alternateName,
+        "@id": `${businessInfo.url}/#website`,
+        "name": businessInfo.legalName,
+        "alternateName": businessInfo.name,
         "url": businessInfo.url
     }
 
     return (
         <>
-            <Script
-                id="local-business-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify(localBusinessSchema)
-                }}
-            />
-            <Script
-                id="organization-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify(organizationSchema)
-                }}
-            />
-            <Script
-                id="website-schema"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify(websiteSchema)
-                }}
-            />
+            <JsonLd id="local-business-schema" data={localBusinessSchema} />
+            <JsonLd id="organization-schema" data={organizationSchema} />
+            <JsonLd id="website-schema" data={websiteSchema} />
         </>
     )
 }

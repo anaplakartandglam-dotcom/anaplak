@@ -1,6 +1,5 @@
 "use client"
 
-import Script from "next/script"
 import Image from "next/image"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
@@ -11,7 +10,7 @@ import { businessInfo, whatsappDeepLink } from "@/data/businessInfo"
 export default function KalpanaPage() {
     return (
         <>
-            <Script
+            <script
                 id="kalpana-profile-schema"
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
@@ -27,8 +26,9 @@ export default function KalpanaPage() {
                             "jobTitle": "Founder",
                             "worksFor": {
                                 "@type": "BeautySalon",
-                                "name": "Anaplak Art And Glam Salon",
-                                "url": "https://anaplakartandglamsalon.com"
+                                "@id": `${businessInfo.url}/#salon`,
+                                "name": businessInfo.legalName,
+                                "url": businessInfo.url
                             },
                             "sameAs": [
                                 "https://www.instagram.com/_kalpana_makeover_?igsh=Zm05dXBrbmt1NDEy",

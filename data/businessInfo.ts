@@ -4,7 +4,6 @@ export const businessInfo = {
   alternateName: "Anaplak Art And Glam Salon",
   url: "https://anaplakartandglamsalon.com",
   foundingDate: "2020",
-  award: "Best Salon in Maduravoyal 2026",
   description:
     "Premium hair salon and bridal makeup studio in Chennai, Maduravoyal offering expert hair styling, colouring, keratin treatments, facials, nail care and luxury beauty services.",
   email: "anaplakartandglamsalon@gmail.com",
