@@ -96,6 +96,11 @@ export default function BestSalonPage() {
                                     From precision haircuts and keratin treatments to bridal makeup and facials, we deliver the best salon
                                     experience trusted by 1000+ clients across Chennai.
                                 </p>
+                                <p className="text-gray-400 text-base leading-relaxed mb-2">
+                                    We are a unisex salon in Chennai, so men and women can book haircuts, colour,
+                                    grooming and bridal beauty in the same place. Clients searching for a beauty parlour
+                                    in Chennai usually find us through Google reviews and word of mouth.
+                                </p>
                                 <p className="text-gray-400 text-base leading-relaxed mb-6">
                                     We are the best beauty salon in Chennai, a top rated parlour for hair styling, colour, smoothening,
                                     bridal makeup, skincare and nail art. Located in MMDA Colony, we serve Koyambedu, Mogappair,

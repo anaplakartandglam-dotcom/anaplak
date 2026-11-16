@@ -8,15 +8,15 @@ import CTASection from '@/components/ui/CTASection'
 import PeopleAlsoAsk from '@/components/people-also-ask'
 
 export const metadata: Metadata = {
-  title: "Anaplak Art & Glam — Best Salon in Chennai, Maduravoyal",
-  description: "Hair, skin, nail and bridal services at Anaplak Art & Glam, Maduravoyal, Chennai. 1000+ happy clients. Open daily 10AM–9PM. Book your appointment.",
+  title: "Salon & Bridal Makeup in Maduravoyal, Chennai | Anaplak",
+  description: "Hair, skin, nail & bridal makeup at Anaplak Art And Glam Salon, Maduravoyal, Chennai. Rated 4.8 on Google. Open daily 10AM–9PM. Book now.",
   openGraph: {
     type: 'website',
     locale: 'en_IN',
     url: 'https://anaplakartandglamsalon.com',
     siteName: 'Anaplak Art & Glam',
-    title: "Anaplak Art & Glam — Best Salon in Chennai, Maduravoyal",
-    description: 'Hair, skin, nail and bridal services at Anaplak Art & Glam, Maduravoyal, Chennai. 1000+ happy clients. Open daily 10AM–9PM. Book your appointment.',
+    title: "Salon & Bridal Makeup in Maduravoyal, Chennai | Anaplak",
+    description: 'Hair, skin, nail & bridal makeup at Anaplak Art And Glam Salon, Maduravoyal, Chennai. Rated 4.8 on Google. Open daily 10AM–9PM. Book now.',
     images: [
       {
         url: '/images/brand/anaplak-art-and-glam-logo.webp',
@@ -28,8 +28,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Anaplak Art & Glam — Best Salon in Chennai, Maduravoyal",
-    description: 'Hair, skin, nail and bridal services at Anaplak Art & Glam, Maduravoyal, Chennai. 1000+ happy clients. Open daily 10AM–9PM. Book your appointment.',
+    title: "Salon & Bridal Makeup in Maduravoyal, Chennai | Anaplak",
+    description: 'Hair, skin, nail & bridal makeup at Anaplak Art And Glam Salon, Maduravoyal, Chennai. Rated 4.8 on Google. Open daily 10AM–9PM. Book now.',
     images: ['/images/brand/anaplak-art-and-glam-logo.webp'],
   },
   alternates: {
