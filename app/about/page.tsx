@@ -207,6 +207,8 @@ export default function AboutPage() {
                                         alt="Professional Hair Styling"
                                         width={900}
                                         height={1100}
+                                        sizes="(max-width: 1024px) 100vw, 50vw"
+                                        priority
                                         className="w-full h-[650px] md:h-[780px] object-cover object-top rounded-xl"
                                     />
                                 </div>

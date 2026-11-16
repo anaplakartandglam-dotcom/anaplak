@@ -6,7 +6,6 @@ import { MapPin, Phone } from "lucide-react"
 import { businessInfo, whatsappDeepLink } from "@/data/businessInfo"
 import { servicePages } from "@/data/serviceData"
 import TrackLink from "@/components/track-link"
-import PreferredSourceButton from "@/components/preferred-source-button"
 
 export default function Footer() {
   const words = ["Hair", "Style", "Makeup"]
@@ -267,11 +266,6 @@ export default function Footer() {
             </a>
           </li>
         </ul>
-      </div>
-
-      {/* PREFERRED SOURCE */}
-      <div className="max-w-[1350px] mx-auto px-6 lg:px-10 mt-10 flex justify-center">
-        <PreferredSourceButton />
       </div>
 
       {/* COPYRIGHT */}

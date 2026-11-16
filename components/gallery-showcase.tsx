@@ -44,6 +44,9 @@ const galleryImages: GalleryImage[] = [
 
 export default function GalleryShowcase() {
     const [selectedImage, setSelectedImage] = useState<number | null>(null);
+    const [visibleCount, setVisibleCount] = useState(12);
+
+    const visibleImages = galleryImages.slice(0, visibleCount);
 
     const openLightbox = (index: number) => {
         setSelectedImage(index);
@@ -94,11 +97,11 @@ export default function GalleryShowcase() {
                     className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
                 >
                     <AnimatePresence mode="popLayout">
-                        {galleryImages.map((image, index) => (
+                        {visibleImages.map((image, index) => (
                             <motion.div
                                 key={image.src}
                                 layout
-                                initial={{ opacity: 0, scale: 0.8 }}
+                                initial={index === 0 ? false : { opacity: 0, scale: 0.8 }}
                                 animate={{ opacity: 1, scale: 1 }}
                                 exit={{ opacity: 0, scale: 0.8 }}
                                 transition={{ duration: 0.4 }}
@@ -109,9 +112,11 @@ export default function GalleryShowcase() {
                                     src={image.src}
                                     alt={image.alt}
                                     fill
-                                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                                    quality={65}
                                     className="object-cover transition-transform duration-500 group-hover:scale-110"
-                                    loading="lazy"
+                                    priority={index === 0}
+                                    loading={index === 0 ? undefined : "lazy"}
                                     placeholder="blur"
                                     blurDataURL="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI2Y4ZjlmYSIvPjwvc3ZnPg=="
                                 />
@@ -128,6 +133,17 @@ export default function GalleryShowcase() {
                         ))}
                     </AnimatePresence>
                 </motion.div>
+
+                {visibleCount < galleryImages.length && (
+                    <div className="text-center mt-10">
+                        <button
+                            onClick={() => setVisibleCount((count) => count + 12)}
+                            className="px-8 py-4 bg-[#53675C] text-white font-semibold uppercase tracking-wider text-sm hover:brightness-110 transition"
+                        >
+                            Show more photos
+                        </button>
+                    </div>
+                )}
             </section>
 
             {/* Lightbox */}
@@ -195,7 +211,7 @@ export default function GalleryShowcase() {
                                     fill
                                     sizes="100vw"
                                     className="object-contain"
-                                    priority
+                                    loading="eager"
                                 />
                             </motion.div>
                         </div>

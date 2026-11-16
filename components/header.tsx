@@ -75,14 +75,14 @@ export default function Header() {
           {/* Social Icons */}
           <div className="flex items-center gap-4 md:gap-6 text-white">
             <a href={businessInfo.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram">
-              <Image src="/images/brand/instagram-icon.webp" alt="Instagram" width={18} height={18} className="w-[18px] h-[18px]" priority />
+              <Image src="/images/brand/instagram-icon.webp" alt="Instagram" width={18} height={18} className="w-[18px] h-[18px]" />
             </a>
             <a href={businessInfo.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Follow us on Facebook">
-              <Image src="/images/brand/facebook-icon.webp" alt="Facebook" width={18} height={18} className="w-[18px] h-[18px]" priority />
+              <Image src="/images/brand/facebook-icon.webp" alt="Facebook" width={18} height={18} className="w-[18px] h-[18px]" />
             </a>
             {/* WhatsApp icon intentionally hidden in the top bar */}
             <a href={businessInfo.socials.youtube} target="_blank" rel="noopener noreferrer" aria-label="Subscribe to our YouTube channel">
-              <Image src="/images/brand/youtube-icon.webp" alt="YouTube" width={18} height={18} className="w-[18px] h-[18px]" priority />
+              <Image src="/images/brand/youtube-icon.webp" alt="YouTube" width={18} height={18} className="w-[18px] h-[18px]" />
             </a>
           </div>
         </div>

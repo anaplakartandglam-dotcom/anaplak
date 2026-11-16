@@ -13,7 +13,6 @@ import { extractFAQs, generateBlogSchema, generateFAQSchema } from "@/lib/blogSc
 import { businessInfo, whatsappDeepLink } from "@/data/businessInfo"
 import TrackLink from "@/components/track-link"
 import AiSummaryBar from "@/components/ai-summary-bar"
-import PreferredSourceButton from "@/components/preferred-source-button"
 import { toHashtags } from "@/lib/hashtags"
 
 interface Props {
@@ -263,14 +262,6 @@ export default async function BlogPage({ params }: Props) {
                 #{tag}
               </span>
             ))}
-          </div>
-
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3 rounded-2xl border border-white/10 bg-[#141414] p-4 md:p-5 mb-12">
-            <div className="flex-1">
-              <p className="text-sm font-semibold text-white">Like this guide?</p>
-              <p className="text-xs text-gray-400 mt-1">Add Anaplak as a preferred source on Google to see more of our guides.</p>
-            </div>
-            <PreferredSourceButton />
           </div>
 
           {categoryServiceLinks[blog.category] && (
