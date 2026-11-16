@@ -252,7 +252,7 @@ export default function ContactUs() {
                                 <h3 className="font-serif text-xl text-white mb-4">Follow Our Journey</h3>
                                 <div className="flex gap-4">
                                     <a
-                                        href="https://www.instagram.com/anaplak_art_and_glam_salon/#"
+                                        href={businessInfo.socials.instagram}
                                         target="_blank"
                                         rel="noreferrer"
                                         className="p-3 bg-white/5 hover:bg-[#53675C] hover:text-white transition-all duration-300 rounded-full shadow-sm text-white"
@@ -260,7 +260,7 @@ export default function ContactUs() {
                                         <Instagram size={20} />
                                     </a>
                                     <a
-                                        href="https://www.facebook.com/anaplakartandglam"
+                                        href={businessInfo.socials.facebook}
                                         target="_blank"
                                         rel="noreferrer"
                                         className="p-3 bg-white/5 hover:bg-[#53675C] hover:text-white transition-all duration-300 rounded-full shadow-sm text-white"

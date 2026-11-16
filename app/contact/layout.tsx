@@ -1,8 +1,9 @@
 import { Metadata } from 'next'
+import { businessInfo } from '@/data/businessInfo'
 
 export const metadata: Metadata = {
     title: 'Book a Salon Appointment in Chennai | Anaplak',
-    description: 'Visit Anaplak Art & Glam in Maduravoyal, Chennai. Call +91 98400 88867, book on WhatsApp or online. Open daily 10AM–9PM.',
+    description: `Visit ${businessInfo.legalName} in Maduravoyal, Chennai. Call ${businessInfo.phone.primaryDisplay}, book on WhatsApp or online. Open daily 10AM–9PM.`,
     openGraph: {
         title: 'Book a Salon Appointment in Chennai | Anaplak',
         description: 'Find, call or book Anaplak Salon in Maduravoyal, Chennai. Ground floor parking, open daily 10AM-9PM, online booking available.',

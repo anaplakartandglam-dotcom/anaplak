@@ -1,5 +1,6 @@
 export const businessInfo = {
   name: "Anaplak Art & Glam",
+  legalName: "Anaplak Art And Glam Salon",
   alternateName: "Anaplak Art And Glam Salon",
   url: "https://anaplakartandglamsalon.com",
   foundingDate: "2020",
@@ -24,7 +25,7 @@ export const businessInfo = {
 
   address: {
     streetAddress:
-      "No. 4B/9 3, Vadavanniamman Nagar 1st St, CDN Nagar, 2nd Floor, 4th Block, MMDA Colony",
+      "2nd Floor, No. 4B/9 3, Vadavanniamman Nagar 1st St, CDN Nagar, 4th Block, MMDA Colony",
     addressLocality: "Maduravoyal",
     addressRegion: "Tamil Nadu",
     postalCode: "600095",
@@ -54,12 +55,30 @@ export const businessInfo = {
   placeId: "ChIJ5R3P1HxIuJoRk3OviXZ9FVA",
 
   maps: {
+    profileUrl: "https://www.google.com/maps?cid=5770656445614748563",
     searchUrl:
       "https://www.google.com/maps/search/?api=1&query=" +
       encodeURIComponent(
         "Anaplak Art and Glam Salon, 2nd Floor, No. 4B/9 3, Vadavanniamman Nagar 1st St, CDN Nagar, 4th Block, MMDA Colony, Maduravoyal, Chennai 600095"
       ),
   },
+
+  google: {
+    rating: 4.8,
+    reviewCount: 154,
+  },
+
+  areaServed: [
+    "Maduravoyal",
+    "Vanagaram",
+    "Mogappair",
+    "Porur",
+    "Alapakkam",
+    "Nerkundram",
+    "Valasaravakkam",
+    "Koyambedu",
+    "Chennai",
+  ],
 
   bookingUrl: "https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110",
 
@@ -79,7 +98,7 @@ export const businessInfo = {
 
 export function mapsEmbedSrc(key = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY) {
   if (!key) {
-    return `https://www.google.com/maps/embed/v1/place?key=&q=place_id:${businessInfo.placeId}`
+    return `https://www.google.com/maps?q=place_id:${businessInfo.placeId}&output=embed`
   }
   return `https://www.google.com/maps/embed/v1/place?key=${key}&q=place_id:${businessInfo.placeId}`
 }

@@ -588,7 +588,7 @@ export default function AboutPage() {
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
                                 {/* Instagram */}
                                 <a
-                                    href="https://www.instagram.com/anaplak_art_and_glam_salon?igsh=MW9vcjV3cDl3dGFvZg%3D%3D"
+                                    href={businessInfo.socials.instagram}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="group relative bg-gradient-to-br from-[#F8C8DC]/10 to-[#F8C8DC]/10 backdrop-blur-sm rounded-2xl p-8 text-center border-2 border-[#F8C8DC]/30 hover:border-[#F8C8DC] transition-all duration-300 hover:scale-105 hover:shadow-2xl overflow-hidden"
@@ -616,7 +616,7 @@ export default function AboutPage() {
 
                                 {/* Facebook */}
                                 <a
-                                    href="https://www.facebook.com/anaplakartandglam"
+                                    href={businessInfo.socials.facebook}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="group relative bg-gradient-to-br from-[#F8C8DC]/10 to-[#F2D2BD]/10 backdrop-blur-sm rounded-2xl p-8 text-center border-2 border-[#F8C8DC]/30 hover:border-[#F8C8DC] transition-all duration-300 hover:scale-105 hover:shadow-2xl overflow-hidden"
@@ -644,7 +644,7 @@ export default function AboutPage() {
 
                                 {/* YouTube */}
                                 <a
-                                    href="https://www.youtube.com/@Anaplakartandglamsalon/"
+                                    href={businessInfo.socials.youtube}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="group relative bg-gradient-to-br from-[#F2D2BD]/10 to-[#F8C8DC]/10 backdrop-blur-sm rounded-2xl p-8 text-center border-2 border-[#F2D2BD]/30 hover:border-[#F2D2BD] transition-all duration-300 hover:scale-105 hover:shadow-2xl overflow-hidden"

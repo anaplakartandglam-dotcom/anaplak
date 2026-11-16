@@ -1,3 +1,5 @@
+import { businessInfo } from "./businessInfo"
+
 export interface PaaFaq {
   q: string
   a: string
@@ -75,7 +77,7 @@ export const PAA_BY_SERVICE: Record<string, PaaFaq[]> = {
     },
     {
       q: "What is the difference between party makeup and bridal makeup?",
-      a: "Party makeup is lighter, quicker (about 3 hours in-salon) and uses less coverage than a bridal look. Bridal packages add saree draping (add-on ₹2,000), trial sessions and longer wear for the wedding day. Please contact the salon on 98400 88867 for event or group bookings.",
+      a: `Party makeup is lighter, quicker (about 3 hours in-salon) and uses less coverage than a bridal look. Bridal packages add saree draping (add-on ₹2,000), trial sessions and longer wear for the wedding day. Please contact the salon on ${businessInfo.phone.primaryDisplay} for event or group bookings.`,
     },
   ],
   "fashion-editorial-makeup-chennai": [

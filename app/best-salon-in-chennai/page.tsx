@@ -34,7 +34,7 @@ const faqs = [
     { q: "Do you offer keratin treatment at your Chennai salon?", a: "Yes, we are one of the best salons for keratin treatment in Chennai. Keratin and perming start at Rs 3,500 for a partial head and Rs 7,000 for a full head, hair botox and botoplex are Rs 8,000, and nano plastia starts at Rs 9,000." },
     { q: "What are your salon business hours?", a: "We are open Monday to Sunday from 10:00 AM to 9:00 PM. Walk-ins are welcome but appointments are recommended especially during weekends and wedding seasons." },
     { q: "Which areas do you serve as the best salon in Chennai?", a: "Our salon is located in Maduravoyal, MMDA Colony. We serve clients from Arumbakkam (2 km), Koyambedu (2 km), Virugambakkam (3 km), Mogappair (3 km), Anna Nagar (4 km), Ambattur (7 km) and across Chennai." },
-    { q: "How do I book an appointment at the best hair salon in Chennai?", a: "You can book by calling +91 98400 88867, sending a WhatsApp message, or using the quick booking form on this page. We also accept walk-in appointments based on availability." },
+    { q: "How do I book an appointment at the best hair salon in Chennai?", a: `You can book by calling ${businessInfo.phone.primaryDisplay}, sending a WhatsApp message, or using the quick booking form on this page. We also accept walk-in appointments based on availability.` },
 ]
 
 const topServices = [

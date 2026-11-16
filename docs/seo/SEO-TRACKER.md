@@ -114,6 +114,7 @@ Priority order: S8 → S3 → S2 → S5 → S7 → S9 → S4 → S6 → S1.
 | T27 | Add consultation CTA to every blog TL;DR | 🟡 | Albin | S | Deploy | Not committed/released | “Don't have time to read?” + Get a consultation button linked to booking; rendered on all 19 posts |
 | T28 | Add blog pagination (9/page) and sort control | 🟡 | Albin | M | Deploy | Not committed/released | Newest/oldest/A–Z/Z–A sort; numbered pagination with counts; resets on filter/search; 9 cards per page |
 | T29 | SEO-name the five bridal blog covers | 🟡 | Albin | S | Deploy | Not committed/released | User-supplied images renamed to `*-2026.webp` to bust the Next image cache; fixed missing “s” in the South Indian filename; all five are distinct real images |
+| T30 | Centralise NAP + socials in `data/businessInfo.ts` | 🟡 | Albin | S | Deploy | Not committed/released | Full legal name, street address order, Maps profile URL, areaServed, Google rating/review count and socials now read from one config; hard-coded phone/address/social strings removed; build + typecheck + check:seo pass |
 
 ---
 
@@ -312,3 +313,4 @@ real process + timings · aftercare · 8–10 FAQs + FAQPage schema · trust box
 | 2026-10-30 | T29 | fix | Three covers had not been overwritten and were showing old gallery photos; all five now use the same 1200×630 branded placeholder |
 | 2026-10-30 | T29 | update | User replaced all five covers; renamed to `*-2026.webp` to bust the image cache, fixed the South Indian filename typo, cleared `.next/cache/images`, rebuilt |
 | 2026-10-30 | C15 | update | Dates set in order: trial 26 Oct, HD vs airbrush 27, oily skin 28, dusky skin 29, South Indian 30 |
+| 2026-11-16 | T30 | ⬜ → 🟡 | NAP/socials centralised in `data/businessInfo.ts`; schema uses legal GBP name; build, `tsc --noEmit` and `check:seo` pass. Note: `npm run lint` cannot run because `eslint` is not installed in this repo |

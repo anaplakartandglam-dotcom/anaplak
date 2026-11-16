@@ -6,7 +6,7 @@ import Header from "@/components/header"
 import Footer from "@/components/footer"
 import PageHeader from "@/components/page-header"
 import TrackLink from "@/components/track-link"
-import { whatsappDeepLink } from "@/data/businessInfo"
+import { businessInfo, whatsappDeepLink } from "@/data/businessInfo"
 
 export default function KalpanaPage() {
     return (
@@ -32,7 +32,7 @@ export default function KalpanaPage() {
                             },
                             "sameAs": [
                                 "https://www.instagram.com/_kalpana_makeover_?igsh=Zm05dXBrbmt1NDEy",
-                                "https://www.instagram.com/anaplak_art_and_glam_salon?igsh=MWYyOXpyeGV0bzBwcw=="
+                                businessInfo.socials.instagram
                             ],
                             "description": "Visionary beauty entrepreneur and expert makeup artist specializing in bridal makeup, hair artistry, and luxury beauty transformations."
                         },
@@ -231,7 +231,7 @@ export default function KalpanaPage() {
                             </a>
 
                             <a
-                                href="https://www.instagram.com/anaplak_art_and_glam_salon?igsh=MWYyOXpyeGV0bzBwcw=="
+                                href={businessInfo.socials.instagram}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="group relative bg-gradient-to-br from-[#F2D2BD]/10 to-[#F8C8DC]/10 backdrop-blur-sm rounded-2xl p-8 text-center border-2 border-[#F2D2BD]/30 hover:border-[#F2D2BD] transition-all duration-300 hover:scale-105 hover:shadow-2xl overflow-hidden"

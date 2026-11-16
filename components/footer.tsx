@@ -105,10 +105,10 @@ export default function Footer() {
 
         {/* SOCIAL (MOBILE) */}
         <div className="flex gap-10 text-[#D2B6B6] mt-2 mb-6">
-          <a href="https://www.facebook.com/anaplakartandglam" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Facebook">
+          <a href={businessInfo.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Follow us on Facebook">
             <Image src="/images/brand/facebook-icon.webp" alt="Facebook" width={28} height={28} className="w-[28px] h-[28px]" />
           </a>
-          <a href="https://www.instagram.com/anaplak_art_and_glam_salon" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram">
+          <a href={businessInfo.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram">
             <Image src="/images/brand/instagram-icon.webp" alt="Instagram" width={28} height={28} className="w-[28px] h-[28px]" />
           </a>
           <TrackLink kind="whatsapp_click" href={whatsappDeepLink()} target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp">
@@ -227,10 +227,10 @@ export default function Footer() {
 
             {/* SOCIAL */}
             <div className="flex gap-4 pt-1 text-[#F8C8DC]">
-              <a href="https://www.facebook.com/anaplakartandglam" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Facebook">
+              <a href={businessInfo.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Follow us on Facebook">
                 <Image src="/images/brand/facebook-icon.webp" alt="Facebook" width={20} height={20} className="w-[20px] h-[20px]" />
               </a>
-              <a href="https://www.instagram.com/anaplak_art_and_glam_salon" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram">
+              <a href={businessInfo.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram">
                 <Image src="/images/brand/instagram-icon.webp" alt="Instagram" width={20} height={20} className="w-[20px] h-[20px]" />
               </a>
               <TrackLink kind="whatsapp_click" href={whatsappDeepLink()} target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp">

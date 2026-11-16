@@ -1,6 +1,7 @@
 import { Metadata } from "next"
 import ServiceDetailPage, { buildServiceMetadata } from "@/components/service-detail-page"
 import { getServiceBySlug } from "@/data/serviceData"
+import { businessInfo } from "@/data/businessInfo"
 
 const slug = "party-makeup-chennai"
 
@@ -28,7 +29,7 @@ export default function Page() {
                     { q: "Is party makeup suitable for photography?", a: "Yes. Our techniques are designed to look beautiful both in person and in photographs, ensuring you look great in all your event photos." },
                     { q: "Can I request a natural makeup look?", a: "Absolutely. We create everything from soft natural finishes to full glam looks, tailored to your preferences and the event style." },
                     { q: "Should I arrive with makeup on?", a: "It's best to arrive with a clean face so we can properly prepare your skin and create a fresh, long-lasting base." },
-                    { q: "Do you offer makeup for group bookings?", a: "Please contact the salon directly at +91 98400 88867 to discuss group or event makeup requirements for parties and celebrations." },
+                    { q: "Do you offer makeup for group bookings?", a: `Please contact the salon directly at ${businessInfo.phone.primaryDisplay} to discuss group or event makeup requirements for parties and celebrations.` },
                 ],
                 testimonials: [
                     { text: "I absolutely loved all three looks she created for me! Each look was exactly what I had envisioned and suited every occasion perfectly. Thank you for bringing my ideas to life so flawlessly. Highly recommended!", name: "Anisha Kamal", service: "Party Makeup" },

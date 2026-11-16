@@ -74,16 +74,14 @@ export default function Header() {
 
           {/* Social Icons */}
           <div className="flex items-center gap-4 md:gap-6 text-white">
-            <a href="https://www.instagram.com/anaplak_art_and_glam_salon?igsh=MW9vcjV3cDl3dGFvZg%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram">
+            <a href={businessInfo.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram">
               <Image src="/images/brand/instagram-icon.webp" alt="Instagram" width={18} height={18} className="w-[18px] h-[18px]" priority />
             </a>
-            <a href="https://www.facebook.com/anaplakartandglam" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Facebook">
+            <a href={businessInfo.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Follow us on Facebook">
               <Image src="/images/brand/facebook-icon.webp" alt="Facebook" width={18} height={18} className="w-[18px] h-[18px]" priority />
             </a>
-            {/* <a href="https://wa.me/919840088867" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp">
-              <Image src="/images/brand/whatsapp-icon.webp" alt="WhatsApp" width={18} height={18} className="w-[18px] h-[18px]" priority />
-            </a> */}
-            <a href="https://www.youtube.com/@Anaplakartandglamsalon/" target="_blank" rel="noopener noreferrer" aria-label="Subscribe to our YouTube channel">
+            {/* WhatsApp icon intentionally hidden in the top bar */}
+            <a href={businessInfo.socials.youtube} target="_blank" rel="noopener noreferrer" aria-label="Subscribe to our YouTube channel">
               <Image src="/images/brand/youtube-icon.webp" alt="YouTube" width={18} height={18} className="w-[18px] h-[18px]" priority />
             </a>
           </div>
@@ -244,16 +242,14 @@ export default function Header() {
 
         {/* Social Icons */}
         <div className="flex gap-6 text-white items-center justify-center">
-          <a href="https://www.instagram.com/anaplak_art_and_glam_salon?igsh=MW9vcjV3cDl3dGFvZg%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram">
+          <a href={businessInfo.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram">
             <Image src="/images/brand/instagram-icon.webp" alt="Instagram" width={24} height={24} className="w-[24px] h-[24px]" />
           </a>
-          <a href="https://www.facebook.com/anaplakartandglam" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Facebook">
+          <a href={businessInfo.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Follow us on Facebook">
             <Image src="/images/brand/facebook-icon.webp" alt="Facebook" width={24} height={24} className="w-[24px] h-[24px]" />
           </a>
-          {/* <a href="https://wa.me/919840088867" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp">
-            <Image src="/images/brand/whatsapp-icon.webp" alt="WhatsApp" width={24} height={24} className="w-[24px] h-[24px]" />
-          </a> */}
-          <a href="https://www.youtube.com/@Anaplakartandglamsalon/" target="_blank" rel="noopener noreferrer" aria-label="Subscribe to our YouTube channel">
+          {/* WhatsApp icon intentionally hidden in the top bar */}
+          <a href={businessInfo.socials.youtube} target="_blank" rel="noopener noreferrer" aria-label="Subscribe to our YouTube channel">
             <Image src="/images/brand/youtube-icon.webp" alt="YouTube" width={24} height={24} className="w-[24px] h-[24px]" />
           </a>
         </div>
