@@ -5,6 +5,7 @@ export interface GoogleReview {
   author: string
   rating: number
   text: string
+  service?: string
   relativeTime?: string
   publishedAt?: string
   photoUrl?: string
@@ -35,11 +36,22 @@ interface PlacesApiResponse {
   userRatingCount?: number
 }
 
+function formatReviewDate(date: string) {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  })
+}
+
 const FALLBACK: GoogleReviewsResult = {
   reviews: salonReviews.map((review) => ({
     author: review.author,
     rating: review.rating,
     text: review.text,
+    service: review.service,
+    relativeTime: formatReviewDate(review.date),
   })),
   rating: businessInfo.google.rating,
   total: businessInfo.google.reviewCount,
@@ -96,8 +108,8 @@ export function pickReviews(
   if (keywords.length === 0) return reviews.slice(0, limit)
 
   const scored = reviews.map((review) => {
-    const text = review.text.toLowerCase()
-    const score = keywords.reduce((sum, keyword) => (text.includes(keyword.toLowerCase()) ? sum + 1 : sum), 0)
+    const haystack = `${review.text} ${review.service ?? ""}`.toLowerCase()
+    const score = keywords.reduce((sum, keyword) => (haystack.includes(keyword.toLowerCase()) ? sum + 1 : sum), 0)
     return { review, score }
   })
 

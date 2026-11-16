@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react"
 import Image from "next/image"
 import { businessInfo } from "@/data/businessInfo"
+import { salonReviews } from "@/data/reviews"
 
 interface Review {
   name: string
@@ -15,47 +16,23 @@ interface Review {
   photoUrl?: string
 }
 
-// Fallback static reviews (used if API fails)
-const FALLBACK_REVIEWS: Review[] = [
-  {
-    name: "Bala Murugan",
-    role: "Client review (sample)",
-    iconColor: "#53675C",
-    text: "I visited Anaplak Art and Glam Salon for a haircut, and I was styled by Vignesh, their senior stylist. He did an excellent job, understood exactly what I wanted, and the final result was perfect. The staff members were very friendly, polite, and professional. The salon's atmosphere is clean, classy, and gives a very royal vibe.",
-    rating: 5,
-  },
-  {
-    name: "Lokesh R",
-    role: "Client review (sample)",
-    iconColor: "#F8C8DC",
-    text: "Just got an amazing haircut at Anaplak Art And Glam Salon and I'm loving it! The stylist was super skilled and listened to exactly what I wanted. The vibe was chill, and I felt totally at ease. Left feeling fresh and confident - thanks to the awesome team!",
-    rating: 5,
-  },
-  {
-    name: "Ajay Thenneti",
-    role: "Client review (sample)",
-    iconColor: "#8B9A8E",
-    text: "The salon ambience was outstanding—clean, well-organized, and beautifully designed. The lighting was soft and relaxing, the seating was comfortable, and the entire space felt fresh and welcoming. The moment I walked in, I felt calm and taken care of.",
-    rating: 5,
-  },
-  {
-    name: "Anand V",
-    role: "Client review (sample)",
-    iconColor: "#A68A89",
-    text: "Excellent service by staff Vignesh, eye brows raise ambience, warm welcome staffs. Keep rocking CEO in the house Kalpana!",
-    rating: 5,
-  },
-  {
-    name: "Santhi Babu",
-    role: "Client review (sample)",
-    iconColor: "#6B7F73",
-    text: "I received an excellent service from Rajani. Her attention to detail, professionalism, and friendly approach made the experience exceptional. Highly recommended!",
-    rating: 5,
-  },
-]
-
 // Color palette for user icons
 const ICON_COLORS = ["#53675C", "#F8C8DC", "#8B9A8E", "#A68A89", "#6B7F73", "#9B8B7E"]
+
+// Fallback reviews: real Google reviews supplied by the client (docs/Anaplak_Reviews.xlsx)
+const FALLBACK_REVIEWS: Review[] = salonReviews.map((review, index) => ({
+  name: review.author,
+  role: "Google review",
+  iconColor: ICON_COLORS[index % ICON_COLORS.length],
+  text: review.text,
+  rating: review.rating,
+  relativeTime: new Date(`${review.date}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }),
+}))
 
 // Single Review Card Component
 function ReviewCard({ review, index }: { review: Review; index: number }) {

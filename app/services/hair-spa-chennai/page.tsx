@@ -1,5 +1,6 @@
 import { Metadata } from "next"
 import ServiceDetailPage, { buildServiceMetadata } from "@/components/service-detail-page"
+import GoogleReviews from "@/components/google-reviews"
 import { getServiceBySlug } from "@/data/serviceData"
 
 const slug = "hair-spa-chennai"
@@ -38,6 +39,7 @@ export default function Page() {
                 ],
             }}
             customSection={
+                <>
                 <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 bg-[#0E0E0E] border-t border-white/10">
                     <h2 className="text-2xl md:text-3xl font-bold text-white mb-4 text-center">Hair Spa Options & Prices</h2>
                     <p className="text-gray-400 text-center mb-10 max-w-xl mx-auto">Prices are from the Anaplak salon menu. The stylist will confirm the right option after looking at your hair and scalp.</p>
@@ -56,6 +58,12 @@ export default function Page() {
                         ))}
                     </div>
                 </section>
+                <GoogleReviews
+                    limit={3}
+                    keywords={["hair spa", "dandruff", "scalp"]}
+                    heading="Hair spa reviews from Google"
+                />
+                </>
             }
         />
     )

@@ -47,7 +47,10 @@ export default async function GoogleReviews({
               </div>
               <p className="text-gray-300 text-sm leading-relaxed mb-4">{review.text}</p>
               <p className="text-white font-semibold">{review.author}</p>
-              {review.relativeTime && <p className="text-gray-500 text-xs mt-1">{review.relativeTime}</p>}
+              <p className="text-gray-500 text-xs mt-1">
+                {review.service ? `${review.service} · ` : ""}
+                {review.relativeTime}
+              </p>
             </article>
           ))}
         </div>
