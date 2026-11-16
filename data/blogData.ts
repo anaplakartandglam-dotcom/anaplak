@@ -805,6 +805,8 @@ A: New products, strong actives, waxing, threading, and facials later than one w
     ],
     content: `<p>A hair spa is deep conditioning with a massage. It is not a medical treatment, and it will not fix hair that is breaking from the inside. It will make dry, dull hair softer and easier to manage.</p>
 
+<p>If you want the service details before you book, see our <a href="/services/hair-spa-chennai">hair spa in Chennai page</a> for what is included, timings and prices.</p>
+
 <h2>What happens in a session</h2>
 <p>The scalp is cleansed, a mask is applied, and the hair is steamed or wrapped to help absorption. A massage is part of the service. It ends with a rinse and a blow-dry. A classic hair spa at Anaplak is ₹3,000 and takes about 30 to 45 minutes.</p>
 
@@ -1503,6 +1505,11 @@ const serviceBlogMap: Record<string, string[]> = {
     "top-hair-styling-trends-women-2026",
     "top-hair-styling-trends-men-2026",
     "monsoon-hair-care-tips",
+  ],
+  "hair-spa-chennai": [
+    "hair-spa-benefits-explained",
+    "monsoon-hair-care-tips",
+    "best-hair-treatments-for-damaged-hair",
   ],
   "hair-treatment-chennai": [
     "keratin-treatment-guide",
