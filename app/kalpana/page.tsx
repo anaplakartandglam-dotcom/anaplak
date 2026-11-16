@@ -104,13 +104,13 @@ export default function KalpanaPage() {
                                     </h2>
                                     <div className="space-y-5 text-gray-600 leading-relaxed">
                                         <p className="text-base">
-                                            Hi, I'm Kalpana — the founder of Anaplak Art And Glam. My story began right here in Chennai, Maduravoyal, where I fell in love with the way makeup and hair styling can make a woman feel truly confident, not just beautiful.
+                                            Hi, I&apos;m Kalpana — the founder of Anaplak Art And Glam. My story began right here in Chennai, Maduravoyal, where I fell in love with the way makeup and hair styling can make a woman feel truly confident, not just beautiful.
                                         </p>
                                         <p className="text-base">
                                             I started Anaplak with a simple dream: to give every client the care, patience, and artistry they deserve. From styling a bride on her wedding morning to helping you find the haircut that finally feels like you, I pour my heart into every single transformation that walks through our doors.
                                         </p>
                                         <p className="text-base">
-                                            Today, I lead a team of brilliant beauty artists who share this passion, and I love training young talent to discover the artist within themselves. What makes me proudest isn't awards or numbers — it's the trust of thousands of clients who keep coming back and bring their families with them. That trust is what made Anaplak the premier salon it is today, and it's what I promise you every time you visit.
+                                            Today, I lead a team of brilliant beauty artists who share this passion, and I love training young talent to discover the artist within themselves. What makes me proudest isn&apos;t awards or numbers — it&apos;s the trust of thousands of clients who keep coming back and bring their families with them. That trust is what made Anaplak the premier salon it is today, and it&apos;s what I promise you every time you visit.
                                         </p>
                                     </div>
                                 </div>

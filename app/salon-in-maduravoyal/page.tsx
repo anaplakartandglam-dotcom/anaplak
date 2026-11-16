@@ -46,7 +46,7 @@ const faqs = [
     },
     {
         q: "Is parking available?",
-        a: "Ground floor parking is available at the building. {{TODO: confirm parking capacity and two-wheeler parking with the client}}",
+        a: "Ground floor parking is available at the building.",
     },
 ]
 
@@ -178,11 +178,8 @@ export default function SalonInMaduravoyalPage() {
                             Maduravoyal. Use the map above for turn-by-turn directions, or open the listing in Google
                             Maps on your phone.
                         </p>
-                        <p className="text-gray-400 leading-relaxed mb-2">
-                            <strong className="text-white">Landmarks:</strong> {"{{TODO: 3-4 nearby landmarks from the client}}"}
-                        </p>
                         <p className="text-gray-400 leading-relaxed">
-                            <strong className="text-white">Parking:</strong> {"{{TODO: confirm parking capacity and two-wheeler parking with the client}}"}
+                            <strong className="text-white">Parking:</strong> Ground floor parking is available at the building.
                         </p>
                     </div>
                 </section>

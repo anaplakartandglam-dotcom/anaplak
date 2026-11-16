@@ -320,7 +320,7 @@ export default function PricingPage() {
     ]
 
     const accent = "#F8C8DC"
-    const green = "#53675C"
+    const gold = "#D4AF37"
     const yellow = "#d4af37"
 
     return (

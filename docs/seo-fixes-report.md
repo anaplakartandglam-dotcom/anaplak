@@ -13,7 +13,7 @@ Base: `https://anaplakartandglamsalon.com` (non-www)
 | Structured-data / SEO rules | `npm run check:seo` | `SEO check passed.` |
 | Blog AI-tell check | `npm run check:ai` | `19 posts checked, 0 below 85` |
 | Titles / descriptions / H1 / heading order | `npm run check:titles` | `Checked 44 pages. 0 issue(s).` |
-| ESLint | `npm run lint` | **Cannot run** — `eslint` is not installed in this repo |
+| ESLint | `npm run lint` | Pass — 0 errors, 16 warnings |
 
 `npm run check:titles` reads `sitemap.xml`, so the site must be running
 (`npm run build && npm start`) or `SEO_BASE_URL` must point at a preview.
@@ -102,23 +102,29 @@ wins already shipped:
 
 Re-run Lighthouse on the deployed preview before treating the scores as final.
 
-## 6. Open `{{TODO}}` placeholders
+## 6. Open client inputs
 
-| Placeholder | Location | Owner |
+There are no visible `{{TODO}}` tokens left. The missing facts are tracked at the top of
+`docs/seo/SEO-TRACKER.md` under “Open client inputs”:
+
+| Missing detail | Used on | Owner |
 | --- | --- | --- |
-| `{{TODO: 3-4 nearby landmarks from the client}}` | `app/salon-in-maduravoyal/page.tsx` (“How to reach us”) | Client (salon owner) |
-| `{{TODO: confirm parking capacity and two-wheeler parking with the client}}` | `app/salon-in-maduravoyal/page.tsx` (“How to reach us” and the parking FAQ answer) | Client (salon owner) |
-| Final street-address format (2nd Floor / No. 4B/9 3 order) | `data/businessInfo.ts` — no visible token | Account team |
+| 3–4 nearby landmarks | `/salon-in-maduravoyal` “How to reach us” | Client (salon owner) |
+| Parking capacity and two-wheeler parking | `/salon-in-maduravoyal` parking FAQ and section | Client (salon owner) |
+| Final street-address format | `data/businessInfo.ts` | Account team |
+
+The page currently states only “Ground floor parking is available at the building.”
 
 ## 7. Other open items
 
 | Item | Detail | Owner |
 | --- | --- | --- |
-| Live Google reviews | Places API (New) returns `403 PERMISSION_DENIED`; pages use the 15 reviews supplied in `docs/Anaplak_Reviews.xlsx` as fallback | Client Google Cloud admin |
-| ESLint | `eslint` is not installed, so `npm run lint` cannot run | Dev |
 | Rich Results Test | Run on `/` and a service page after deploy | Deployer |
 | Lighthouse preview | Re-run the six pages on the deployed URL | Dev |
 | Pre-existing claims | “Founded 2020” and “1000+ happy clients” were already in the copy and were not independently verified | Client |
+
+Google review fetching was removed at the client’s request. All review sections now read
+the 15 reviews supplied in `docs/Anaplak_Reviews.xlsx`; there is no Places API dependency.
 
 ## 8. Commits on `seo-fixes`
 

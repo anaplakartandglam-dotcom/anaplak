@@ -30,7 +30,7 @@ export default function BlogList({ blogs, priorityFirst = false, loading = false
         </svg>
         <h2 className="text-xl font-semibold text-white mb-2">No articles found</h2>
         <p className="text-gray-400">
-          Try adjusting your search or filter to find what you're looking for.
+          Try adjusting your search or filter to find what you&apos;re looking for.
         </p>
       </div>
     )

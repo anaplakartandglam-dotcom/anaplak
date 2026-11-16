@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect } from "react"
 import Image from "next/image"
 import { businessInfo } from "@/data/businessInfo"
 import { salonReviews } from "@/data/reviews"
@@ -19,8 +19,8 @@ interface Review {
 // Color palette for user icons
 const ICON_COLORS = ["#53675C", "#F8C8DC", "#8B9A8E", "#A68A89", "#6B7F73", "#9B8B7E"]
 
-// Fallback reviews: real Google reviews supplied by the client (docs/Anaplak_Reviews.xlsx)
-const FALLBACK_REVIEWS: Review[] = salonReviews.map((review, index) => ({
+// Real reviews supplied by the client (docs/Anaplak_Reviews.xlsx)
+const REVIEWS: Review[] = salonReviews.map((review, index) => ({
   name: review.author,
   role: "Google review",
   iconColor: ICON_COLORS[index % ICON_COLORS.length],
@@ -125,24 +125,8 @@ function ReviewCard({ review, index }: { review: Review; index: number }) {
 }
 
 export default function Testimonials() {
-  const ref = useRef(null)
-  const [visible, setVisible] = useState(false)
   const [active, setActive] = useState(0)
-  const [testimonials, setTestimonials] = useState(FALLBACK_REVIEWS)
-  const [loading, setLoading] = useState(false)
-  const [isFromGoogle, setIsFromGoogle] = useState(false)
-  const [totalRating, setTotalRating] = useState<number | null>(null)
-  const [totalReviews, setTotalReviews] = useState<number | null>(null)
-
-  // Scroll animation
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => entry.isIntersecting && setVisible(true),
-      { threshold: 0.2 }
-    )
-    if (ref.current) observer.observe(ref.current)
-    return () => observer.disconnect()
-  }, [])
+  const testimonials = REVIEWS
 
   // Auto-advance carousel every 5 seconds
   useEffect(() => {
@@ -155,66 +139,10 @@ export default function Testimonials() {
     return () => clearInterval(interval)
   }, [testimonials.length])
 
-  // Load live Google reviews via the API route. Falls back to the labelled
-  // sample reviews above when the API is unavailable (e.g. missing env vars).
-  useEffect(() => {
-    let cancelled = false
-
-    const loadReviews = async () => {
-      setLoading(true)
-      try {
-        const res = await fetch("/api/reviews")
-        if (!res.ok) throw new Error("reviews unavailable")
-        const data: {
-          reviews?: {
-            name: string
-            text: string
-            rating: number
-            time?: number
-            relativeTime?: string
-            photoUrl?: string
-          }[]
-          totalRating?: number
-          totalReviews?: number
-        } = await res.json()
-
-        if (cancelled || !Array.isArray(data.reviews) || data.reviews.length === 0) return
-
-        setTestimonials(
-          data.reviews.map((r, i) => ({
-            name: r.name,
-            role: "Google Review",
-            iconColor: ICON_COLORS[i % ICON_COLORS.length],
-            text: r.text,
-            rating: r.rating,
-            time: r.time,
-            relativeTime: r.relativeTime,
-            photoUrl: r.photoUrl,
-          }))
-        )
-
-        if (data.totalRating != null && data.totalReviews != null) {
-          setTotalRating(data.totalRating)
-          setTotalReviews(data.totalReviews)
-          setIsFromGoogle(true)
-        }
-      } catch {
-        // keep the labelled fallback reviews
-      } finally {
-        if (!cancelled) setLoading(false)
-      }
-    }
-
-    loadReviews()
-    return () => {
-      cancelled = true
-    }
-  }, [])
-
   const totalPages = Math.ceil(testimonials.length / 2)
 
   return (
-    <section ref={ref} className="py-24 bg-[#0F0F0F]">
+    <section className="py-24 bg-[#0F0F0F]">
       <div className="max-w-[1280px] mx-auto px-6">
 
         {/* Main Section Heading */}
@@ -247,8 +175,7 @@ export default function Testimonials() {
           </h2>
 
           {/* Google Reviews Badge */}
-          {isFromGoogle && totalRating && totalReviews && (
-            <div className="flex items-center justify-center gap-4 mt-6">
+          <div className="flex items-center justify-center gap-4 mt-6">
               <div className="flex items-center gap-2 bg-[#1B1B1B] border border-[#2A2A2A] rounded-lg px-6 py-3">
                 {/* Google Logo */}
                 <svg className="w-6 h-6" viewBox="0 0 24 24">
@@ -260,12 +187,12 @@ export default function Testimonials() {
 
                 <div className="text-left">
                   <div className="flex items-center gap-1">
-                    <span className="text-white font-bold text-xl">{totalRating.toFixed(1)}</span>
+                    <span className="text-white font-bold text-xl">{businessInfo.google.rating.toFixed(1)}</span>
                     <div className="flex gap-0.5">
                       {[...Array(5)].map((_, i) => (
                         <svg
                           key={i}
-                          className={`w-4 h-4 ${i < Math.round(totalRating) ? 'text-[#FBBC04]' : 'text-gray-600'}`}
+                          className={`w-4 h-4 ${i < Math.round(businessInfo.google.rating) ? 'text-[#FBBC04]' : 'text-gray-600'}`}
                           fill="currentColor"
                           viewBox="0 0 20 20"
                         >
@@ -274,20 +201,12 @@ export default function Testimonials() {
                       ))}
                     </div>
                   </div>
-                  <p className="text-gray-400 text-xs">{totalReviews} Google reviews</p>
+                  <p className="text-gray-400 text-xs">{businessInfo.google.reviewCount} Google reviews</p>
                 </div>
               </div>
-            </div>
-          )}
+          </div>
         </div>
 
-        {/* Loading State */}
-        {loading ? (
-          <div className="flex justify-center items-center py-20">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#F8C8DC]"></div>
-          </div>
-        ) : (
-          <>
             {/* Carousel - Show 2 Reviews at a Time */}
             <div id="testimonials-carousel" className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12" role="region" aria-label="Customer reviews carousel">
               {testimonials.slice(active * 2, active * 2 + 2).map((review, index) => (
@@ -331,9 +250,6 @@ export default function Testimonials() {
                 Read all reviews on Google
               </a>
             </div>
-          </>
-        )}
-
       </div>
 
       {/* CSS Animation */}

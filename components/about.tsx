@@ -42,7 +42,7 @@ export default function About() {
     }
 
     const currentWord = words[wordIndex];
-    let speed = isDeleting ? 70 : 120;
+    const speed = isDeleting ? 70 : 120;
 
     const timeout = setTimeout(() => {
       setDisplayedWord((prev) =>

@@ -5,10 +5,24 @@
 > Read it before starting. Update it before finishing. If it conflicts with any other
 > file in `/docs`, this file wins. Never delete history — append to the Change Log.
 
-Last updated: 2026-10-30
+Last updated: 2026-11-16
 Owner: Albin
 Site: https://anaplakartandglamsalon.com
 Stack: Next.js App Router, Vercel
+
+---
+
+## Open client inputs (reminders)
+
+These facts are intentionally **not** in the code. Do not invent them; add them when the client supplies the details.
+
+| # | Missing detail | Used on | Owner | Status |
+|---|---|---|---|---|
+| 1 | 3–4 nearby landmarks | `/salon-in-maduravoyal` “How to reach us” | Salon owner | ⬜ |
+| 2 | Parking capacity and two-wheeler parking | `/salon-in-maduravoyal` parking FAQ and “How to reach us” | Salon owner | ⬜ |
+| 3 | Final street-address format | `data/businessInfo.ts` (footer, contact, schema) | Account team | ⬜ |
+
+The page currently says only “Ground floor parking is available at the building.” The landmarks line was removed until real landmarks are supplied.
 
 ---
 
@@ -120,12 +134,14 @@ Priority order: S8 → S3 → S2 → S5 → S7 → S9 → S4 → S6 → S1.
 | T33 | Separate homepage and `/best-salon-in-chennai` search intent | 🟡 | Albin | S | Deploy | Not committed/released | Homepage title/description/OG/Twitter rewritten for Maduravoyal + bridal (59/141 chars); homepage H1 retained and names Maduravoyal; Chennai page title is `Best Salon in Chennai – Hair, Skin & Bridal \| Anaplak` (57 chars) and copy adds “unisex salon in Chennai” + “beauty parlour in Chennai”; no duplicate titles |
 | T34 | Build `/salon-in-maduravoyal` location page | 🟡 | Albin | M | Deploy | Not committed/released | New page with 60-char title, unique H1, canonical, address + map iframe + directions, service links, nearby-area copy, 3 reviews, 4-question FAQ and FAQPage/Breadcrumb schema; linked from homepage, footer, all service pages and the Chennai page; added to sitemap; landmarks, parking and review dates still TODO |
 | T35 | Build `/services/hair-spa-chennai` | 🟡 | Albin | M | Deploy | Not committed/released | New service entry + page using the existing service template; title 53 chars, H1, canonical, Service/FAQPage/Breadcrumb schema, menu prices ₹3,000 / ₹4,000, 7 FAQs, related services and blog links; auto-listed in `/services` and sitemap; hair spa blog now links back |
-| T36 | Live Google reviews on key pages | 🔴 | Albin | M | Deploy | Blocked: Places API permission denied | `lib/googleReviews.ts` uses Places API (New) with hourly revalidation and a fallback to the reviews already on the site; homepage, bridal, engagement and Maduravoyal pages show 3–4 reviews + rating summary + “Read all reviews on Google”; no review schema; API returns 500 until the Cloud project enables Places API (New), billing and server key access |
-| T37 | Load the client's real review export | 🟡 | Albin | S | Deploy | Not committed/released | 15 verbatim reviews from `docs/Anaplak_Reviews.xlsx` now drive `data/reviews.ts`; homepage carousel, Maduravoyal, bridal, engagement and hair spa pages show relevant reviews with author, stars, date and service; old “sample” reviews removed; no review schema |
+| T36 | Google review API fetch | ➖ | Albin | — | — | Not needed | Static reviews from `docs/Anaplak_Reviews.xlsx` are used; `lib/googleReviews.ts` and `/api/reviews` removed |
+| T37 | Load the client's real review export | 🟡 | Albin | S | Deploy | Not committed/released | 15 verbatim reviews from `docs/Anaplak_Reviews.xlsx` now drive `data/reviews.ts`; homepage carousel, Maduravoyal, bridal, engagement and hair spa pages show relevant reviews with author, stars, date and service; static only, no API; no review schema |
 | T38 | Mobile payload + LCP fixes | 🟡 | Albin | M | Deploy | Not committed/released | Removed Subscribe-with-Google `publisher.js` and its UI; GTM still loads once via `@next/third-parties`; gallery now renders 12 photos first with a “Show more photos” button, first image paints immediately with `priority`, thumbnails request grid-size images at q65, lightbox loads the full image on open; about/kalpana hero images get `priority` + `sizes`; header icon preloads removed. Local Lighthouse: gallery 75 / LCP 4.3s, about 71 / 3.8s, kalpana 67 / 3.9s (GTM network + cold local image optimisation skew TBT/LCP; re-run on preview) |
 | T39 | Crawl-based SEO lint + metadata/heading cleanup | 🟡 | Albin | M | Deploy | Not committed/released | New `scripts/seo-lint.mjs` (`npm run check:titles`) reads `sitemap.xml`, then checks titles, descriptions and H1/heading order; 13 long titles and 18 long descriptions rewritten at source; heading skips fixed in TOC, service template, best-salon, menu, about and blog cards; 44 pages, 0 issues |
 | T40 | Real sitemap `lastmod` + robots check | 🟡 | Albin | S | Deploy | Not committed/released | `lastmod` now comes from blog `createdAt`, service `updatedAt` or real file mtime instead of the fixed 2026-10-01; 44 URLs with 35 distinct dates; `/salon-in-maduravoyal` and `/services/hair-spa-chennai` included; no www URLs; robots points at the non-www sitemap |
 | T41 | Final SEO QA report | 🟡 | Albin | S | Deploy | Not committed/released | `docs/seo-fixes-report.md` records build/typecheck/check:seo/check:ai/check:titles results, redirect curls, JSON-LD counts, sitemap state, Lighthouse scores (60–86) and every open placeholder/blocker |
+| T42 | Move client-only facts out of the code | 🟡 | Albin | S | Deploy | Not committed/released | Removed the two visible `{{TODO}}` tokens from `/salon-in-maduravoyal`; landmarks/parking/address decisions now live in “Open client inputs” at the top of this tracker |
+| T43 | Install and run ESLint | 🟡 | Albin | S | Deploy | Not committed/released | Added `eslint`, `eslint-config-next` and `eslint.config.mjs`; `npm run lint` exits 0 with 16 warnings (no errors); React compiler rules for intentional effect patterns are set to warn |
 
 ---
 
@@ -336,3 +352,6 @@ real process + timings · aftercare · 8–10 FAQs + FAQPage schema · trust box
 | 2026-11-16 | T39 | ⬜ → 🟡 | `npm run check:titles` added (crawl sitemap → title/description/H1/heading order); all 105 issues fixed at source; rebuilt and re-crawled 44 pages with 0 issues |
 | 2026-11-16 | T40 | ⬜ → 🟡 | Sitemap rebuilt with real per-page dates (blog publish dates, service `updatedAt`, file mtime); 44 URLs, 35 distinct lastmods, no www; robots sitemap confirmed |
 | 2026-11-16 | T41 | ⬜ → 🟡 | Final QA report written; build, typecheck, `check:seo`, `check:ai` (0 below 85) and `check:titles` (0 issues) pass; Lighthouse 60–86 locally; live reviews blocked by Places API permission; `npm run lint` unavailable (no eslint) |
+| 2026-11-16 | T36 | 🔴 → ➖ | Live review fetch cancelled per client; static reviews only, API route and `lib/googleReviews.ts` removed |
+| 2026-11-16 | T42 | ⬜ → 🟡 | Visible TODO tokens removed from the Maduravoyal page; client-only facts tracked in “Open client inputs” |
+| 2026-11-16 | T43 | ⬜ → 🟡 | ESLint + Next config installed; `npm run lint` exits 0 (16 warnings, 0 errors) |

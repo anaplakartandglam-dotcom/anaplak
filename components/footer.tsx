@@ -2,23 +2,14 @@
 
 import { useEffect, useState } from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { MapPin, Phone } from "lucide-react"
 import { businessInfo, whatsappDeepLink } from "@/data/businessInfo"
 import { servicePages } from "@/data/serviceData"
 import TrackLink from "@/components/track-link"
 
 export default function Footer() {
-  const words = ["Hair", "Style", "Makeup"]
-  const [typedIndex, setTypedIndex] = useState(0)
   const [currentYear, setCurrentYear] = useState(0)
-
-  useEffect(() => {
-    const interval = setInterval(
-      () => setTypedIndex((prev) => (prev + 1) % words.length),
-      2200
-    )
-    return () => clearInterval(interval)
-  }, [])
 
   useEffect(() => {
     const year = new Date()
@@ -152,7 +143,7 @@ export default function Footer() {
 
           <ul className="space-y-2.5 text-[15px] md:text-[16px] uppercase tracking-[0.18em] text-white/85">
             <li>
-              <a href="/" className="hover:text-[#F8C8DC] cursor-pointer transition">Home +</a>
+              <Link href="/" className="hover:text-[#F8C8DC] cursor-pointer transition">Home +</Link>
             </li>
             <li>
               <a href="/about" className="hover:text-[#F8C8DC] cursor-pointer transition">About +</a>
@@ -164,7 +155,7 @@ export default function Footer() {
               <a href="/salon-in-maduravoyal" className="hover:text-[#F8C8DC] cursor-pointer transition">Maduravoyal Salon +</a>
             </li>
             <li>
-              <a href="/blogs" className="hover:text-[#F8C8DC] cursor-pointer transition">Blogs +</a>
+              <Link href="/blogs" className="hover:text-[#F8C8DC] cursor-pointer transition">Blogs +</Link>
             </li>
             <li>
               <a href="/gallery" className="hover:text-[#F8C8DC] cursor-pointer transition">Gallery +</a>
