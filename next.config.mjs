@@ -101,6 +101,12 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.anaplakartandglamsalon.com' }],
+        destination: 'https://anaplakartandglamsalon.com/:path*',
+        statusCode: 301,
+      },
+      {
         source: '/logo_updated.webp',
         destination: '/images/brand/anaplak-art-and-glam-logo.webp',
         permanent: true,
