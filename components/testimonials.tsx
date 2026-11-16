@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react"
 import Image from "next/image"
+import { businessInfo } from "@/data/businessInfo"
 
 interface Review {
   name: string
@@ -344,6 +345,14 @@ export default function Testimonials() {
               <p className="text-gray-400 text-sm">
                 Showing {active * 2 + 1}-{Math.min(active * 2 + 2, testimonials.length)} of {testimonials.length} reviews
               </p>
+              <a
+                href={businessInfo.maps.profileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block text-[#F8C8DC] text-sm font-semibold mt-3 hover:underline"
+              >
+                Read all reviews on Google
+              </a>
             </div>
           </>
         )}

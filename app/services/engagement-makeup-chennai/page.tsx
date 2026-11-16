@@ -1,5 +1,6 @@
 import { Metadata } from "next"
 import ServiceDetailPage, { buildServiceMetadata } from "@/components/service-detail-page"
+import GoogleReviews from "@/components/google-reviews"
 import { getServiceBySlug } from "@/data/serviceData"
 
 const slug = "engagement-makeup-chennai"
@@ -35,6 +36,13 @@ export default function Page() {
                     { text: "I came here to do my Saree Pre Pleating and Saree Draping, it was a wonderful experience. Calm salon, well behaved staff and ambience was great.", name: "Sam Sam", service: "Engagement & Draping" },
                 ],
             }}
+            customSection={
+                <GoogleReviews
+                    limit={3}
+                    keywords={["engagement", "bridal", "wedding", "makeup", "draping"]}
+                    heading="Engagement reviews from Google"
+                />
+            }
         />
     )
 }

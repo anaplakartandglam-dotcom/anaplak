@@ -1,14 +1,14 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { MapPin, Clock, Phone, Star, Navigation } from "lucide-react"
+import { MapPin, Clock, Phone, Navigation } from "lucide-react"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import PageHeader from "@/components/page-header"
 import JsonLd from "@/components/json-ld"
+import GoogleReviews from "@/components/google-reviews"
 import TrackLink from "@/components/track-link"
 import { businessInfo, mapsEmbedSrc, whatsappDeepLink } from "@/data/businessInfo"
 import { servicePages } from "@/data/serviceData"
-import { salonReviews } from "@/data/reviews"
 
 const pageUrl = `${businessInfo.url}/salon-in-maduravoyal`
 
@@ -52,7 +52,6 @@ const faqs = [
 
 export default function SalonInMaduravoyalPage() {
     const services = servicePages.filter((service) => !service.isSubpage)
-    const reviews = salonReviews.slice(0, 3)
 
     const faqSchema = {
         "@context": "https://schema.org",
@@ -221,36 +220,7 @@ export default function SalonInMaduravoyalPage() {
                 </section>
 
                 {/* Reviews */}
-                <section className="py-16 bg-black">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
-                            <h2 className="text-2xl md:text-3xl font-bold text-white">What clients say</h2>
-                            <TrackLink
-                                kind="map_click"
-                                href={businessInfo.maps.profileUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-[#F8C8DC] font-semibold hover:underline"
-                            >
-                                Read all reviews on Google
-                            </TrackLink>
-                        </div>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            {reviews.map((review) => (
-                                <article key={review.author} className="bg-[#0E0E0E] border border-[#1E1E1E] rounded-2xl p-6">
-                                    <div className="flex gap-0.5 text-[#FBBC04] mb-3" aria-label={`${review.rating} out of 5 stars`}>
-                                        {[...Array(review.rating)].map((_, i) => (
-                                            <Star key={i} size={16} fill="currentColor" />
-                                        ))}
-                                    </div>
-                                    <p className="text-gray-300 text-sm leading-relaxed mb-4">{review.text}</p>
-                                    <p className="text-white font-semibold">{review.author}</p>
-                                    {review.service && <p className="text-gray-500 text-xs mt-1">{review.service}</p>}
-                                </article>
-                            ))}
-                        </div>
-                    </div>
-                </section>
+                <GoogleReviews limit={3} heading="What clients say" />
 
                 {/* FAQ + CTA */}
                 <section className="py-16 bg-[#0A0A0A] border-t border-white/10">

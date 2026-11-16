@@ -1,5 +1,6 @@
 import { Metadata } from "next"
 import ServiceDetailPage, { buildServiceMetadata } from "@/components/service-detail-page"
+import GoogleReviews from "@/components/google-reviews"
 import { getServiceBySlug } from "@/data/serviceData"
 
 const slug = "bridal-makeup-chennai"
@@ -39,6 +40,7 @@ export default function Page() {
                 ],
             }}
             customSection={
+                <>
                 <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 bg-[#0E0E0E] border-t border-white/10">
                     <h2 className="text-2xl md:text-3xl font-bold text-white mb-8 text-center">Your Bridal Beauty Timeline</h2>
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
@@ -56,6 +58,12 @@ export default function Page() {
                         ))}
                     </div>
                 </section>
+                <GoogleReviews
+                    limit={3}
+                    keywords={["bridal", "wedding", "saree", "draping", "makeup"]}
+                    heading="Bridal reviews from Google"
+                />
+                </>
             }
         />
     )
