@@ -162,6 +162,9 @@ export default function Footer() {
               <a href="/services" className="hover:text-[#F8C8DC] cursor-pointer transition">Services +</a>
             </li>
             <li>
+              <a href="/salon-in-maduravoyal" className="hover:text-[#F8C8DC] cursor-pointer transition">Maduravoyal Salon +</a>
+            </li>
+            <li>
               <a href="/blogs" className="hover:text-[#F8C8DC] cursor-pointer transition">Blogs +</a>
             </li>
             <li>

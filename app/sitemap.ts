@@ -57,6 +57,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.8,
         },
         {
+            url: `${baseUrl}/salon-in-maduravoyal`,
+            lastModified: currentDate,
+            changeFrequency: 'weekly',
+            priority: 0.9,
+        },
+        {
             url: `${baseUrl}/kalpana`,
             lastModified: currentDate,
             changeFrequency: 'monthly',

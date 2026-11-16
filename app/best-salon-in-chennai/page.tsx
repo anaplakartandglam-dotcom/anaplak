@@ -104,7 +104,8 @@ export default function BestSalonPage() {
                                 <p className="text-gray-400 text-base leading-relaxed mb-6">
                                     We are the best beauty salon in Chennai, a top rated parlour for hair styling, colour, smoothening,
                                     bridal makeup, skincare and nail art. Located in MMDA Colony, we serve Koyambedu, Mogappair,
-                                    Anna Nagar, Ambattur, Arumbakkam and Virugambakkam.
+                                    Anna Nagar, Ambattur, Arumbakkam and Virugambakkam.{" "}
+                                    <Link href="/salon-in-maduravoyal" className="text-[#F8C8DC] underline">Visit our salon in Maduravoyal</Link>.
                                 </p>
                                 <div className="flex items-center gap-2 mb-4">
                                     <div className="flex gap-0.5 text-[#d4af37]">
