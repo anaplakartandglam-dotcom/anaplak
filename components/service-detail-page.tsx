@@ -210,11 +210,11 @@ export default function ServiceDetailPage({ data, customSection }: { data: Servi
                         <p className="text-gray-300 text-base md:text-lg leading-relaxed mb-6">{data.details}</p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
                             <div className="bg-[#1B1B1B] border border-[#2A2A2A] rounded-xl p-5">
-                                <h4 className="text-[#F8C8DC] font-bold text-sm uppercase tracking-wider mb-2">Who It&apos;s For</h4>
+                                <h3 className="text-[#F8C8DC] font-bold text-sm uppercase tracking-wider mb-2">Who It&apos;s For</h3>
                                 <p className="text-gray-400 text-sm">{data.whoItsFor}</p>
                             </div>
                             <div className="bg-[#1B1B1B] border border-[#2A2A2A] rounded-xl p-5">
-                                <h4 className="text-[#F8C8DC] font-bold text-sm uppercase tracking-wider mb-2">Expected Result</h4>
+                                <h3 className="text-[#F8C8DC] font-bold text-sm uppercase tracking-wider mb-2">Expected Result</h3>
                                 <p className="text-gray-400 text-sm">{data.expectedResult}</p>
                             </div>
                         </div>
@@ -413,7 +413,7 @@ export default function ServiceDetailPage({ data, customSection }: { data: Servi
                         {NEARBY_LOCATIONS.map((loc, i) => (
                             <div key={i} className="bg-[#0E0E0E] border border-[#1E1E1E] rounded-xl p-5 text-center hover:border-[#F8C8DC]/40 transition">
                                 <MapPin size={20} className="text-[#F8C8DC] mx-auto mb-2" />
-                                <h4 className="text-white font-bold">{loc.name}</h4>
+                                <h3 className="text-white font-bold">{loc.name}</h3>
                                 <p className="text-gray-500 text-xs mt-1">{loc.distance}</p>
                             </div>
                         ))}

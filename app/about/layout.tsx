@@ -4,7 +4,7 @@ export const metadata: Metadata = {
     title: 'About Anaplak Art & Glam Salon, Maduravoyal, Chennai',
 
     description:
-        'Learn about Anaplak Art & Glam, a trusted beauty destination in Chennai, Maduravoyal. Discover our passion for hair styling, bridal makeup, skincare, nail services, and personalized beauty experiences.',
+        'Anaplak Art & Glam is a hair, beauty and bridal salon in Maduravoyal, Chennai. Meet the team behind our hair styling, makeup and skincare.',
 
     openGraph: {
         title:

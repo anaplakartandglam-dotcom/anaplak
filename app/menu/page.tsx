@@ -656,9 +656,9 @@ export default function PricingPage() {
                                             Most Popular
                                         </div>
                                     )}
-                                    <h4 className="text-base font-reddit-sans font-bold text-white mb-5 leading-snug">
+                                    <h3 className="text-base font-reddit-sans font-bold text-white mb-5 leading-snug">
                                         {pkg.title}
-                                    </h4>
+                                    </h3>
                                     <ul className="space-y-2.5 mb-7">
                                         {pkg.services.map((svc, i) => (
                                             <li key={i} className="flex items-start gap-2 text-gray-400 text-sm leading-snug">

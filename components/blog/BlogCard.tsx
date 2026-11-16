@@ -39,9 +39,9 @@ export default function BlogCard({ blog, priority = false }: BlogCardProps) {
         </div>
 
         <div className="p-6 flex flex-col flex-grow">
-          <h3 className="text-white text-lg md:text-xl font-bold mb-2 line-clamp-2 group-hover:text-[#F8C8DC] transition-colors">
+          <h2 className="text-white text-lg md:text-xl font-bold mb-2 line-clamp-2 group-hover:text-[#F8C8DC] transition-colors">
             {blog.title}
-          </h3>
+          </h2>
 
           <p className="text-gray-400 text-sm mb-4 line-clamp-2 flex-grow">
             {blog.description}

@@ -424,9 +424,9 @@ export default function AboutPage() {
                             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                                 {/* Left Text Content */}
                                 <div className="lg:col-span-4 space-y-6">
-                                    <h5 className="text-xl md:text-2xl font-serif italic uppercase text-black">
+                                    <h4 className="text-xl md:text-2xl font-serif italic uppercase text-black">
                                         EACH SPECIALIST IS DEDICATED TO UNDERSTANDING YOUR GOALS, ENSURING TREATMENTS <span className="text-[#53675C]">ARE TAILORED TO YOUR UNIQUE BEAUTY NEEDS</span>
-                                    </h5>
+                                    </h4>
 
 
                                 </div>

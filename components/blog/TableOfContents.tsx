@@ -43,7 +43,7 @@ export default function TableOfContents({ headings }: { headings: Heading[] }) {
 
     return (
         <nav className="toc-nav">
-            <h4 className="toc-title">Table of Contents</h4>
+            <h2 className="toc-title">Table of Contents</h2>
             <ul className="toc-list">
                 {headings.map((h) => (
                     <li

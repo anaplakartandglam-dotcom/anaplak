@@ -21,8 +21,8 @@ export interface Blog {
 export const blogData: Blog[] = [
   {
     id: "bridal-makeup-trends-2026",
-    title: "2026 Bridal Makeup Trends: 7 Stunning Looks Every Chennai Bride Must See",
-    description: "Your wedding day look can make or break your photos. See the 7 bridal makeup trends Chennai brides are obsessed with in 2026, from dewy natural glam to bold HD finishes at Anaplak Art and Glam Salon.",
+    title: "Bridal Makeup Trends 2026: 7 Looks for Chennai Brides",
+    description: "The bridal makeup looks Chennai brides are booking for 2026, from soft glam to South Indian classics, and how to choose one for your wedding.",
     tldr: [
       "2026 bridal looks lean natural and dewy rather than heavy.",
       "Bold lips with soft eyes are the easiest way to modernise a classic look.",
@@ -84,8 +84,8 @@ A: Three to six months for peak season. Four to eight weeks is the minimum for a
   },
   {
     id: "keratin-treatment-guide",
-    title: "Keratin Treatment: The Complete Guide Before You Book Your Appointment",
-    description: "Thinking about keratin but not sure what to expect? This guide covers everything: the real cost, how long it lasts, what happens during the process, and whether it's actually right for your hair at Anaplak Art and Glam Salon.",
+    title: "Keratin Treatment: What to Know Before You Book",
+    description: "What keratin does, how long it lasts, who it suits and what it costs in Chennai, so you can decide before you book a consultation at Anaplak.",
     tldr: [
       "Keratin smooths frizz by coating the cuticle, and results last about 3 to 6 months.",
       "It suits frizzy, unmanageable hair, not hair that needs volume.",
@@ -161,8 +161,8 @@ A: Ask your doctor. Some formulas contain ingredients you may prefer to avoid.</
   },
   {
     id: "skincare-routine-facial-treatments",
-    title: "Professional Facials Changed My Skin: Here's Exactly What Each One Does",
-    description: "Wasting money on skincare that doesn't work? Professional facials target what home products can't. See which facial actually fixes your skin concern, from acne to anti-aging at Anaplak Art and Glam Salon.",
+    title: "Facials Explained: What Each Treatment Really Does",
+    description: "What facials actually do for dull skin, acne marks and dryness, which treatment suits your skin, and how often to book one in Chennai.",
     tldr: [
       "Facials target concerns home products struggle with, like congestion and pigmentation.",
       "Choose by concern: hydrating, deep cleansing, brightening or anti-aging.",
@@ -223,8 +223,8 @@ A: Exfoliation for three days, direct sun for 24 hours and strong actives for a 
   },
   {
     id: "hair-color-trends",
-    title: "Hair Color Trends 2026: 8 Shades That Will Make You Book an Appointment Today",
-    description: "Still choosing between basic black and brown? 2026's hair color trends are anything but boring. From melted brunettes to bold fashion colors. See the shades everyone's asking for at Anaplak Art and Glam Salon.",
+    title: "Hair Colour Trends 2026: 8 Shades to Try in Chennai",
+    description: "The hair colours Chennai clients are asking for in 2026, from glossy browns to copper, plus what suits Indian skin tones and upkeep.",
     tldr: [
       "Balayage and ombré grow out gracefully; full highlights need more maintenance.",
       "Warm undertones suit honey and caramel, cool undertones suit ash and mocha.",
@@ -300,8 +300,8 @@ A: It can. Use a colour-safe shampoo and a weekly mask, and space out lightening
   },
   {
     id: "monsoon-hair-care-tips",
-    title: "Monsoon Hair Care: 9 Tips to Stop Frizz Before It Ruins Your Hair",
-    description: "Every Chennai monsoon turns great hair into a frizzy mess. These 9 proven tips, from pre-wash oiling to the right hair spa, actually work. Stop fighting humidity at Anaplak Art and Glam Salon.",
+    title: "Monsoon Hair Care: 9 Tips to Stop Frizz in Chennai",
+    description: "Nine practical monsoon hair care habits for Chennai humidity, from washing and drying to the salon treatments that actually control frizz.",
     tldr: [
       "Humidity lifts the cuticle, which is why hair frizzes in the monsoon.",
       "Wash less often and use a sulphate-free shampoo.",
@@ -374,8 +374,8 @@ A: It can help, but the hair needs to be healthy enough. Book a consultation fir
   },
   {
     id: "top-hair-styling-trends-women-2026",
-    title: "Women's Hair Styling 2026: 10 Cuts That Look Good on Literally Everyone",
-    description: "Tired of haircuts that look amazing in photos but fall flat on you? These 10 trending styles for 2026 actually work with real hair textures and face shapes. Find your next look at Anaplak Art and Glam Salon Chennai.",
+    title: "Women's Hair Trends 2026: 10 Cuts to Try in Chennai",
+    description: "Ten women's haircuts and styling trends for 2026, with notes on face shape, hair texture and what works in Chennai humidity.",
     tldr: [
       "Soft layers, curtain bangs and the butterfly cut dominate 2026.",
       "Face-framing layers flatter most face shapes.",
@@ -448,8 +448,8 @@ A: Longer layers and a side part usually work well. Avoid heavy, blunt fringes.<
   },
   {
     id: "top-hair-styling-trends-men-2026",
-    title: "Men's Hair Trends 2026: 7 Styles That Make You Look Sharper Instantly",
-    description: "Still rocking the same haircut from 3 years ago? These 7 styling trends for 2026, from textured crops to modern slick backs, are proven to make men look more put-together at Anaplak Art and Glam Salon Chennai.",
+    title: "Men's Hair Trends 2026: 7 Sharper Styles for Chennai",
+    description: "Seven men's haircuts and styling trends for 2026, from low fades to textured crops, and how to pick one for your face shape.",
     tldr: [
       "Textured crops, taper fades and soft quiffs are the safe 2026 choices.",
       "Ask for a cut that works with your hair type, not against it.",
@@ -528,8 +528,8 @@ A: Premier stylist cuts start at ₹900, Top stylist at ₹1,100 and Salon Direc
   },
   {
     id: "bridal-beauty-checklist-before-wedding",
-    title: "Bridal Beauty Checklist: The 3-Month Timeline That Saves You From Wedding Day Disasters",
-    description: "One bad facial can ruin months of skin prep. This month-by-month bridal beauty checklist tells you exactly what to do and what to avoid, so you look flawless on your wedding day at Anaplak Art and Glam Salon.",
+    title: "Bridal Beauty Checklist: 3 Months Before the Wedding",
+    description: "A month-by-month bridal beauty checklist for skin, hair, facials and trials, so nothing is left to the last week before your wedding.",
     tldr: [
       "Start bridal skin and hair prep about 3 months before the wedding.",
       "Book the makeup trial 4 to 8 weeks out.",
@@ -598,8 +598,8 @@ A: Blotting paper, powder, the exact lip colour, a concealer pen, cotton buds an
   },
   {
     id: "anti-aging-skincare-routine",
-    title: "Anti-Aging Skincare: The Routine That Actually Works (No Gimmicks, Just Results)",
-    description: "Most anti-aging advice is either too expensive or too complicated. This routine uses proven ingredients such as retinol, vitamin C and sunscreen, plus real dermatologist logic to visibly reduce fine lines and dullness at Anaplak Art and Glam Salon.",
+    title: "Anti-Aging Skincare: A Routine That Actually Works",
+    description: "A realistic anti-aging skincare routine for Chennai skin, covering sunscreen, retinoids, facials and the steps that are worth your money.",
     tldr: [
       "Sunscreen and retinoids do most of the heavy lifting.",
       "Introduce actives slowly and keep the routine simple.",
@@ -665,7 +665,7 @@ A: Many people use vitamin C in the morning and retinol at night. If your skin i
   {
     id: "best-hair-treatments-for-damaged-hair",
     title: "Damaged Hair? 6 Salon Treatments That Actually Repair It",
-    description: "Olaplex, keratin, hair spa, hair botox: which one actually fixes your damage? We break down what each treatment does, who it's for, and what results you can realistically expect at Anaplak Art and Glam Salon.",
+    description: "Olaplex, keratin, hair spa or hair botox: which one actually fixes damaged hair, what each does and how to choose at Anaplak.",
     tldr: [
       "Match the treatment to the damage: protein for breakage, moisture for dryness.",
       "Hair botox and bond builders repair; keratin and smoothing mainly control frizz.",
@@ -731,7 +731,7 @@ A: Yes, if the ends are split. Otherwise the damage travels up the strand.</p>
   {
     id: "bridal-skincare-routine-3-months-plan",
     title: "Bridal Skincare: The 3-Month Plan for Wedding-Day Glow",
-    description: "Last-minute facials before your wedding are a recipe for breakouts. This step-by-step 3-month plan tells you exactly what to do each month, from skin prep to the final glow facial at Anaplak Art and Glam Salon.",
+    description: "Last-minute facials before a wedding can cause breakouts. Follow this three-month bridal skincare plan instead, built for Chennai skin.",
     tldr: [
       "Start 12 weeks out with a simple cleanse, moisturise and sunscreen routine.",
       "Book facials every 4 weeks, with the last one 1 to 2 weeks before.",
@@ -795,8 +795,8 @@ A: New products, strong actives, waxing, threading, and facials later than one w
   },
   {
     id: "hair-spa-benefits-explained",
-    title: "Hair Spa Treatment: 7 Reasons Your Hair Is Begging for One Right Now",
-    description: "If your hair feels dry, frizzy, or lifeless no matter what shampoo you use, a professional hair spa might be exactly what it needs. Here's what it actually does, who needs it, and how often you should go at Anaplak Art and Glam Salon.",
+    title: "Hair Spa Benefits: 7 Reasons to Book One in Chennai",
+    description: "What a hair spa does, who it helps, how often to book one and what it costs at Anaplak in Maduravoyal, Chennai.",
     tldr: [
       "Hair spa is deep conditioning, not a medical treatment.",
       "It helps dry, frizzy and chemically treated hair.",
@@ -872,8 +872,8 @@ A: A classic hair spa at Anaplak is ₹3,000. Shea and 3TENX start at ₹4,000.<
   },
   {
     id: "how-to-choose-perfect-bridal-makeup-artist",
-    title: "How to Pick a Bridal Makeup Artist Who Won't Ruin Your Wedding Day Look",
-    description: "The wrong bridal makeup artist can turn your dream wedding into a disaster. This guide shows you exactly what to check, including portfolios, trials, hygiene and pricing, before you book at Anaplak Art and Glam Salon.",
+    title: "How to Choose a Bridal Makeup Artist in Chennai",
+    description: "Questions to ask a bridal makeup artist, what to check in a trial and how to avoid a wedding-day look you did not ask for.",
     tldr: [
       "Ask for real bridal photos, not filtered portfolio shots.",
       "Confirm who will actually do your makeup on the day.",
@@ -947,8 +947,8 @@ A: Tell the artist before the trial. We patch test products and avoid anything t
   },
   {
     id: "keratin-vs-smoothening",
-    title: "Keratin vs Smoothening: The Honest Comparison Nobody Tells You",
-    description: "Keratin gives natural shine. Smoothening gives pin-straight hair. But which one will actually work for YOUR hair type? We break down the real differences: duration, damage risk, cost and results at Anaplak Art and Glam Salon.",
+    title: "Keratin vs Smoothening: What's the Difference?",
+    description: "Keratin adds shine and reduces frizz; smoothening straightens. Compare results, upkeep, cost and which suits your hair in Chennai.",
     tldr: [
       "Keratin adds protein and smooths frizz; smoothening relaxes hair straighter.",
       "Keratin suits frizzy hair that needs shine; smoothening suits hair that needs a straighter finish.",
@@ -1347,7 +1347,7 @@ A: Often yes. I go deeper on the eyes and lips because reception lighting is war
   {
     id: "south-indian-bridal-makeup-guide",
     title: "South Indian Bridal Makeup: The Complete Look, Step by Step",
-    description: "A complete South Indian bridal look takes more than makeup. Here is how the base, eyes, jadai, jewellery and Kanjeevaram draping come together for the muhurtham.",
+    description: "A complete South Indian bridal look takes more than makeup. Here is how we plan the base, eyes, jewellery, hairstyle and saree.",
     tldr: [
       "The look is a skin-matched base, defined eyes, traditional lips and jadai.",
       "Gold, bronze and maroon shadows pair naturally with temple jewellery.",

@@ -122,7 +122,7 @@ export default function BestSalonPage() {
 
                             {/* Quick Booking Form */}
                             <div className="bg-[#0E0E0E] border border-[#2A2A2A] rounded-xl p-6 md:p-8">
-                                <h3 className="text-xl font-bold text-white mb-1">Book Your Appointment</h3>
+                                <h2 className="text-xl font-bold text-white mb-1">Book Your Appointment</h2>
                                 <p className="text-gray-400 text-sm mb-6">Fill the form and we will get back to you on WhatsApp</p>
                                 <form onSubmit={handleSubmit} className="space-y-4">
                                     <div>
@@ -184,7 +184,7 @@ export default function BestSalonPage() {
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
                             {topServices.map((svc, i) => (
                                 <Link key={i} href={svc.link} className="bg-black border border-[#1E1E1E] rounded-xl p-5 hover:border-[#F8C8DC]/40 transition group">
-                                    <h4 className="text-white font-bold mb-2 group-hover:text-[#F8C8DC] transition text-sm">{svc.name}</h4>
+                                    <h3 className="text-white font-bold mb-2 group-hover:text-[#F8C8DC] transition text-sm">{svc.name}</h3>
                                     <p className="text-[#F8C8DC] font-bold text-lg">{svc.price}</p>
                                 </Link>
                             ))}
@@ -243,7 +243,7 @@ export default function BestSalonPage() {
                         {nearLocations.map((loc, i) => (
                             <div key={i} className="bg-[#0E0E0E] border border-[#1E1E1E] rounded-xl p-5 text-center hover:border-[#F8C8DC]/40 transition">
                                 <MapPin size={20} className="text-[#F8C8DC] mx-auto mb-2" />
-                                <h4 className="text-white font-bold">{loc.name}</h4>
+                                <h3 className="text-white font-bold">{loc.name}</h3>
                                 <p className="text-gray-500 text-xs mt-1">{loc.distance}</p>
                             </div>
                         ))}

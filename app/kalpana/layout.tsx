@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 
 export const metadata: Metadata = {
     title: "Kalpana — Bridal Makeup Artist in Chennai | Anaplak",
-    description: "Meet Kalpana, founder of Anaplak Art & Glam, Maduravoyal. Bridal makeup artistry, hair transformations and personalised beauty care in Chennai.'s trusted beauty destinations.",
+    description: "Meet Kalpana, founder of Anaplak Art & Glam in Maduravoyal, Chennai. Bridal makeup artistry, hair transformations and personalised beauty care.",
     openGraph: {
         title: 'Kalpana — Bridal Makeup Artist in Chennai | Anaplak',
         description: 'Discover the artistry of Kalpana – the creative force behind Anaplak Salon. Expert bridal makeup artist and hair stylist based in Chennai, Maduravoyal.',
