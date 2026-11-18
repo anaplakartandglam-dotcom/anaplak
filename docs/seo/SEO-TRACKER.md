@@ -145,7 +145,7 @@ Priority order: S8 → S3 → S2 → S5 → S7 → S9 → S4 → S6 → S1.
 | T44 | Docs cleanup | 🟡 | Albin | S | Deploy | Not committed/released | Deleted 13 obsolete review/one-off notes; archived 18 historical SEO files under `docs/archive/`; kept the tracker, QA report, nginx snippet, review source, content guides and one keyword list |
 | T45 | Page plans for priority services | 🟡 | Albin | S | — | Not started | `docs/seo/planning/` holds 26 sub-service titles, 13 academy titles, 22 blog titles and the unverified-content list; PAA questions grouped by service, irrelevant themes dropped; prices anchored to `app/menu/page.tsx` or marked unverified |
 | T46 | Non-PAA page opportunities | 🟡 | Albin | S | — | Not started | `docs/seo/opportunities/` lists bridal, men's, kids, packages, reviews, FAQ, guides, gallery categories, three area pages, seasonal campaigns and off-page local work, with a priority matrix and do-not-build rules |
-| T47 | Founder clarification questionnaire | 🟡 | Albin | S | — | Waiting on founder | `docs/seo/planning/founder-questions.md` holds the founder-trimmed list of 71 questions, one per line in the `2.1, question | destination.` format; no headings or extra text |
+| T47 | Founder clarification questionnaire | 🟡 | Albin | S | — | Waiting on founder | `docs/seo/planning/founder-questions.md` holds 71 questions in 9 renumbered sections, each in the `N.N, question | destination.` format | destination.` format; no headings or extra text |
 
 ---
 
