@@ -145,6 +145,7 @@ Priority order: S8 → S3 → S2 → S5 → S7 → S9 → S4 → S6 → S1.
 | T44 | Docs cleanup | 🟡 | Albin | S | Deploy | Not committed/released | Deleted 13 obsolete review/one-off notes; archived 18 historical SEO files under `docs/archive/`; kept the tracker, QA report, nginx snippet, review source, content guides and one keyword list |
 | T45 | Page plans for priority services | 🟡 | Albin | S | — | Not started | `docs/seo/planning/` holds 26 sub-service titles, 13 academy titles, 22 blog titles and the unverified-content list; PAA questions grouped by service, irrelevant themes dropped; prices anchored to `app/menu/page.tsx` or marked unverified |
 | T46 | Non-PAA page opportunities | 🟡 | Albin | S | — | Not started | `docs/seo/opportunities/` lists bridal, men's, kids, packages, reviews, FAQ, guides, gallery categories, three area pages, seasonal campaigns and off-page local work, with a priority matrix and do-not-build rules |
+| T47 | Founder clarification questionnaire | 🟡 | Albin | S | — | Waiting on founder | `docs/seo/planning/founder-questions.md` holds 112 questions in 14 sections (NAP, bridal, hair, skin, nails, academy, team, reviews, offers, policies, brands, local, hosting, content); blocking items are marked and the eight minimum unblockers are listed at the end |
 
 ---
 
@@ -309,6 +310,7 @@ real process + timings · aftercare · 8–10 FAQs + FAQPage schema · trust box
 - docs/seo/planning/academy-pages.md
 - docs/seo/planning/blog-posts.md
 - docs/seo/planning/unverified-content.md
+- docs/seo/planning/founder-questions.md
 - docs/seo/opportunities/README.md
 - docs/seo/opportunities/commercial-pages.md
 - docs/seo/opportunities/local-pages.md
@@ -370,3 +372,4 @@ real process + timings · aftercare · 8–10 FAQs + FAQPage schema · trust box
 | 2026-11-16 | T44 | ⬜ → 🟡 | Docs cleaned: 13 obsolete files deleted, 18 historical files moved to `docs/archive/`, tracker references updated |
 | 2026-11-16 | T45 | ⬜ → 🟡 | PAA export grouped into sub-service, academy and blog title plans; 26 sub-service, 13 academy and 22 blog titles; unverified facts listed for the founder |
 | 2026-11-16 | T46 | ⬜ → 🟡 | Non-PAA opportunities documented: hubs, packages, trust pages, three area pages, seasonal campaigns and off-page local work, with priority and exclusion rules |
+| 2026-11-16 | T47 | ⬜ → 🟡 | Founder questionnaire created: 112 questions across 14 sections, blocking items marked, eight minimum unblockers listed |
