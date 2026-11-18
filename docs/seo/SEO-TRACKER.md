@@ -143,6 +143,7 @@ Priority order: S8 → S3 → S2 → S5 → S7 → S9 → S4 → S6 → S1.
 | T42 | Move client-only facts out of the code | 🟡 | Albin | S | Deploy | Not committed/released | Removed the two visible `{{TODO}}` tokens from `/salon-in-maduravoyal`; landmarks/parking/address decisions now live in “Open client inputs” at the top of this tracker |
 | T43 | Install and run ESLint | 🟡 | Albin | S | Deploy | Not committed/released | Added `eslint`, `eslint-config-next` and `eslint.config.mjs`; `npm run lint` exits 0 with 16 warnings (no errors); React compiler rules for intentional effect patterns are set to warn |
 | T44 | Docs cleanup | 🟡 | Albin | S | Deploy | Not committed/released | Deleted 13 obsolete review/one-off notes; archived 18 historical SEO files under `docs/archive/`; kept the tracker, QA report, nginx snippet, review source, content guides and one keyword list |
+| T45 | Page plans for priority services | 🟡 | Albin | S | — | Not started | `docs/seo/planning/` holds 26 sub-service titles, 13 academy titles, 22 blog titles and the unverified-content list; PAA questions grouped by service, irrelevant themes dropped; prices anchored to `app/menu/page.tsx` or marked unverified |
 
 ---
 
@@ -303,6 +304,10 @@ real process + timings · aftercare · 8–10 FAQs + FAQPage schema · trust box
 - docs/archive/COMPREHENSIVE_1500_KEYWORDS.md
 - docs/archive/PAGE_METADATA_OPTIMIZATION.md
 - docs/archive/seo-audit-2026/ , docs/archive/seo-implementation/
+- docs/seo/planning/sub-service-pages.md
+- docs/seo/planning/academy-pages.md
+- docs/seo/planning/blog-posts.md
+- docs/seo/planning/unverified-content.md
 
 ---
 
@@ -357,3 +362,4 @@ real process + timings · aftercare · 8–10 FAQs + FAQPage schema · trust box
 | 2026-11-16 | T42 | ⬜ → 🟡 | Visible TODO tokens removed from the Maduravoyal page; client-only facts tracked in “Open client inputs” |
 | 2026-11-16 | T43 | ⬜ → 🟡 | ESLint + Next config installed; `npm run lint` exits 0 (16 warnings, 0 errors) |
 | 2026-11-16 | T44 | ⬜ → 🟡 | Docs cleaned: 13 obsolete files deleted, 18 historical files moved to `docs/archive/`, tracker references updated |
+| 2026-11-16 | T45 | ⬜ → 🟡 | PAA export grouped into sub-service, academy and blog title plans; 26 sub-service, 13 academy and 22 blog titles; unverified facts listed for the founder |
