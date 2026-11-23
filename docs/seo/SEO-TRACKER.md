@@ -145,7 +145,8 @@ Priority order: S8 → S3 → S2 → S5 → S7 → S9 → S4 → S6 → S1.
 | T44 | Docs cleanup | 🟡 | Albin | S | Deploy | Not committed/released | Deleted 13 obsolete review/one-off notes; archived 18 historical SEO files under `docs/archive/`; kept the tracker, QA report, nginx snippet, review source, content guides and one keyword list |
 | T45 | Page plans for priority services | 🟡 | Albin | S | — | Not started | `docs/seo/planning/` holds 26 sub-service titles, 13 academy titles, 22 blog titles and the unverified-content list; PAA questions grouped by service, irrelevant themes dropped; prices anchored to `app/menu/page.tsx` or marked unverified |
 | T46 | Non-PAA page opportunities | 🟡 | Albin | S | — | Not started | `docs/seo/opportunities/` lists bridal, men's, kids, packages, reviews, FAQ, guides, gallery categories, three area pages, seasonal campaigns and off-page local work, with a priority matrix and do-not-build rules |
-| T47 | Founder clarification questionnaire | 🟡 | Albin | S | — | Waiting on founder | `founder-questions.md` is the compact list; `founder-questions-docx.md` is Word-ready (title, H2 sections, bold numbering, “Used on” lines); 71 questions in 9 sections | destination.` format | destination.` format; no headings or extra text |
+| T47 | Founder clarification questionnaire | 🟡 | Albin | S | — | Waiting on founder | `founder-questions.md` is the compact list; `founder-questions-docx.md` is Word-ready (title, H2 sections, bold numbering, “Used on” lines); 71 questions in 9 sections |
+| T48 | Page build to-do tracker | 🟡 | Albin | S | — | In progress | `docs/seo/planning/page-build-todo.md` documents every page URL and status for the hair treatment cluster; keratin is ready to build, perming is blocked on seven owner answers, and the URL-pattern decision is open |
 
 ---
 
@@ -312,6 +313,7 @@ real process + timings · aftercare · 8–10 FAQs + FAQPage schema · trust box
 - docs/seo/planning/unverified-content.md
 - docs/seo/planning/founder-questions.md
 - docs/seo/planning/founder-questions-docx.md
+- docs/seo/planning/page-build-todo.md
 - docs/seo/opportunities/README.md
 - docs/seo/opportunities/commercial-pages.md
 - docs/seo/opportunities/local-pages.md
@@ -374,4 +376,5 @@ real process + timings · aftercare · 8–10 FAQs + FAQPage schema · trust box
 | 2026-11-16 | T45 | ⬜ → 🟡 | PAA export grouped into sub-service, academy and blog title plans; 26 sub-service, 13 academy and 22 blog titles; unverified facts listed for the founder |
 | 2026-11-16 | T46 | ⬜ → 🟡 | Non-PAA opportunities documented: hubs, packages, trust pages, three area pages, seasonal campaigns and off-page local work, with priority and exclusion rules |
 | 2026-11-16 | T47 | ⬜ → 🟡 | Founder questionnaire created: 112 questions across 14 sections, blocking items marked, eight minimum unblockers listed |
-| 2026-11-16 | T47 | update | Founder trimmed the list; file now has 71 questions in the `2.1, question | destination.` format with no headings |
+| 2026-11-16 | T47 | update | Founder trimmed the list; file now has 71 questions in the `2.1, question → destination.` format with no headings |
+| 2026-11-16 | T48 | ⬜ → 🟡 | Page build to-do created; keratin ready, perming blocked on seven answers, URL pattern undecided |
