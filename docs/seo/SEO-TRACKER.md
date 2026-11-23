@@ -147,6 +147,7 @@ Priority order: S8 → S3 → S2 → S5 → S7 → S9 → S4 → S6 → S1.
 | T46 | Non-PAA page opportunities | 🟡 | Albin | S | — | Not started | `docs/seo/opportunities/` lists bridal, men's, kids, packages, reviews, FAQ, guides, gallery categories, three area pages, seasonal campaigns and off-page local work, with a priority matrix and do-not-build rules |
 | T47 | Founder clarification questionnaire | 🟡 | Albin | S | — | Waiting on founder | `founder-questions.md` is the compact list; `founder-questions-docx.md` is Word-ready (title, H2 sections, bold numbering, “Used on” lines); 71 questions in 9 sections |
 | T48 | Page build to-do tracker | 🟡 | Albin | S | — | In progress | `docs/seo/planning/page-build-todo.md` documents every page URL and status for the hair treatment cluster; keratin is ready to build, perming is blocked on seven owner answers, and the URL-pattern decision is open |
+| T49 | Review relevance and staff-name policy | 🟡 | Albin | S | Deploy | Not committed/released | `lib/reviews.ts` filters by service cluster and excludes reviews that name any staff other than Kalpana (text or author); bridal, engagement and hair spa now show only matching reviews; duplicate hardcoded reviews removed; policy in `docs/seo/planning/review-policy.md` |
 
 ---
 
@@ -314,6 +315,7 @@ real process + timings · aftercare · 8–10 FAQs + FAQPage schema · trust box
 - docs/seo/planning/founder-questions.md
 - docs/seo/planning/founder-questions-docx.md
 - docs/seo/planning/page-build-todo.md
+- docs/seo/planning/review-policy.md
 - docs/seo/opportunities/README.md
 - docs/seo/opportunities/commercial-pages.md
 - docs/seo/opportunities/local-pages.md
@@ -378,3 +380,4 @@ real process + timings · aftercare · 8–10 FAQs + FAQPage schema · trust box
 | 2026-11-16 | T47 | ⬜ → 🟡 | Founder questionnaire created: 112 questions across 14 sections, blocking items marked, eight minimum unblockers listed |
 | 2026-11-16 | T47 | update | Founder trimmed the list; file now has 71 questions in the `2.1, question → destination.` format with no headings |
 | 2026-11-16 | T48 | ⬜ → 🟡 | Page build to-do created; keratin ready, perming blocked on seven answers, URL pattern undecided |
+| 2026-11-16 | T49 | ⬜ → 🟡 | Review relevance policy shipped: cluster-based filtering, non-Kalpana staff names excluded, bridal now shows one relevant review, duplicates removed; build/lint pass |

@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import Image from "next/image"
 import { businessInfo } from "@/data/businessInfo"
-import { salonReviews } from "@/data/reviews"
+import { publicReviews } from "@/lib/reviews"
 
 interface Review {
   name: string
@@ -19,8 +19,8 @@ interface Review {
 // Color palette for user icons
 const ICON_COLORS = ["#53675C", "#F8C8DC", "#8B9A8E", "#A68A89", "#6B7F73", "#9B8B7E"]
 
-// Real reviews supplied by the client (docs/Anaplak_Reviews.xlsx)
-const REVIEWS: Review[] = salonReviews.map((review, index) => ({
+// Only reviews that do not name staff other than Kalpana
+const REVIEWS: Review[] = publicReviews.map((review, index) => ({
   name: review.author,
   role: "Google review",
   iconColor: ICON_COLORS[index % ICON_COLORS.length],

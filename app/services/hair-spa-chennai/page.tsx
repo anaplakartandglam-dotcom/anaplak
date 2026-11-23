@@ -34,8 +34,6 @@ export default function Page() {
                 ],
                 testimonials: [
                     { text: "We visited Anaplak Saloon today and had a truly wonderful experience. The place itself is beautiful. My treatment transformed my hair completely. The staff are welcoming and attentive.", name: "Surya Prakash", service: "Hair Treatment" },
-                    { text: "I also took a dandruff treatment, and I'm fully satisfied with the results and the way they handled everything professionally. Highly recommended for anyone looking for quality hair care.", name: "Manesh D", service: "Dandruff Treatment" },
-                    { text: "Vignesh, Ranjini thanks for the Keratin treatment. Salon very beautiful, what respects! Parking available, Kalpana & Anto very good talking with me.", name: "Ruth Njoy", service: "Keratin Treatment" },
                 ],
             }}
             customSection={
@@ -60,7 +58,7 @@ export default function Page() {
                 </section>
                 <GoogleReviews
                     limit={3}
-                    keywords={["hair spa", "dandruff", "scalp"]}
+                    cluster="hair-spa"
                     heading="Hair spa reviews from Google"
                 />
                 </>

@@ -32,14 +32,13 @@ export default function Page() {
                     { q: "Can the makeup be customized?", a: "Absolutely. Every look is customized according to your outfit, preferences, and event style ,  from soft natural finishes to glamorous evening looks." },
                 ],
                 testimonials: [
-                    { text: "I absolutely loved all three looks she created for me! Each look was exactly what I had envisioned and suited every occasion perfectly. Highly recommended!", name: "Anisha Kamal", service: "Engagement Makeup" },
                     { text: "I came here to do my Saree Pre Pleating and Saree Draping, it was a wonderful experience. Calm salon, well behaved staff and ambience was great.", name: "Sam Sam", service: "Engagement & Draping" },
                 ],
             }}
             customSection={
                 <GoogleReviews
                     limit={3}
-                    keywords={["engagement", "bridal", "wedding", "makeup", "draping"]}
+                    cluster="engagement"
                     heading="Engagement reviews from Google"
                 />
             }

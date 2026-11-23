@@ -35,7 +35,6 @@ export default function Page() {
                     { q: "What is the difference between HD and Air Brush makeup?", a: "HD makeup is applied traditionally using brushes and sponges, while Air Brush makeup uses specialized equipment for a lightweight, long-lasting finish." },
                 ],
                 testimonials: [
-                    { text: "I absolutely loved all three looks she created for me! Each look was exactly what I had envisioned and suited every occasion perfectly. She paid attention to every detail and made sure I felt confident and beautiful throughout.", name: "Anisha Kamal", service: "Bridal" },
                     { text: "I came here to do my Saree Pre Pleating and Saree Draping, it was a wonderful experience. Calm salon, well behaved staff and ambience was great. I will surely suggest for Premium Salon Services.", name: "Sam Sam", service: "Bridal & Draping" },
                 ],
             }}
@@ -60,7 +59,7 @@ export default function Page() {
                 </section>
                 <GoogleReviews
                     limit={3}
-                    keywords={["bridal", "wedding", "saree", "draping", "makeup"]}
+                    cluster="bridal"
                     heading="Bridal reviews from Google"
                 />
                 </>

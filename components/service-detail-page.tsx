@@ -13,6 +13,7 @@ import TrackLink from "@/components/track-link"
 import BlogCard from "@/components/blog/BlogCard"
 import { getBlogsForService } from "@/data/blogData"
 import { toHashtags } from "@/lib/hashtags"
+import { mentionsOtherStaff } from "@/lib/reviews"
 
 export interface ServiceDetailMeta {
     title: string
@@ -80,7 +81,10 @@ export default function ServiceDetailPage({ data, customSection }: { data: Servi
     const relatedBlogs = getBlogsForService(data.slug, 3)
     const serviceHashtags = toHashtags([...(simpleServiceHashtags[data.category] ?? []), ...(data.keywords ?? [])], 10)
     const p = data.pricing
-    const testimonials = data.testimonials && data.testimonials.length > 0 ? data.testimonials : defaultTestimonials
+    const rawTestimonials = data.testimonials && data.testimonials.length > 0 ? data.testimonials : defaultTestimonials
+    const testimonials = rawTestimonials.filter(
+        (testimonial) => !mentionsOtherStaff(testimonial.text) && !mentionsOtherStaff(testimonial.name)
+    )
 
     const allFaqs = [...data.faqs, ...(PAA_BY_SERVICE[data.slug] ?? [])]
 
