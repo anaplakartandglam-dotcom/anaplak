@@ -53,8 +53,7 @@ export default function GoogleReviews({
               <p className="text-gray-300 text-sm leading-relaxed mb-4">{review.text}</p>
               <p className="text-white font-semibold">{review.author}</p>
               <p className="text-gray-500 text-xs mt-1">
-                {review.service ? `${review.service} · ` : ""}
-                {formatReviewDate(review.date)}
+                {[review.service, formatReviewDate(review)].filter(Boolean).join(" · ")}
               </p>
             </article>
           ))}

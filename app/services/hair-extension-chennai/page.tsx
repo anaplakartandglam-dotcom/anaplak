@@ -32,7 +32,6 @@ export default function Page() {
                     { q: "Are extensions suitable for thin hair?", a: "Yes. A consultation helps determine the most suitable method for your hair density. Nano extensions in particular work very well for finer hair types." },
                     { q: "How often do extensions require maintenance?", a: "Maintenance schedules vary depending on the extension type and natural hair growth. We provide detailed aftercare guidance specific to your chosen method." },
                 ],
-                testimonials: [],
             }}
             customSection={
                 <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 bg-[#0E0E0E] border-t border-white/10">

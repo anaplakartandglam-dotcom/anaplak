@@ -16,6 +16,7 @@ export default function Page() {
     const service = getServiceBySlug(slug)!
     return (
         <ServiceDetailPage
+            hideTestimonials
             data={{
                 ...service,
                 heroTagline: "Hair Spa in Chennai, Maduravoyal",
@@ -31,9 +32,6 @@ export default function Page() {
                     { q: "Is a hair spa the same as keratin or hair botox?", a: "No. A hair spa is deep conditioning and maintenance. Keratin, smoothing and hair botox are treatments for specific problems such as frizz, damage or texture. If your hair is breaking, ask for a repair treatment instead." },
                     { q: "How much does a hair spa cost in Chennai?", a: "At Anaplak, a classic hair spa is ₹3,000. Shea and 3TENX hair spas start at ₹4,000. Prices are on our salon menu." },
                     { q: "Is a hair spa safe after colouring?", a: "Yes, a conditioning mask is usually helpful after colouring. Tell the stylist when you last coloured your hair so the mask and timing suit your hair." },
-                ],
-                testimonials: [
-                    { text: "We visited Anaplak Saloon today and had a truly wonderful experience. The place itself is beautiful. My treatment transformed my hair completely. The staff are welcoming and attentive.", name: "Surya Prakash", service: "Hair Treatment" },
                 ],
             }}
             customSection={

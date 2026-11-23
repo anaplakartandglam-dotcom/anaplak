@@ -28,9 +28,6 @@ export default function Page() {
                     { q: "Are anti-aging treatments safe for all skin types?", a: "Yes. Our treatments are customized based on your skin type and concerns. A thorough skin assessment is performed before any treatment." },
                     { q: "How soon will I see results?", a: "Some results are visible immediately. Optimal results build over a series of treatments. We provide continued improvement recommendations for long-term benefits." },
                 ],
-                testimonials: [
-                    { text: "The face service was relaxing and left my skin feeling fresh and glowing. Clean place, great customer care and excellent results.", name: "Raghul", service: "Anti-Aging Facial" },
-                ],
             }}
         />
     )

@@ -31,9 +31,6 @@ export default function Page() {
                     { q: "Should I arrive with makeup on?", a: "It's best to arrive with a clean face so we can properly prepare your skin and create a fresh, long-lasting base." },
                     { q: "Do you offer makeup for group bookings?", a: `Please contact the salon directly at ${businessInfo.phone.primaryDisplay} to discuss group or event makeup requirements for parties and celebrations.` },
                 ],
-                testimonials: [
-                    { text: "I absolutely loved all three looks she created for me! Each look was exactly what I had envisioned and suited every occasion perfectly. Thank you for bringing my ideas to life so flawlessly. Highly recommended!", name: "Anisha Kamal", service: "Party Makeup" },
-                ],
             }}
         />
     )

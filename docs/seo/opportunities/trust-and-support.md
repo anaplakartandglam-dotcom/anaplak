@@ -4,7 +4,7 @@ These pages rarely rank alone, but they improve E-E-A-T, internal linking and AI
 
 ## 1. Reviews hub — `/reviews`
 
-- Show all 15 reviews from `data/reviews.ts` (author, stars, date, service).
+- Show all 16 filtered reviews from `data/reviews.ts` (author, stars, date, service).
 - Summary: 4.8 from 154 Google reviews.
 - "Read all reviews on Google" link to the profile.
 - Filter by bridal, hair, nails and facials.

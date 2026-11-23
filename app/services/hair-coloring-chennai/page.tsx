@@ -30,7 +30,6 @@ export default function Page() {
                     { q: "Which colour suits my skin tone?", a: "A professional consultation helps determine the most flattering colour options based on your skin tone, hair condition, and personal style." },
                     { q: "How long will my colour last?", a: "Longevity varies depending on colour type, maintenance routine, and hair care habits. Using colour-safe products and scheduling regular touch-ups helps extend results." },
                 ],
-                testimonials: [],
             }}
         />
     )

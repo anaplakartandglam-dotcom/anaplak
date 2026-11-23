@@ -124,7 +124,7 @@ The page currently states only “Ground floor parking is available at the build
 | Pre-existing claims | “Founded 2020” and “1000+ happy clients” were already in the copy and were not independently verified | Client |
 
 Google review fetching was removed at the client’s request. All review sections now read
-the 15 reviews supplied in `docs/Anaplak_Reviews.xlsx`; there is no Places API dependency.
+the 16 filtered reviews supplied in `docs/Anaplak_Reviews.xlsx`; there is no Places API dependency.
 
 ## 8. Commits on `seo-fixes`
 

@@ -35,10 +35,6 @@ export default function Page() {
                     { q: "Can I do hair botox after colouring or bleaching?", a: "Yes. Hair botox is often recommended after colouring or bleaching because it helps restore moisture and softness. We assess your hair during consultation to confirm timing and intensity." },
                     { q: "How much does hair botox cost in Chennai?", a: "At Anaplak Art and Glam, hair botox starts at ₹8,000. The final price depends on hair length, density and the level of damage, and is confirmed before the service begins." },
                 ],
-                testimonials: [
-                    { text: "We visited Anaplak Saloon today and had a truly wonderful experience. The place itself is beautiful. My treatment transformed my hair completely. The staff are welcoming and attentive.", name: "Surya Prakash", service: "Hair Treatment" },
-                    { text: "The ambiance was very relaxing and premium, and the service was excellent from start to finish. I took a dandruff treatment and I'm fully satisfied with the results and the way they handled everything professionally.", name: "Manesh D", service: "Hair Treatment" },
-                ],
             }}
             customSection={
                 <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 bg-[#0E0E0E] border-t border-white/10">

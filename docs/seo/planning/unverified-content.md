@@ -22,7 +22,7 @@ Use this file for anything that is not in the repo, not in `app/menu/page.tsx`, 
 | 14 | Landmarks | 3–4 nearby landmarks for the Maduravoyal page. | `/salon-in-maduravoyal` | Salon founder |
 | 15 | Parking | Capacity and two-wheeler parking. The page currently says only “Ground floor parking is available”. | `/salon-in-maduravoyal` | Salon founder |
 | 16 | Address format | Confirm the final street-address order. | `data/businessInfo.ts` | Account team |
-| 17 | Reviews | Confirm the 15 reviews in `docs/Anaplak_Reviews.xlsx` are current and may be quoted with names and dates. | All review sections | Account team |
+| 17 | Reviews | Confirm the 16 filtered reviews in `docs/Anaplak_Reviews.xlsx` are current and may be quoted with names and dates. | All review sections | Account team |
 
 ## Confirmed menu anchors
 

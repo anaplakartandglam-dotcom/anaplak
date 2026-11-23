@@ -29,9 +29,6 @@ export default function Page() {
                     { q: "Which facial is best for glowing skin?", a: "The Skin Brightening Facial is a popular choice for enhanced radiance. A consultation helps determine the most suitable facial based on your skin type and goals." },
                     { q: "Can facials help with dull skin?", a: "Many facial treatments are designed to refresh and improve the appearance of dull-looking skin by removing dead skin cells and replenishing moisture." },
                 ],
-                testimonials: [
-                    { text: "The face service was relaxing and left my skin feeling fresh and glowing. Clean place, great customer care and excellent results.", name: "Raghul", service: "Facial" },
-                ],
             }}
         />
     )

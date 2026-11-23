@@ -14,7 +14,7 @@ Build a page only if it has a **different search intent**, **real information th
 | P0 | Men's grooming hub | `/mens-grooming` | Menu already has men's cuts, beard, colour, patch and packages | None |
 | P0 | Kids salon | `/kids-salon` | Menu has kids cut (₹650/₹750) and kids makeup (₹3,000) | Confirm current kids services |
 | P0 | Packages & offers | `/packages` | Four packages already exist on the menu; packages get their own searches | Confirm offer validity and dates |
-| P0 | Reviews hub | `/reviews` | 15 real reviews are already in the repo; supports trust and brand searches | Confirm reviews are current |
+| P0 | Reviews hub | `/reviews` | 16 filtered reviews are already in the repo; supports trust and brand searches | Confirm reviews are current |
 | P0 | FAQ hub | `/faqs` | Collects real questions in one place; supports AEO and internal links | Answers must be verified |
 | P0 | Guides hub | `/guides` | Gives the 19+ blog posts a topical home and stronger internal linking | None |
 | P1 | Gallery categories | `/gallery/bridal`, `/gallery/hair`, `/gallery/nails` | Category intent and more image-search entry points | Enough unique photos per category |

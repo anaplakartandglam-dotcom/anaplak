@@ -30,10 +30,6 @@ export default function Page() {
                     { q: "Do you provide runway makeup?", a: "Yes. Runway makeup services can be customized according to the designer's vision and event requirements." },
                     { q: "How early should I book?", a: "For commercial shoots and fashion projects, advance booking is recommended to ensure availability and allow time for creative planning." },
                 ],
-                testimonials: [
-                    { text: "I absolutely loved all three looks she created for me! Each look was exactly what I had envisioned and suited every occasion perfectly. Thank you for bringing my ideas to life so flawlessly. Highly recommended!", name: "Anisha Kamal", service: "Party Makeup" },
-                    { text: "Stylist Kalpana did an excellent job with my haircut. She understood exactly what I wanted and delivered it perfectly. Very professional and friendly service.", name: "Aravindhan V", service: "Haircut" },
-                ],
             }}
         />
     )

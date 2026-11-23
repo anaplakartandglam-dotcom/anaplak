@@ -32,11 +32,6 @@ export default function Page() {
                     { q: "Do you offer hair spa and dandruff treatments?", a: "Yes. We offer hair spa from ₹3,000 for deep nourishment, dandruff treatment from ₹4,000 for scalp health, and hair dryness spa from ₹4,000 for intensive moisture therapy." },
                     { q: "Will my hair become permanently straight?", a: "No. Most texture treatments gradually fade over time as new hair growth occurs. They improve manageability rather than permanently altering hair structure." },
                 ],
-                testimonials: [
-                    { text: "Vignesh, Ranjini thanks for the Keratin treatment. Salon very beautiful, what respects! Parking available, Kalpana & Anto very good talking with me.", name: "Ruth Njoy", service: "Keratin Treatment" },
-                    { text: "We visited Anaplak Saloon today and had a truly wonderful experience. The place itself is beautiful. My treatment transformed my hair completely. The staff are welcoming and attentive.", name: "Surya Prakash", service: "Hair Treatment" },
-                    { text: "I also took a dandruff treatment, and I'm fully satisfied with the results and the way they handled everything professionally. Highly recommended for anyone looking for quality hair care.", name: "Manesh D", service: "Dandruff Treatment" },
-                ],
             }}
             customSection={
                 <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 bg-[#0E0E0E] border-t border-white/10">

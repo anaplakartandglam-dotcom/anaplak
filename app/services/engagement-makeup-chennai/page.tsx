@@ -16,6 +16,7 @@ export default function Page() {
     const service = getServiceBySlug(slug)!
     return (
         <ServiceDetailPage
+            hideTestimonials
             data={{
                 ...service,
                 heroTagline: "Engagement Makeup in Chennai, Maduravoyal, Look Stunning for Your Special Celebration",
@@ -30,9 +31,6 @@ export default function Page() {
                     { q: "Is engagement makeup suitable for photoshoots?", a: "Yes. HD makeup techniques are specifically designed to photograph beautifully under professional lighting, making them ideal for engagement photoshoots." },
                     { q: "How early should I book?", a: "Booking at least a few weeks in advance is recommended, especially during wedding seasons when dates fill quickly." },
                     { q: "Can the makeup be customized?", a: "Absolutely. Every look is customized according to your outfit, preferences, and event style ,  from soft natural finishes to glamorous evening looks." },
-                ],
-                testimonials: [
-                    { text: "I came here to do my Saree Pre Pleating and Saree Draping, it was a wonderful experience. Calm salon, well behaved staff and ambience was great.", name: "Sam Sam", service: "Engagement & Draping" },
                 ],
             }}
             customSection={

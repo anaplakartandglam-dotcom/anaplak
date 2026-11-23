@@ -30,11 +30,6 @@ export default function Page() {
                     { q: "How often should I get a haircut?", a: "Most people benefit from a haircut every 6 to 8 weeks, although this varies based on hair type and style preferences." },
                     { q: "Do you provide styling for special events?", a: "Yes. We offer party styling, bridal styling, reception hairstyles, and occasion-specific hair services including updos and blow dries." },
                 ],
-                testimonials: [
-                    { text: "Vignesh did an excellent job, understood exactly what I wanted, and the final result was perfect. The staff members were very friendly, polite, and professional.", name: "Bala Murugan", service: "Haircut" },
-                    { text: "Absolutely loved my haircut by Danny. He really listened to what I wanted and delivered a clean, stylish cut. Friendly, professional, and highly recommended.", name: "Mohan Raj", service: "Haircut" },
-                    { text: "Stylist Kalpana did an excellent job with my haircut. She understood exactly what I wanted and delivered it perfectly. Very professional and friendly service.", name: "Aravindhan V", service: "Haircut" },
-                ],
             }}
         />
     )

@@ -29,11 +29,6 @@ export default function Page() {
                     { q: "Which extension type is best for me?", a: "The ideal option depends on your lifestyle, desired appearance, and nail goals. Gel extensions offer natural flexibility, acrylic is durable, and poly gel combines strength with flexibility. A consultation helps determine the best choice." },
                     { q: "Do I need refills for my extensions?", a: "Refills help maintain the appearance and structure of nail extensions as your natural nails grow. We recommend scheduling refills based on your extension type and growth rate." },
                 ],
-                testimonials: [
-                    { text: "Ragshree was very patient and did neat nail art work. Really happy with how it turned out!", name: "Archana Mohan", service: "Nail Art" },
-                    { text: "Shui Shui was very friendly, patient, and professional. She made me feel comfortable and handled everything with great care. Highly recommended!", name: "Roshini Pooja", service: "Acrylic Nails" },
-                    { text: "Ended up doing an emergency gel polish session. Pavithra did an amazing job, she clearly knows what she's doing. Really happy with how it turned out!", name: "Renuka Jayaraman", service: "Gel Polish" },
-                ],
             }}
         />
     )

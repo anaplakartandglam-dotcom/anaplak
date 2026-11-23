@@ -28,11 +28,6 @@ export default function Page() {
                     { q: "Do you use sterilized tools?", a: "Yes, all tools are thoroughly sanitized between clients. Hygiene is our priority and we follow strict cleaning protocols." },
                     { q: "What's the difference between classic and spa manicure?", a: "The spa manicure includes extended massage, deeper exfoliation, and additional nourishing treatments compared to the classic version, providing a more luxurious and relaxing experience." },
                 ],
-                testimonials: [
-                    { text: "Had a wonderful experience. I had my pedicure done here! Very friendly people. Had great care and the massage chair was amazing during the pedicure session.", name: "Santhosh Anto", service: "Pedicure" },
-                    { text: "I came here to do my Saree Pre Pleating and Saree Draping, it was a wonderful experience. I also had a Signature pedicure and got classic manicure free! Thanks Anaplak and thank you Kalpana.", name: "Sam Sam", service: "Pedicure & Manicure" },
-                    { text: "Very nice experience especially pedicure with experienced staff Ragashree. I felt very cool and nice services worth for cost paid.", name: "Abdul Samadhu", service: "Pedicure" },
-                ],
             }}
         />
     )

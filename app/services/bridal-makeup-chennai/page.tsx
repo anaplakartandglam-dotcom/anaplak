@@ -16,6 +16,7 @@ export default function Page() {
     const service = getServiceBySlug(slug)!
     return (
         <ServiceDetailPage
+            hideTestimonials
             data={{
                 ...service,
                 heroTagline: "Bridal Makeup in Chennai, Maduravoyal, Look Stunning on Your Wedding Day",
@@ -33,9 +34,6 @@ export default function Page() {
                     { q: "How long does bridal makeup take?", a: "A complete bridal makeover generally takes between 4 and 6 hours depending on the chosen look and complexity." },
                     { q: "Is HD makeup better than regular bridal makeup?", a: "HD makeup provides a smoother, camera-friendly finish and is often preferred for professional wedding photography." },
                     { q: "What is the difference between HD and Air Brush makeup?", a: "HD makeup is applied traditionally using brushes and sponges, while Air Brush makeup uses specialized equipment for a lightweight, long-lasting finish." },
-                ],
-                testimonials: [
-                    { text: "I came here to do my Saree Pre Pleating and Saree Draping, it was a wonderful experience. Calm salon, well behaved staff and ambience was great. I will surely suggest for Premium Salon Services.", name: "Sam Sam", service: "Bridal & Draping" },
                 ],
             }}
             customSection={

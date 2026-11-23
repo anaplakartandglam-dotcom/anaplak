@@ -29,11 +29,6 @@ export default function Page() {
                     { q: "Does threading help shape eyebrows?", a: "Yes. Threading is one of the most popular and precise methods for eyebrow shaping and definition, allowing for clean, well-defined arches." },
                     { q: "Can I book multiple services together?", a: "Yes. Many clients combine threading and waxing services in a single appointment for complete grooming. Contact us to discuss your requirements." },
                 ],
-                testimonials: [
-                    { text: "Went to Anaplak for an urgent threading appointment and it turned out to be the best decision of the day. Quick service and great results! Pavithra did an amazing job.", name: "Renuka Jayaraman", service: "Threading & Nails" },
-                    { text: "I had visited this place for the first time. Daniel did my haircut, I did layer cut and it was just wow! I also did my eyebrows from Ranjini, thank you so much.", name: "Shashikala M", service: "Threading & Haircut" },
-                    { text: "Excellent service by Vignesh. Eyebrows, ambience, warm welcome staffs. Keep rocking!", name: "Anand V", service: "Threading" },
-                ],
             }}
         />
     )

@@ -13,7 +13,8 @@ import TrackLink from "@/components/track-link"
 import BlogCard from "@/components/blog/BlogCard"
 import { getBlogsForService } from "@/data/blogData"
 import { toHashtags } from "@/lib/hashtags"
-import { mentionsOtherStaff } from "@/lib/reviews"
+import { getReviews } from "@/lib/reviews"
+import type { ReviewCluster } from "@/data/reviews"
 
 export interface ServiceDetailMeta {
     title: string
@@ -30,7 +31,6 @@ export interface ServiceDetailData extends ServicePageData {
     expectedResult: string
     pricing: { startingAt: string; duration: string; note?: string; disclaimer?: string }
     faqs: { q: string; a: string }[]
-    testimonials?: { text: string; name: string; service: string }[]
     customSection?: React.ReactNode
 }
 
@@ -62,11 +62,21 @@ export function StarRating() {
     )
 }
 
-const defaultTestimonials = [
-    { text: "We had a wonderful experience at this salon today! From the moment we walked in, the hospitality was top-notch and the ambience was so relaxing and stylish. The haircuts turned out perfectly for my daughters.", name: "Satish Kumar", service: "Hair Styling" },
-    { text: "One of the best salons in Maduravoyal. Wonderful experience — I had my pedicure done here! Very friendly people, great care, and the massage chair was amazing during the pedicure session. Highly recommended for haircut and styling.", name: "Santhosh Anto", service: "Haircut & Pedicure" },
-    { text: "The ambiance was very relaxing and premium, and the service was excellent from start to finish. I took a dandruff treatment and I'm fully satisfied with the results and the way they handled everything professionally.", name: "Manesh D", service: "Hair Treatment" },
-]
+const REVIEW_CLUSTER: Record<string, ReviewCluster> = {
+    "bridal-makeup-chennai": "bridal",
+    "engagement-makeup-chennai": "engagement",
+    "party-makeup-chennai": "party",
+    "fashion-editorial-makeup-chennai": "party",
+    "hair-styling-chennai": "haircut",
+    "hair-treatment-chennai": "hair-treatment",
+    "hair-spa-chennai": "hair-spa",
+    "hair-colouring-chennai": "hair-colour",
+    "hair-extension-chennai": "extensions",
+    "manicure-pedicure-chennai": "manicure",
+    "threading-waxing-chennai": "threading",
+    "nail-art-extension-chennai": "nail-art",
+    "facial-treatments-chennai": "facials",
+}
 
 const simpleServiceHashtags: Record<string, string[]> = {
     Bridal: ["bridal", "bridal makeup", "wedding makeup"],
@@ -76,13 +86,21 @@ const simpleServiceHashtags: Record<string, string[]> = {
     Salon: ["salon", "beauty", "beauty salon"],
 }
 
-export default function ServiceDetailPage({ data, customSection }: { data: ServiceDetailData; customSection?: React.ReactNode }) {
+export default function ServiceDetailPage({
+    data,
+    customSection,
+    hideTestimonials = false,
+}: {
+    data: ServiceDetailData
+    customSection?: React.ReactNode
+    hideTestimonials?: boolean
+}) {
     const relatedServices = getRelatedServices(data.slug, 3)
     const relatedBlogs = getBlogsForService(data.slug, 3)
     const serviceHashtags = toHashtags([...(simpleServiceHashtags[data.category] ?? []), ...(data.keywords ?? [])], 10)
     const p = data.pricing
-    const rawTestimonials = data.testimonials && data.testimonials.length > 0 ? data.testimonials : defaultTestimonials
-    const testimonials = rawTestimonials.filter((testimonial) => !mentionsOtherStaff(testimonial.text))
+    const cluster = REVIEW_CLUSTER[data.slug]
+    const testimonials = hideTestimonials || !cluster ? [] : getReviews(cluster, 3)
 
     const allFaqs = [...data.faqs, ...(PAA_BY_SERVICE[data.slug] ?? [])]
 
@@ -351,7 +369,7 @@ export default function ServiceDetailPage({ data, customSection }: { data: Servi
                             <div key={idx} className="bg-[#1B1B1B] border border-[#2A2A2A] rounded-xl p-6">
                                 <StarRating />
                                 <p className="text-gray-300 text-sm mt-4 leading-relaxed">&ldquo;{t.text}&rdquo;</p>
-                                <div className="mt-4 pt-4 border-t border-[#2A2A2A]"><p className="text-white font-medium text-sm">{t.name}</p></div>
+                                <div className="mt-4 pt-4 border-t border-[#2A2A2A]"><p className="text-white font-medium text-sm">{t.author}</p></div>
                             </div>
                         ))}
                     </div>
