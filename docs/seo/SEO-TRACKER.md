@@ -148,7 +148,7 @@ Priority order: S8 → S3 → S2 → S5 → S7 → S9 → S4 → S6 → S1.
 | T47 | Founder clarification questionnaire | 🟡 | Albin | S | — | Waiting on founder | `founder-questions.md` is the compact list; `founder-questions-docx.md` is Word-ready (title, H2 sections, bold numbering, “Used on” lines); 71 questions in 9 sections |
 | T48 | Page build to-do tracker | 🟡 | Albin | S | — | In progress | `docs/seo/planning/page-build-todo.md` documents every page URL and status for the hair treatment cluster; keratin is ready to build, perming is blocked on seven owner answers, and the URL-pattern decision is open |
 | T49 | Review relevance and staff-name policy | 🟡 | Albin | S | Deploy | Not committed/released | All service pages draw from the 16 filtered reviews via a service→cluster map; hardcoded testimonials deleted; reviews naming any staff other than Kalpana are excluded (reviewer names ignored, Anto is a client); if a service has no exact review, three general reviews that mention no service are used; policy in `docs/seo/planning/review-policy.md` |
-| T50 | Academy hub and four course pages | 🟡 | Albin | S | Deploy | Not committed/released | `/academy` plus makeup (15 days), saree draping (1 day), hairstyling (60 days) and nail art (7 days); Course, FAQPage and BreadcrumbList schema; WhatsApp syllabus CTA; fee, instalments and refund terms on request; Anaplak certificate (no external recognition claim); internship; men, online and weekend batches; in sitemap and footer |
+| T50 | Academy hub and four course pages | 🟡 | Albin | S | Deploy | Not committed/released | `/academy` plus makeup (15 days), saree draping (1 day), hairstyling (60 days) and nail art (7 days); Course, FAQPage and BreadcrumbList schema; WhatsApp syllabus CTA; fee, instalments and refund terms on request; Anaplak certificate (no external recognition claim); internship; men, online and weekend batches; linked from desktop nav, mobile nav, footer and sitemap |
 
 ---
 
@@ -386,3 +386,4 @@ real process + timings · aftercare · 8–10 FAQs + FAQPage schema · trust box
 | 2026-11-23 | T49 | update | Replaced all hardcoded testimonials with the 16 client-filtered reviews mapped by service; unmatched sections hidden; no non-Kalpana staff text |
 | 2026-11-23 | T49 | update | Added general fallback for services with no exact review; fallback reviews must not mention any service |
 | 2026-11-23 | T50 | ⬜ → 🟡 | Academy hub and 4 course pages built with durations, syllabus, fee-on-request CTA, certificate, internship and Course schema; sitemap 49 URLs; check:titles 0 issues |
+| 2026-11-23 | T50 | update | Academy added to the desktop and mobile navbar; nav spacing tightened at lg so seven items fit |

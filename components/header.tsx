@@ -20,6 +20,7 @@ export default function Header() {
   const navItems = [
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
+    { label: "Academy", href: "/academy" },
     { label: "Menu", href: "/menu" },
     { label: "Gallery", href: "/gallery" },
     { label: "Blogs", href: "/blogs" },
@@ -120,12 +121,12 @@ export default function Header() {
           </Link>
 
           {/* Desktop Menu (FIXED) */}
-          <nav className="hidden lg:flex gap-6 items-center">
+          <nav className="hidden lg:flex gap-4 xl:gap-6 items-center">
             {navItems.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
-                className="text-white/90 text-[15px] font-bold tracking-[3px] uppercase hover:text-[#F8C8DC] transition"
+                className="text-white/90 text-[13px] xl:text-[15px] font-bold tracking-[2px] xl:tracking-[3px] uppercase hover:text-[#F8C8DC] transition"
               >
                 {item.label}
               </Link>
