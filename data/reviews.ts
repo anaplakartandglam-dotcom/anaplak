@@ -120,7 +120,7 @@ export const salonReviews: SalonReview[] = [
     date: "2026-06-08",
     service: "Keratin Treatment",
     clusters: ["keratin", "hair-treatment"],
-    staffMentioned: ["Vignesh", "Ranjini", "Anto", "Nancy", "Kalpana"],
+    staffMentioned: ["Vignesh", "Ranjini", "Nancy", "Kalpana"],
     text: "Vignesh, Ranjini Thanks for the Keratin treatment, saloon very beautiful wow what respects. Parking available, Kalpana & Anto very good talking with me. by Nancy",
   },
   {

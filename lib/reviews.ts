@@ -1,7 +1,8 @@
 import { salonReviews, type ReviewCluster, type SalonReview } from "@/data/reviews"
 
 // Staff who must not be named in public review text. Kalpana is the founder and is allowed.
-const OTHER_STAFF = /\b(vignesh|ranjini|rajani|lavanya|pavithra|daniel|divya|ilavarasan|hari|anto|nancy)\b/i
+// Reviewer names are not checked: a client may share a name with staff.
+const OTHER_STAFF = /\b(vignesh|ranjini|rajani|lavanya|pavithra|daniel|divya|ilavarasan|hari|nancy)\b/i
 
 export function mentionsOtherStaff(text: string): boolean {
   return OTHER_STAFF.test(text)
@@ -10,7 +11,7 @@ export function mentionsOtherStaff(text: string): boolean {
 export function isPublishableReview(review: SalonReview): boolean {
   const named = review.staffMentioned ?? []
   if (named.some((name) => name.toLowerCase() !== "kalpana")) return false
-  return !mentionsOtherStaff(review.text) && !mentionsOtherStaff(review.author)
+  return !mentionsOtherStaff(review.text)
 }
 
 export const publicReviews: SalonReview[] = salonReviews.filter(isPublishableReview)

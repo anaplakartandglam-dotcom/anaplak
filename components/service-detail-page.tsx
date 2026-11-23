@@ -82,9 +82,7 @@ export default function ServiceDetailPage({ data, customSection }: { data: Servi
     const serviceHashtags = toHashtags([...(simpleServiceHashtags[data.category] ?? []), ...(data.keywords ?? [])], 10)
     const p = data.pricing
     const rawTestimonials = data.testimonials && data.testimonials.length > 0 ? data.testimonials : defaultTestimonials
-    const testimonials = rawTestimonials.filter(
-        (testimonial) => !mentionsOtherStaff(testimonial.text) && !mentionsOtherStaff(testimonial.name)
-    )
+    const testimonials = rawTestimonials.filter((testimonial) => !mentionsOtherStaff(testimonial.text))
 
     const allFaqs = [...data.faqs, ...(PAA_BY_SERVICE[data.slug] ?? [])]
 
