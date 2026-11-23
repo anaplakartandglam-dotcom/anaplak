@@ -64,7 +64,7 @@ Decision: ⬜ not made.
 | Hair extensions | `sub-service-pages.md` | ⬜ planned |
 | Facials | `sub-service-pages.md` | ⛔ HydraFacial blocked |
 | Nails | `sub-service-pages.md` | ⬜ planned |
-| Academy | `academy-pages.md` | ⛔ blocked on course details |
+| Academy | `academy-pages.md` | ✅ hub + 4 core courses live; sub-pages planned |
 | Blog posts | `blog-posts.md` | ⬜ planned |
 | Hubs and trust pages | `../opportunities/README.md` | ⬜ planned |
 

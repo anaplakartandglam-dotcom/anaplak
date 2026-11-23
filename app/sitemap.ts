@@ -3,6 +3,7 @@ import { statSync } from 'node:fs'
 import { join } from 'node:path'
 import { blogData } from '@/data/blogData'
 import { servicePages } from '@/data/serviceData'
+import { coursePages } from '@/data/courseData'
 
 const baseUrl = 'https://anaplakartandglamsalon.com'
 
@@ -87,6 +88,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
             changeFrequency: 'monthly',
             priority: 0.6,
         },
+        {
+            url: `${baseUrl}/academy`,
+            lastModified: modifiedAt('app/academy/page.tsx', 'data/courseData.ts'),
+            changeFrequency: 'monthly',
+            priority: 0.8,
+        },
     ]
 
     const blogPages: MetadataRoute.Sitemap = blogData.map((blog) => ({
@@ -105,5 +112,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.85,
     }))
 
-    return [...staticPages, ...blogPages, ...serviceDetailPages]
+    const courseDetailPages: MetadataRoute.Sitemap = coursePages.map((course) => ({
+        url: `${baseUrl}/academy/${course.slug}`,
+        lastModified: modifiedAt(`app/academy/${course.slug}/page.tsx`, 'data/courseData.ts'),
+        changeFrequency: 'monthly' as const,
+        priority: 0.8,
+    }))
+
+    return [...staticPages, ...blogPages, ...serviceDetailPages, ...courseDetailPages]
 }

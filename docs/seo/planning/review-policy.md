@@ -5,7 +5,7 @@
 1. **Relevance first.** A review appears on a page only if it matches that page's service cluster. Bridal pages get bridal and saree reviews, not pedicure or haircut reviews.
 2. **Never edit a review.** Do not rewrite, shorten or redact a client's words. If a review breaks a rule, leave it out.
 3. **Only Kalpana may be named in the review text.** Reviews whose text mentions any other staff member are excluded everywhere. Reviewer names are not checked; a client may share a name with staff. Anto is a client name, not staff.
-4. **Show fewer, never pad.** If a page has one relevant review, show one. Do not fill the row with unrelated reviews. If a page has none, hide the section.
+4. **Show fewer, never pad.** If a page has one relevant review, show one. If it has none, fall back to general reviews that do not mention any service. If there is still nothing, hide the section.
 5. **No review schema.** Reviews are content, not `Review` or `aggregateRating` markup.
 6. **No fake reviews.** Every review must exist in `docs/Anaplak_Reviews.xlsx` or be confirmed by the client.
 7. **No invented dates.** Use the exact date, `dateLabel` for an approximate month such as “Feb 2026”, or leave the date out.
@@ -29,7 +29,7 @@
 | `/services/party-makeup-chennai`, `/services/fashion-editorial-makeup-chennai` | `party` |
 | `/services/hair-styling-chennai` | `haircut` |
 | `/services/hair-treatment-chennai` | `hair-treatment` |
-| `/services/hair-botox-treatment-chennai` | none — no botox-specific review, section hidden |
+| `/services/hair-botox-treatment-chennai` | `botox` — no exact review, general fallback |
 | `/services/hair-spa-chennai` | `hair-spa` |
 | `/services/hair-colouring-chennai` | `hair-colour` |
 | `/services/hair-extension-chennai` | `extensions` |
@@ -37,14 +37,14 @@
 | `/services/threading-waxing-chennai` | `threading` |
 | `/services/nail-art-extension-chennai` | `nail-art` |
 | `/services/facial-treatments-chennai` | `facials` |
-| `/services/anti-aging-treatments-chennai` | none — no anti-aging-specific review, section hidden |
+| `/services/anti-aging-treatments-chennai` | `anti-aging` — no exact review, general fallback |
 
 Bridal, engagement and hair spa use the Google review block, so their standard testimonial block is hidden to avoid duplicates.
 
 ## Adding a review
 
 1. Copy the text, author, rating and date from the Google profile. Do not paraphrase.
-2. Add the clusters: `bridal`, `engagement`, `party`, `saree`, `haircut`, `hair-treatment`, `hair-spa`, `keratin`, `hair-colour`, `extensions`, `facials`, `detan`, `nails`, `nail-art`, `manicure`, `massage`, `threading`, `grooming`, `kids`, `general`.
+2. Add the clusters: `bridal`, `engagement`, `party`, `saree`, `haircut`, `hair-treatment`, `hair-spa`, `keratin`, `botox`, `hair-colour`, `extensions`, `facials`, `anti-aging`, `detan`, `nails`, `nail-art`, `manicure`, `massage`, `threading`, `grooming`, `kids`, `general`.
 3. If the text names staff, add `staffMentioned`. If any named person is not Kalpana, the review will not publish.
 4. Run `npm run lint`, `npx tsc --noEmit` and `npm run build`. Check the rendered page.
 
@@ -61,7 +61,7 @@ Bridal, engagement and hair spa use the Google review block, so their standard t
 - Facials: Raghul (1)
 - Kids: Satish Kumar (1)
 - General: Santhosh Anto, Elavarasan, Mathew, Kelvin, BALA MURUGAN, Maran (6)
-- No published review yet, so the section is hidden: keratin, hair colour, extensions, threading, nail art, anti-aging-specific.
+- No exact review, so the section uses general reviews (Elavarasan, Mathew, BALA MURUGAN): keratin, hair botox, hair colour, extensions, threading, nail art, anti-aging. General reviews that mention a service are excluded from this fallback.
 
 ## Removed
 

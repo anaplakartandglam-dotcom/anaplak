@@ -5,9 +5,17 @@ import { salonReviews, type ReviewCluster, type SalonReview } from "@/data/revie
 const OTHER_STAFF =
   /\b(vignesh|ranjini|rajani|lavanya|pavithra|daniel|danny|divya|ilavarasan|hari|nancy|nikhil|shui|regan|raga\s*shree|ragshree)\b/i
 
+const ANY_SERVICE =
+  /\b(haircut|hair cut|trim|pedicure|manicure|saree|draping|hair spa|spa|dandruff|facial|face service|keratin|botox|smoothening|colour|color|highlights|nails?|nail art|gel|acrylic|threading|waxing|beard|shave|makeup|massage|treatment|extension)\b/i
+
 export function mentionsOtherStaff(text: string): boolean {
   return OTHER_STAFF.test(text)
 }
+
+export function mentionsAnyService(text: string): boolean {
+  return ANY_SERVICE.test(text)
+}
+
 
 export function isPublishableReview(review: SalonReview): boolean {
   const named = review.staffMentioned ?? []
@@ -17,12 +25,20 @@ export function isPublishableReview(review: SalonReview): boolean {
 
 export const publicReviews: SalonReview[] = salonReviews.filter(isPublishableReview)
 
-export function getReviews(cluster?: ReviewCluster, limit = 3): SalonReview[] {
-  const pool = cluster
-    ? publicReviews.filter((review) => review.clusters.includes(cluster))
-    : publicReviews
+// A general review that does not mention any specific service. Used as a fallback
+// only when a service page has no review of its own.
+export function isGeneralFallback(review: SalonReview): boolean {
+  if (!review.clusters.includes("general")) return false
+  return !mentionsAnyService(`${review.text} ${review.service ?? ""}`)
+}
 
-  return pool.slice(0, limit)
+export function getReviews(cluster?: ReviewCluster, limit = 3): SalonReview[] {
+  if (!cluster) return publicReviews.slice(0, limit)
+
+  const exact = publicReviews.filter((review) => review.clusters.includes(cluster))
+  if (exact.length > 0) return exact.slice(0, limit)
+
+  return publicReviews.filter(isGeneralFallback).slice(0, limit)
 }
 
 export function formatReviewDate(review: Pick<SalonReview, "date" | "dateLabel">): string | null {

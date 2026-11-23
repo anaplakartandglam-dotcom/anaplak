@@ -1,6 +1,6 @@
 # Academy pages — titles and URLs
 
-**Status:** planning only. Do not publish until the founder confirms the syllabus, duration, fees and certificate. No course price is on `app/menu/page.tsx`, so none is written here.
+**Status:** the hub and four core course pages are built. Fees are shared on request; no price is published. Sub-level pages remain planned.
 
 ## URL structure
 
@@ -17,25 +17,25 @@ Rules:
 - One `Course` schema per course page. Never invent accreditation, placement or certification.
 - Each page needs: who it is for, what is covered, duration, batch size, what to bring, fees, and an enquiry CTA.
 - Link every course page to the matching salon service page and to the academy hub.
-- Until details are confirmed, keep the pages out of the sitemap or set them `noindex`.
+- Until details are confirmed, keep the pages out of the sitemap or set them `noindex`. The built pages have confirmed durations, certificate and eligibility.
 
 ## Titles
 
-| Type | URL | Title (≤60) | Target query | Blocked on |
+| Type | URL | Title (≤60) | Target query | Status |
 |---|---|---|---|---|
-| Hub | `/academy` | "Makeup & Beauty Courses in Chennai \| Anaplak" | makeup academy in Chennai | Course list + fees |
-| Makeup | `/academy/makeup-course-chennai` | "Makeup Course in Chennai \| Anaplak Academy" | makeup course in Chennai | Syllabus, duration, fees |
-| Makeup | `/academy/makeup-course-chennai/beginner-makeup-course` | "Beginner Makeup Course in Chennai \| Anaplak" | beginner makeup class | Level content, kit |
-| Makeup | `/academy/makeup-course-chennai/bridal-makeup-course` | "Bridal Makeup Course in Chennai \| Anaplak" | bridal makeup course | Bridal module outline |
-| Makeup | `/academy/makeup-course-chennai/personal-makeup-class` | "Personal Makeup Class in Chennai \| Anaplak" | personal makeup class | Class format, hours |
-| Hairstyling | `/academy/hairstyling-course-chennai` | "Hairstyling Course in Chennai \| Anaplak Academy" | hairstyling course | Syllabus, duration, fees |
-| Hairstyling | `/academy/hairstyling-course-chennai/beginner-hairstyling-course` | "Beginner Hairstyling Course in Chennai \| Anaplak" | beginner hair styling class | Level content |
-| Hairstyling | `/academy/hairstyling-course-chennai/bridal-hairstyling-course` | "Bridal Hairstyling Course in Chennai \| Anaplak" | bridal hairstyling course | Bridal module |
-| Hairstyling | `/academy/hairstyling-course-chennai/advanced-hairstyling-course` | "Advanced Hairstyling Course in Chennai \| Anaplak" | advanced hair styling course | Prerequisites |
-| Nail art | `/academy/nail-art-course-chennai` | "Nail Art Course in Chennai \| Anaplak Academy" | nail art course in Chennai | Syllabus, duration, fees |
-| Nail art | `/academy/nail-art-course-chennai/beginner-nail-art-course` | "Beginner Nail Art Course in Chennai \| Anaplak" | nail art class for beginners | Kit, hours |
-| Nail art | `/academy/nail-art-course-chennai/gel-extension-course` | "Gel Extension Course in Chennai \| Anaplak" | gel nail extension course | Product kit, level |
-| Saree draping | `/academy/saree-draping-course-chennai` | "Saree Draping Course in Chennai \| Anaplak" | saree draping class | Confirm the course exists |
+| Hub | `/academy` | "Beauty Courses in Chennai \| Anaplak Academy" | beauty courses in Chennai | ✅ live |
+| Makeup | `/academy/makeup-course-chennai` | "Makeup Course in Chennai \| Anaplak Academy" | makeup course in Chennai | ✅ live, 15 days |
+| Hairstyling | `/academy/hairstyling-course-chennai` | "Hairstyling Course in Chennai \| Anaplak Academy" | hairstyling course | ✅ live, 60 days |
+| Nail art | `/academy/nail-art-course-chennai` | "Nail Art Course in Chennai \| Anaplak Academy" | nail art course in Chennai | ✅ live, 7 days |
+| Saree draping | `/academy/saree-draping-course-chennai` | "Saree Draping Course in Chennai \| Anaplak" | saree draping class | ✅ live, 1 day |
+| Makeup | `/academy/makeup-course-chennai/beginner-makeup-course` | "Beginner Makeup Course in Chennai \| Anaplak" | beginner makeup class | ⬜ planned |
+| Makeup | `/academy/makeup-course-chennai/bridal-makeup-course` | "Bridal Makeup Course in Chennai \| Anaplak" | bridal makeup course | ⬜ planned |
+| Makeup | `/academy/makeup-course-chennai/personal-makeup-class` | "Personal Makeup Class in Chennai \| Anaplak" | personal makeup class | ⬜ planned |
+| Hairstyling | `/academy/hairstyling-course-chennai/beginner-hairstyling-course` | "Beginner Hairstyling Course in Chennai \| Anaplak" | beginner hair styling class | ⬜ planned |
+| Hairstyling | `/academy/hairstyling-course-chennai/bridal-hairstyling-course` | "Bridal Hairstyling Course in Chennai \| Anaplak" | bridal hairstyling course | ⬜ planned |
+| Hairstyling | `/academy/hairstyling-course-chennai/advanced-hairstyling-course` | "Advanced Hairstyling Course in Chennai \| Anaplak" | advanced hair styling course | ⬜ planned |
+| Nail art | `/academy/nail-art-course-chennai/beginner-nail-art-course` | "Beginner Nail Art Course in Chennai \| Anaplak" | nail art class for beginners | ⬜ planned |
+| Nail art | `/academy/nail-art-course-chennai/gel-extension-course` | "Gel Extension Course in Chennai \| Anaplak" | gel nail extension course | ⬜ planned |
 
 ## Questions the academy pages must answer
 

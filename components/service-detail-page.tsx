@@ -70,12 +70,14 @@ const REVIEW_CLUSTER: Record<string, ReviewCluster> = {
     "hair-styling-chennai": "haircut",
     "hair-treatment-chennai": "hair-treatment",
     "hair-spa-chennai": "hair-spa",
-    "hair-colouring-chennai": "hair-colour",
+    "hair-botox-treatment-chennai": "botox",
+    "hair-coloring-chennai": "hair-colour",
     "hair-extension-chennai": "extensions",
     "manicure-pedicure-chennai": "manicure",
     "threading-waxing-chennai": "threading",
     "nail-art-extension-chennai": "nail-art",
     "facial-treatments-chennai": "facials",
+    "anti-aging-treatments-chennai": "anti-aging",
 }
 
 const simpleServiceHashtags: Record<string, string[]> = {
