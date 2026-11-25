@@ -31,7 +31,8 @@
 | `/services/hair-treatment-chennai` | `hair-treatment` |
 | `/services/hair-botox-treatment-chennai` | `botox` — no exact review, general fallback |
 | `/services/hair-spa-chennai` | `hair-spa` |
-| `/services/hair-colouring-chennai` | `hair-colour` |
+| `/services/hair-treatment-chennai/hair-perming` | `hair-perming` — no exact review, general fallback |
+| `/services/hair-coloring-chennai` | `hair-colour` |
 | `/services/hair-extension-chennai` | `extensions` |
 | `/services/manicure-pedicure-chennai` | `manicure` |
 | `/services/threading-waxing-chennai` | `threading` |
@@ -44,7 +45,7 @@ Bridal, engagement and hair spa use the Google review block, so their standard t
 ## Adding a review
 
 1. Copy the text, author, rating and date from the Google profile. Do not paraphrase.
-2. Add the clusters: `bridal`, `engagement`, `party`, `saree`, `haircut`, `hair-treatment`, `hair-spa`, `keratin`, `botox`, `hair-colour`, `extensions`, `facials`, `anti-aging`, `detan`, `nails`, `nail-art`, `manicure`, `massage`, `threading`, `grooming`, `kids`, `general`.
+2. Add the clusters: `bridal`, `engagement`, `party`, `saree`, `haircut`, `hair-treatment`, `hair-spa`, `hair-perming`, `keratin`, `botox`, `hair-colour`, `extensions`, `facials`, `anti-aging`, `detan`, `nails`, `nail-art`, `manicure`, `massage`, `threading`, `grooming`, `kids`, `general`.
 3. If the text names staff, add `staffMentioned`. If any named person is not Kalpana, the review will not publish.
 4. Run `npm run lint`, `npx tsc --noEmit` and `npm run build`. Check the rendered page.
 
@@ -61,7 +62,7 @@ Bridal, engagement and hair spa use the Google review block, so their standard t
 - Facials: Raghul (1)
 - Kids: Satish Kumar (1)
 - General: Santhosh Anto, Elavarasan, Mathew, Kelvin, BALA MURUGAN, Maran (6)
-- No exact review, so the section uses general reviews (Elavarasan, Mathew, BALA MURUGAN): keratin, hair botox, hair colour, extensions, threading, nail art, anti-aging. General reviews that mention a service are excluded from this fallback.
+- No exact review, so the section uses general reviews (Elavarasan, Mathew, BALA MURUGAN): keratin, hair botox, hair colour, extensions, perming, threading, nail art, anti-aging. General reviews that mention a service are excluded from this fallback.
 
 ## Removed
 

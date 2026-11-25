@@ -35,9 +35,7 @@ Rules for these pages:
 | Saree draping | `/services/saree-draping-chennai/kanchipuram-saree-draping` | "Kanchipuram Saree Draping in Chennai \| Anaplak" | How do I drape a Kanchipuram silk saree? | Saree Drapping ₹2,000 |
 | Saree draping | `/services/saree-draping-chennai/pre-pleated-saree` | "Pre-Pleated Saree Draping in Chennai \| Anaplak" | Is pre-pleating better than draping? | Saree Drapping ₹2,000 (confirm pre-pleating) |
 | Saree draping | `/services/saree-draping-chennai/lehenga-draping` | "Lehenga Draping in Chennai \| Anaplak" | How should a lehenga be draped? | Not on menu — unverified |
-| Curling / perming | `/services/hair-perming-chennai` (new parent) | "Hair Perming in Chennai \| Anaplak" | Does a perm damage your hair? | Perming ₹7,000 onwards |
-| Curling / perming | `/services/hair-perming-chennai/partial-hair-perming` | "Partial Hair Perming in Chennai \| Anaplak" | What is partial perming? | Perming (Partial) ₹3,500 onwards |
-| Curling / perming | `/services/hair-perming-chennai/body-wave-perm` | "Body Wave Perm in Chennai \| Anaplak" | Which perm gives loose waves? | Perming ₹7,000 onwards |
+| Curling / perming | `/services/hair-treatment-chennai/hair-perming` ✅ live | "Hair Perming in Chennai, Maduravoyal \| Anaplak Art & Glam" | Any curl type, partial/full, pre-care and aftercare | Perming (Partial) ₹3,500 / Perming ₹7,000 |
 | Hair extension | `/services/hair-extension-chennai/tape-in-hair-extensions` | "Tape-In Hair Extensions in Chennai \| Anaplak" | How much do hair extensions cost in Chennai? | Tape Hair Extension ₹30,000 (100g onwards) |
 | Hair extension | `/services/hair-extension-chennai/nano-ring-hair-extensions` | "Nano Ring Hair Extensions in Chennai \| Anaplak" | Which hair extension looks most natural? | Nano Hair Extension ₹30,000 (100g onwards) |
 | Hair extension | `/services/hair-extension-chennai/clip-in-hair-extensions` | "Clip-In Hair Extensions in Chennai \| Anaplak" | Are clip-in extensions damaging? | Clip & Go ₹20,000 (100g onwards) |

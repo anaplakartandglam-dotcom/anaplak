@@ -12,8 +12,8 @@ Related plans: `sub-service-pages.md`, `academy-pages.md`, `blog-posts.md`, `../
 | Hair treatments (parent) | `/services/hair-treatment-chennai` | ✅ live, needs hub rewrite | Yes | Reposition as an overview that links to sub-pages | Dev |
 | Keratin treatment | `/services/hair-treatment-chennai/keratin-treatment` | 🟡 ready | Yes | Build page; brand name not needed | Dev |
 | Partial keratin | `/services/hair-treatment-chennai/partial-keratin` | ⬜ planned | Yes | Build after the main keratin page | Dev |
-| Hair perming | `/services/hair-treatment-chennai/hair-perming` | ⛔ blocked | No | Seven owner answers below | Founder |
-| Partial perming | `/services/hair-treatment-chennai/partial-perming` | ⛔ blocked | No | Same as perming | Founder |
+| Hair perming | `/services/hair-treatment-chennai/hair-perming` | ✅ live | Yes | Brand, photos and a review still open | — |
+| Partial perming | same page | ✅ covered | Yes | Partial and full are both on the page | — |
 | Hair spa | `/services/hair-spa-chennai` | ✅ live | Yes | Decide whether it stays top-level or moves under hair treatment | Dev |
 | Hair botox | `/services/hair-botox-treatment-chennai` | ✅ live | Yes | Same URL-pattern decision | Dev |
 
@@ -34,15 +34,16 @@ Related plans: `sub-service-pages.md`, `academy-pages.md`, `blog-posts.md`, `../
 - [ ] Real photos (optional; use existing hair-treatment image until supplied)
 - [ ] No brand name, no “permanent”, no medical claims
 
-### Perming page — owner answers required
+### Perming page — confirmed
 
-- [ ] Is “curling” a perm or tong/iron styling? (Menu has both Perming and Tongs ₹1,700 / Ironing ₹1,800)
-- [ ] Which curl types are offered: body wave, spiral, root perm, other?
-- [ ] Perm process and product/brand used
-- [ ] Aftercare: when to wash, which products, how to sleep on it
-- [ ] Who should avoid it: recent colour/bleach, damaged hair, scalp issues, pregnancy
-- [ ] How long a perm lasts at Anaplak, and whether partial perming is still offered
-- [ ] Real perming photos and one client review
+- [x] Any curl type the client asks for
+- [x] Pre-care and aftercare included
+- [x] Avoid if the client has had any hair treatment
+- [x] Partial and full perming available
+- [x] 2 to 3 hours, partial from ₹3,500, full from ₹7,000
+- [ ] Product brand
+- [ ] Real perming photos
+- [ ] One client review
 
 ### URL-pattern decision
 

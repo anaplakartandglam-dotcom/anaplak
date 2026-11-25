@@ -69,6 +69,7 @@ const REVIEW_CLUSTER: Record<string, ReviewCluster> = {
     "fashion-editorial-makeup-chennai": "party",
     "hair-styling-chennai": "haircut",
     "hair-treatment-chennai": "hair-treatment",
+    "hair-treatment-chennai/hair-perming": "hair-perming",
     "hair-spa-chennai": "hair-spa",
     "hair-botox-treatment-chennai": "botox",
     "hair-coloring-chennai": "hair-colour",

@@ -1,4 +1,5 @@
 import { Metadata } from "next"
+import Link from "next/link"
 import ServiceDetailPage, { buildServiceMetadata } from "@/components/service-detail-page"
 import { getServiceBySlug } from "@/data/serviceData"
 
@@ -58,6 +59,11 @@ export default function Page() {
                                 </div>
                             ))}
                         </div>
+                        <p className="text-center mt-6">
+                            <Link href="/services/hair-treatment-chennai/hair-perming" className="text-[#F8C8DC] font-semibold hover:underline">
+                                Hair perming in Chennai →
+                            </Link>
+                        </p>
                     </div>
 
                     <div>

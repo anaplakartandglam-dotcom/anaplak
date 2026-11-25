@@ -6,6 +6,7 @@ export type ReviewCluster =
   | "haircut"
   | "hair-treatment"
   | "hair-spa"
+  | "hair-perming"
   | "keratin"
   | "botox"
   | "hair-colour"
