@@ -152,6 +152,7 @@ Priority order: S8 → S3 → S2 → S5 → S7 → S9 → S4 → S6 → S1.
 | T51 | Hair perming service page | 🟡 | Albin | S | Deploy | Not committed/released | `/services/hair-treatment-chennai/hair-perming` with any curl type, partial/full, pre-care and aftercare, avoid-after-treatment warning, 2–3 hours, ₹3,500/₹7,000; Service/FAQ/Breadcrumb schema; linked from parent; in sitemap; brand, photos and a review still open |
 | T52 | Hair perming blog | 🟡 | Albin | S | Deploy | Not committed/released | `Hair Perming in Chennai: Cost, Aftercare and Who It Suits` (`/blogs/hair-perming-chennai-guide`); links to the perming page, keratin guide and booking; 7 FAQs; AI score 100; in sitemap and linked from the perming page |
 | T53 | Four keratin and perming blogs | 🟡 | Albin | S | Deploy | Not committed/released | Published `partial-vs-full-keratin`, `keratin-aftercare-first-72-hours`, `keratin-on-coloured-hair` and `perm-vs-curling-tong`; all 52–60 char titles, menu prices only, links to the service pages and booking; AI check 24 posts / 0 below 85; sitemap 55 URLs |
+| T54 | Header image prompts for five hair posts | 🟡 | Albin | S | — | Waiting on images | `docs/seo/planning/blog-header-image-prompts.md` has five 16:9 prompts with Indian models, shared style and negative prompt, no text/watermark, file names and alt text |
 
 ---
 
@@ -315,6 +316,7 @@ real process + timings · aftercare · 8–10 FAQs + FAQPage schema · trust box
 - docs/seo/planning/sub-service-pages.md
 - docs/seo/planning/academy-pages.md
 - docs/seo/planning/blog-posts.md
+- docs/seo/planning/blog-header-image-prompts.md
 - docs/seo/planning/unverified-content.md
 - docs/seo/planning/founder-questions.md
 - docs/seo/planning/founder-questions-docx.md
@@ -393,3 +395,4 @@ real process + timings · aftercare · 8–10 FAQs + FAQPage schema · trust box
 | 2026-11-23 | T51 | ⬜ → 🟡 | Perming page built from confirmed facts: any curl type, partial/full, pre-care/aftercare, avoid after any hair treatment; sitemap 50 URLs |
 | 2026-11-26 | T52 | ⬜ → 🟡 | Perming blog published at /blogs/hair-perming-chennai-guide; AI score 100; linked from the perming page; sitemap 51 URLs |
 | 2026-11-26 | T53 | ⬜ → 🟡 | Four planned blogs published; fixed the AI checker CRLF slicing bug so each post is scored on its own content; check:ai 24 posts, 0 below 85 |
+| 2026-11-26 | T54 | ⬜ → 🟡 | Header image prompts written for the five hair posts; Indian casting, 16:9, no text or watermark |
