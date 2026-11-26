@@ -181,7 +181,7 @@ export default async function BlogPage({ params }: Props) {
 
           {blog.tldr && blog.tldr.length > 0 && (
             <section className="mb-12 rounded-2xl border border-[#F8C8DC]/30 bg-[#1B1B1B] p-6 md:p-8">
-              <h2 className="text-sm font-bold uppercase tracking-[0.25em] text-[#F8C8DC] mb-4">TL;DR</h2>
+              <h2 className="text-sm font-bold uppercase tracking-[0.25em] text-[#F8C8DC] mb-4">Key Takeaways</h2>
               <ul className="space-y-2.5">
                 {blog.tldr.map((item, index) => (
                   <li key={index} className="flex gap-3 text-sm md:text-base text-gray-300 leading-relaxed">
