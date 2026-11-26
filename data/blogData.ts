@@ -871,6 +871,86 @@ A: A classic hair spa at Anaplak is ₹3,000. Shea and 3TENX start at ₹4,000.<
     whatsappMessage: "Hi, I just read your blog about hair spa benefits and I'm interested. Can I book a hair spa treatment?"
   },
   {
+    id: "hair-perming-chennai-guide",
+    title: "Hair Perming in Chennai: Cost, Aftercare and Who It Suits",
+    description: "What a perm does, who should avoid it, how long it takes and what partial and full perming cost at Anaplak in Maduravoyal, Chennai.",
+    tldr: [
+      "A perm adds curls, waves or volume; it does not repair damage.",
+      "You can ask for the curl type you want and the stylist confirms what your hair can hold.",
+      "Partial perming starts at ₹3,500 and full-head perming at ₹7,000.",
+      "Skip perming if you have had another hair treatment.",
+    ],
+    content: `<p>A perm changes the shape of your hair. It can add soft waves, tighter curls or volume at the roots. I ask about your hair history first, because a perm is not a service you can undo in one wash.</p>
+
+<p>If you want the service details before you book, see our <a href="/services/hair-treatment-chennai/hair-perming">hair perming in Chennai page</a> for timings, prices and what is included.</p>
+
+<h2>What a perm does</h2>
+<p>A perm uses a chemical process to break and rebuild the bonds that hold your hair's shape. The new shape stays until the hair grows out or the curls relax. It adds movement and volume. It does not repair damage, and it does not make hair healthier.</p>
+
+<h2>Any curl type</h2>
+<p>You can ask for the curl type you want: loose waves, defined curls or volume. I check your hair's length, density and condition, then confirm what it can hold. Bring a photo if you have one. We will match the result to your hair, not to a filter.</p>
+
+<h2>Partial or full perming</h2>
+<p>Partial perming works on selected sections, usually around the face or the top. Full-head perming covers the whole head. Partial is the safer first step if you are unsure. Both are on the menu.</p>
+
+<h2>Who should avoid perming</h2>
+<p>Skip perming if you have had any hair treatment. That includes keratin, smoothening, botox or another chemical treatment. Tell me about colour and previous perms too. If your hair is already processed, I will not layer another chemical service on top. We can talk about waiting or a different option.</p>
+
+<h2>Pre-care and aftercare</h2>
+<p>Pre-care and aftercare are part of the service. Before the perm, I check your scalp and hair. After the perm, I explain when to wash, which shampoo to use and how to style the curls. Follow that plan. The way you wash and dry your hair decides how long the curls look good.</p>
+
+<h2>Cost and time</h2>
+<p>Partial perming starts at ₹3,500. Full-head perming starts at ₹7,000. Plan for two to three hours. The final price depends on hair length and density. Curls typically last three to six months with the right aftercare.</p>
+
+<h2>Perm or keratin?</h2>
+<p>Keratin smooths frizz and adds shine. A perm adds curls and volume. If you want straighter, smoother hair, read my <a href="/blogs/keratin-treatment-guide">keratin treatment guide</a>. If you want movement, book a perming consultation. Do not book both at once.</p>
+
+<h2>Book a consultation</h2>
+<p>Book a consultation before the service. We will check your hair history, talk about the curl type and confirm whether perming is suitable. If it is not, I will tell you.</p>
+
+<div class="blog-mid-cta">
+<p><strong>Want curls that suit your hair?</strong> Book a perming consultation at Anaplak in Maduravoyal. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Perm Consultation →</a></p>
+</div>
+
+<h3>Frequently Asked Questions</h3>
+
+<p><strong>Q: How much does hair perming cost in Chennai?</strong><br>
+A: At Anaplak, partial perming starts at ₹3,500 and full-head perming starts at ₹7,000. The final price depends on hair length and density.</p>
+
+<p><strong>Q: Can I choose any curl type?</strong><br>
+A: Yes. Tell us the curl type you want and the stylist will confirm what your hair can hold.</p>
+
+<p><strong>Q: Is partial perming available?</strong><br>
+A: Yes. Partial perming is available for selected sections, and full-head perming is also offered.</p>
+
+<p><strong>Q: Who should avoid perming?</strong><br>
+A: Anyone who has had another hair treatment. Tell the stylist about keratin, smoothening, botox, colour or a previous perm before booking.</p>
+
+<p><strong>Q: How long does perming take?</strong><br>
+A: About two to three hours, depending on hair length, density and whether it is partial or full-head.</p>
+
+<p><strong>Q: How long do the curls last?</strong><br>
+A: Typically three to six months with the recommended aftercare.</p>
+
+<p><strong>Q: Do you provide aftercare?</strong><br>
+A: Yes. Pre-care and aftercare are included. The stylist explains the wash, product and styling routine.</p>
+
+<h2 class="blog-cta">Book a Perm Consultation</h2>
+<p class="blog-cta-text">Bring a photo of the curl you want and tell us about any previous treatments. We will confirm whether perming is right for your hair.</p>`,
+    image: "/images/services/hair-treatment-salon-chennai.jpg",
+    category: "Hair Care",
+    tags: ["hair perming", "hair perm Chennai", "curls Chennai", "partial perming", "full head perming", "perming aftercare", "hair treatment", "hair styling", "curly hair", "salon Maduravoyal"],
+    keywords: ["hair perming Chennai", "hair perming cost Chennai", "partial perming Chennai", "full head perming Chennai", "perming aftercare", "curls Chennai", "hair perm Maduravoyal", "perming near me"],
+    author: "Kalpana",
+    authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
+    authorRole: "Chief Stylist & Founder",
+    createdAt: "2026-11-26",
+    readTime: "7 min read",
+    featured: false,
+    ctaText: "Book a Perm Consultation",
+    whatsappMessage: "Hi, I read your hair perming blog and I'd like to book a consultation at Anaplak."
+  },
+  {
     id: "how-to-choose-perfect-bridal-makeup-artist",
     title: "How to Choose a Bridal Makeup Artist in Chennai",
     description: "Questions to ask a bridal makeup artist, what to check in a trial and how to avoid a wedding-day look you did not ask for.",
@@ -1516,6 +1596,10 @@ const serviceBlogMap: Record<string, string[]> = {
     "keratin-vs-smoothening",
     "best-hair-treatments-for-damaged-hair",
     "hair-spa-benefits-explained",
+    "hair-perming-chennai-guide",
+  ],
+  "hair-treatment-chennai/hair-perming": [
+    "hair-perming-chennai-guide",
   ],
   "hair-botox-treatment-chennai": [
     "best-hair-treatments-for-damaged-hair",

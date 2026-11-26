@@ -17,7 +17,7 @@ Do not create another HD vs airbrush, trial, South Indian, keratin vs smoothenin
 | Bridal | "Reception vs Muhurtham Makeup: What Changes" | `reception-vs-muhurtham-makeup` | What is trending in bridal makeup now? Which makeup look is best? |
 | Saree draping | "How to Drape a Kanchipuram Silk Saree for a Wedding" | `kanchipuram-silk-saree-draping` | How do I drape a Kanchipuram silk saree? |
 | Saree draping | "Pre-Pleated Saree vs Classic Draping: Which to Choose" | `pre-pleated-vs-classic-saree-draping` | Is pre-pleating better than draping? |
-| Curling / perming | "Hair Perming in Chennai: Cost, Aftercare and Who It Suits" | `hair-perming-chennai-guide` | Does a perm damage your hair? How long does a perm last? |
+| Curling / perming | "Hair Perming in Chennai: Cost, Aftercare and Who It Suits" | `hair-perming-chennai-guide` | Does a perm damage your hair? How long does a perm last? · ✅ published |
 | Curling / perming | "Perm vs Curling Tong: Which Lasts Longer?" | `perm-vs-curling-tong` | Do curls make you look older or younger? How long does styling last? |
 | Hair extension | "Hair Extensions in Chennai: Cost and What Lasts" | `hair-extensions-cost-chennai` | How much do hair extensions cost in Chennai? How long will hair extensions last? |
 | Hair extension | "Tape-In vs Nano Ring Extensions: Which Is Better?" | `tape-in-vs-nano-ring-extensions` | What is the most natural looking extension? Which extensions damage your hair the most? |
