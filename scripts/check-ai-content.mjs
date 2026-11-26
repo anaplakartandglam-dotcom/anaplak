@@ -51,7 +51,8 @@ function analyse(blog) {
   const globalIndex = source.indexOf(`id: "${blog.id}"`);
   const contentStart = source.indexOf("content: `", globalIndex);
   const bodyStart = contentStart + "content: `".length;
-  const bodyEnd = source.indexOf("`,\n", bodyStart);
+  const bodyEndOffset = source.slice(bodyStart).search(/`,\r?\n/);
+  const bodyEnd = bodyEndOffset === -1 ? source.length : bodyStart + bodyEndOffset;
   const html = source.slice(bodyStart, bodyEnd);
   const text = stripHtml(html);
 

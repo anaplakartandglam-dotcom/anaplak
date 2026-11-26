@@ -18,15 +18,16 @@ Do not create another HD vs airbrush, trial, South Indian, keratin vs smoothenin
 | Saree draping | "How to Drape a Kanchipuram Silk Saree for a Wedding" | `kanchipuram-silk-saree-draping` | How do I drape a Kanchipuram silk saree? |
 | Saree draping | "Pre-Pleated Saree vs Classic Draping: Which to Choose" | `pre-pleated-vs-classic-saree-draping` | Is pre-pleating better than draping? |
 | Curling / perming | "Hair Perming in Chennai: Cost, Aftercare and Who It Suits" | `hair-perming-chennai-guide` | Does a perm damage your hair? How long does a perm last? · ✅ published |
-| Curling / perming | "Perm vs Curling Tong: Which Lasts Longer?" | `perm-vs-curling-tong` | Do curls make you look older or younger? How long does styling last? |
+| Curling / perming | "Perm vs Curling Tong: Which Lasts Longer in Chennai?" | `perm-vs-curling-tong` | Do curls make you look older or younger? How long does styling last? · ✅ published |
 | Hair extension | "Hair Extensions in Chennai: Cost and What Lasts" | `hair-extensions-cost-chennai` | How much do hair extensions cost in Chennai? How long will hair extensions last? |
 | Hair extension | "Tape-In vs Nano Ring Extensions: Which Is Better?" | `tape-in-vs-nano-ring-extensions` | What is the most natural looking extension? Which extensions damage your hair the most? |
 | Hair extension | "How to Care for Hair Extensions in Chennai Humidity" | `hair-extension-aftercare-chennai` | How do you wash hair with extensions? Can I sleep with wet extensions? |
 | Facials | "HydraFacial vs Regular Facial: Which Do You Need?" | `hydrafacial-vs-regular-facial` | Which is better, facial or HydraFacial? What is the disadvantage of HydraFacial? |
 | Facials | "Glutathione Facial: What It Does and What It Doesn't" | `glutathione-facial-guide` | Which facial gives instant glow? Which facial is best for brightening? |
 | Facials | "How Often Should You Get a Facial in Chennai?" | `how-often-facial-chennai` | Do I really need a facial every month? How long do facials last? |
-| Keratin | "Keratin Treatment Aftercare: The First 72 Hours" | `keratin-aftercare-first-72-hours` | How long after keratin can I wash hair? What to avoid after keratin? |
-| Keratin | "Partial vs Full Keratin: Which Do You Need?" | `partial-vs-full-keratin` | What is partial keratin? Which is costly, partial or full? |
+| Keratin | "Keratin Aftercare: The First 72 Hours After Your Salon Visit" | `keratin-aftercare-first-72-hours` | How long after keratin can I wash hair? What to avoid after keratin? · ✅ published |
+| Keratin | "Partial vs Full Keratin in Chennai: Which Do You Need?" | `partial-vs-full-keratin` | What is partial keratin? Which is costly, partial or full? · ✅ published |
+| Keratin | "Keratin on Coloured Hair: What to Know Before You Book" | `keratin-on-coloured-hair` | Can I do keratin on coloured hair? · ✅ published |
 | Hair botox | "Hair Botox vs Keratin: What's the Difference?" | `hair-botox-vs-keratin` | Which is costly, Botox or keratin? Which is better, keratin or straightening? |
 | Hair botox | "Hair Botox Aftercare: The First 72 Hours" | `hair-botox-aftercare` | What to avoid after hair botox? How long does it last? |
 | Nail art | "Nail Extensions in Chennai: Gel vs Acrylic vs Polygel" | `gel-vs-acrylic-vs-polygel-nails` | Is gel or acrylic better? Which nail extension is costly? |

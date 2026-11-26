@@ -951,6 +951,272 @@ A: Yes. Pre-care and aftercare are included. The stylist explains the wash, prod
     whatsappMessage: "Hi, I read your hair perming blog and I'd like to book a consultation at Anaplak."
   },
   {
+    id: "partial-vs-full-keratin",
+    title: "Partial vs Full Keratin in Chennai: Which Do You Need?",
+    description: "Partial keratin costs less and treats selected sections. Full keratin covers the whole head. Compare results, prices and who each suits at Anaplak.",
+    tldr: [
+      "Partial keratin starts at ₹3,500; full-head keratin starts at ₹7,000.",
+      "Partial treats selected sections. Full covers the whole head.",
+      "Both typically last three to six months with aftercare.",
+      "Choose partial for a first treatment or localised frizz.",
+    ],
+    content: `<p>Keratin is not one service. At Anaplak, you can book a partial head or a full head, and the difference is more than price.</p>
+
+<p>Both use the same smoothing process. The difference is how much hair is treated and how uniform the result looks. If you are deciding for the first time, see our <a href="/services/hair-treatment-chennai">hair treatment page</a> for the full range.</p>
+
+<h2>What partial keratin covers</h2>
+<p>Partial keratin treats selected sections. Most clients choose the front, the face-framing pieces or the top layer. It takes less product and less time, so it costs less. It is a sensible first step if you are new to keratin or if the frizz is mostly around your face.</p>
+<p>The untreated hair keeps its natural texture. That can look more natural, and it also means the difference between treated and untreated sections is visible if the hair is very frizzy.</p>
+
+<h2>What full-head keratin covers</h2>
+<p>Full-head keratin treats the whole head. The finish is more uniform, and the smoothing lasts across the length. It takes more product and more time, so it costs more. If your frizz is all over, or your hair is long and thick, full-head is usually the better fit.</p>
+
+<h2>Price and time</h2>
+<p>Partial keratin starts at ₹3,500. Full-head keratin starts at ₹7,000. The final price depends on hair length and density. Plan for two to three hours for either service. The full list is on our <a href="/menu">salon menu</a>.</p>
+
+<h2>Results</h2>
+<p>Both options typically last three to six months with the right aftercare. Full-head gives a more even result across the hair. Partial gives you smoothing where you asked for it. Neither is permanent, and neither repairs hair that is breaking.</p>
+
+<h2>Which one suits you</h2>
+<p>Choose partial if you want to try keratin, if your budget is tighter, or if the frizz is mostly around the face. Choose full-head if you want an even finish, if your hair is long, or if you have had keratin before and know it works for you.</p>
+<p>The consultation decides it. I look at your hair type, density and history before recommending one. If your hair is breaking, recently bleached or already very dry, the answer may be to repair it first.</p>
+
+<div class="blog-mid-cta">
+<p><strong>Not sure which keratin to book?</strong> Send us a photo of your hair and ask for a consultation at Anaplak in Maduravoyal. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Keratin Consultation →</a></p>
+</div>
+
+<h3>Frequently Asked Questions</h3>
+
+<p><strong>Q: Is partial keratin cheaper?</strong><br>
+A: Yes. Partial starts at ₹3,500 and full-head starts at ₹7,000. The final price depends on length and density.</p>
+
+<p><strong>Q: Does partial keratin last as long as full?</strong><br>
+A: The treated sections typically last three to six months. Untreated sections keep their natural texture.</p>
+
+<p><strong>Q: Can I start with partial and move to full later?</strong><br>
+A: Yes. Many clients start partial and decide on full-head at the next visit.</p>
+
+<p><strong>Q: Is full-head always better?</strong><br>
+A: No. It depends on how much frizz you have and how uniform you want the finish.</p>
+
+<p><strong>Q: Can I do keratin on damaged hair?</strong><br>
+A: Tell the stylist first. Hair that is breaking or recently bleached may need repair before keratin.</p>
+
+<h2 class="blog-cta">Book a Keratin Consultation</h2>
+<p class="blog-cta-text">Tell us how much of your hair you want treated and how much time you spend styling it. We will recommend partial or full-head.</p>`,
+    image: "/images/blog/keratin-treatment-chennai.jpg",
+    category: "Hair Care",
+    tags: ["partial keratin", "full head keratin", "keratin treatment", "keratin cost Chennai", "hair smoothening", "frizzy hair", "keratin Maduravoyal", "hair treatment Chennai"],
+    keywords: ["partial vs full keratin", "partial keratin Chennai", "full head keratin Chennai", "keratin treatment cost Chennai", "keratin consultation Maduravoyal"],
+    author: "Kalpana",
+    authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
+    authorRole: "Chief Stylist & Founder",
+    createdAt: "2026-11-26",
+    readTime: "6 min read",
+    featured: false,
+    ctaText: "Book a Keratin Consultation",
+    whatsappMessage: "Hi, I read your partial vs full keratin blog and I'd like a consultation at Anaplak."
+  },
+  {
+    id: "keratin-aftercare-first-72-hours",
+    title: "Keratin Aftercare: The First 72 Hours After Your Salon Visit",
+    description: "The first 72 hours matter for your keratin. Here is when to wash, which shampoo to use and what to avoid after your salon visit.",
+    tldr: [
+      "Do not wash your hair for about 72 hours after keratin.",
+      "Use a sulphate-free shampoo once you start washing.",
+      "Avoid chlorine and salt water for about a week.",
+      "Book a top-up when frizz returns, not when the hair is unmanageable.",
+    ],
+    content: `<p>The first 72 hours after keratin are the most delicate. The treatment is still settling, and what you do in those days affects how long the smoothing lasts.</p>
+
+<p>If you have not booked yet, the service details are on our <a href="/services/hair-treatment-chennai">hair treatments page</a>. This post is the aftercare.</p>
+
+<h2>Wait before you wash</h2>
+<p>Do not wash your hair for about 72 hours. That waiting period gives the treatment time to settle. If you wash too early, the result can drop and the hair can look uneven.</p>
+<p>Plan the appointment around your week. A Friday appointment usually means you can wait until Monday.</p>
+
+<h2>Use the right shampoo</h2>
+<p>Once you start washing, use a sulphate-free shampoo. Sulphates clean well, and they also strip the treatment faster. A sulphate-free shampoo keeps the smoothing for longer.</p>
+<p>Add a weekly mask if your hair feels dry. Do not over-wash. Two or three washes a week is enough for most people.</p>
+
+<h2>Keep chlorine and salt water away</h2>
+<p>Avoid swimming pools and sea water for about a week. Chlorine and salt can dull the finish and dry the hair. If you do swim, rinse the hair with clean water afterwards and use a gentle shampoo.</p>
+
+<h2>Styling in the first week</h2>
+<p>Keep heat styling gentle. If you use a dryer or iron, use a heat protectant and keep the temperature moderate. The hair is already smooth, so you need less heat than usual.</p>
+
+<h2>When to book a top-up</h2>
+<p>Keratin fades as new hair grows in. Frizz usually returns first near the roots. Book a top-up when you notice the frizz coming back, before the hair becomes hard to manage. Most clients come back around three to six months.</p>
+
+<div class="blog-mid-cta">
+<p><strong>Already booked your keratin?</strong> Save these aftercare steps and message us if you are unsure about a product. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Keratin Consultation →</a></p>
+</div>
+
+<h3>Frequently Asked Questions</h3>
+
+<p><strong>Q: Can I wash my hair the next day after keratin?</strong><br>
+A: No. Wait about 72 hours before the first wash.</p>
+
+<p><strong>Q: Which shampoo should I use?</strong><br>
+A: A sulphate-free shampoo. Ask us if you want a recommendation for your hair type.</p>
+
+<p><strong>Q: Can I tie my hair after keratin?</strong><br>
+A: Follow the advice your stylist gives you at the appointment. If you are unsure, ask before you tie it.</p>
+
+<p><strong>Q: Can I swim after keratin?</strong><br>
+A: Avoid chlorine and salt water for about a week.</p>
+
+<p><strong>Q: How long does keratin last?</strong><br>
+A: Typically three to six months with sulphate-free aftercare.</p>
+
+<h2 class="blog-cta">Book Your Keratin Consultation</h2>
+<p class="blog-cta-text">Tell us how you wash and style your hair. We will match the treatment and aftercare to your routine.</p>`,
+    image: "/images/blog/hair-spa-benefits-chennai.jpg",
+    category: "Hair Care",
+    tags: ["keratin aftercare", "keratin wash", "sulphate free shampoo", "keratin care Chennai", "keratin treatment", "hair care", "frizzy hair", "salon aftercare"],
+    keywords: ["keratin aftercare", "when to wash hair after keratin", "keratin shampoo", "keratin care Chennai", "keratin treatment Maduravoyal"],
+    author: "Kalpana",
+    authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
+    authorRole: "Chief Stylist & Founder",
+    createdAt: "2026-11-26",
+    readTime: "6 min read",
+    featured: false,
+    ctaText: "Book a Keratin Consultation",
+    whatsappMessage: "Hi, I read your keratin aftercare blog and I have a question about my treatment at Anaplak."
+  },
+  {
+    id: "keratin-on-coloured-hair",
+    title: "Keratin on Coloured Hair: What to Know Before You Book",
+    description: "Can you do keratin on coloured or bleached hair? What to check, how long to wait and when to repair the hair first at Anaplak, Chennai.",
+    tldr: [
+      "Keratin can be done on coloured hair after a consultation.",
+      "Timing depends on how recently the hair was coloured or bleached.",
+      "Hair that is breaking or very dry should be repaired first.",
+      "Tell the stylist your full colour and treatment history.",
+    ],
+    content: `<p>Colour and keratin can work together. The timing matters more than the box on the shelf.</p>
+
+<p>I ask every client when they last coloured their hair and what was used. Keratin is a smoothing treatment, and coloured hair can be more porous. The consultation decides whether it is safe to do now or whether we should wait.</p>
+
+<h2>Recently coloured hair</h2>
+<p>If you coloured your hair recently, tell the stylist the date. The timing between colour and keratin depends on how the colour was applied and how the hair reacted. In some cases we can proceed after a consultation. In others we ask you to wait.</p>
+
+<h2>Bleached or very dry hair</h2>
+<p>Bleached hair needs more care. If the hair is breaking, feels mushy or is already very dry, keratin is not the first step. Repair the hair first. Keratin smooths the surface, and it will not fix hair that is damaged from the inside.</p>
+
+<h2>What to tell the stylist</h2>
+<p>Bring your colour history: when you coloured, whether it was bleach, and what brand or type was used if you know it. Mention any previous keratin, smoothening, botox or perming. Mention scalp irritation or open wounds too. That information changes the recommendation.</p>
+
+<h2>What keratin will and will not do for coloured hair</h2>
+<p>Keratin reduces frizz and adds shine. It makes coloured hair easier to manage and style. It does not replace colour, and it does not make the colour last longer. It also does not repair broken bonds.</p>
+
+<h2>How to prepare</h2>
+<p>Do not colour or bleach your hair right before a keratin appointment. Tell the stylist when you last washed it and what products you use. If you are planning both services, ask for the order before you book either one.</p>
+
+<div class="blog-mid-cta">
+<p><strong>Coloured your hair recently?</strong> Send us the date and we will tell you whether keratin is suitable now. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Keratin Consultation →</a></p>
+</div>
+
+<h3>Frequently Asked Questions</h3>
+
+<p><strong>Q: Can I do keratin on coloured hair?</strong><br>
+A: Yes, after a consultation. Timing depends on how recently the hair was coloured.</p>
+
+<p><strong>Q: Can I do keratin on bleached hair?</strong><br>
+A: Tell the stylist first. Hair that is breaking or very dry may need repair before keratin.</p>
+
+<p><strong>Q: Should I colour before or after keratin?</strong><br>
+A: Ask at the consultation. The order depends on your hair and the colour service.</p>
+
+<p><strong>Q: Will keratin fade my colour?</strong><br>
+A: Keratin is a smoothing treatment. It is not a colour service. Ask the stylist about your specific colour.</p>
+
+<p><strong>Q: How long should I wait after colouring?</strong><br>
+A: There is no single number. The stylist will check your hair and advise.</p>
+
+<h2 class="blog-cta">Book a Keratin Consultation</h2>
+<p class="blog-cta-text">Tell us your colour date and treatment history. We will confirm whether keratin is right for your hair now.</p>`,
+    image: "/images/blog/hair-color-trends-chennai.jpg",
+    category: "Hair Care",
+    tags: ["keratin on coloured hair", "keratin after colour", "bleached hair keratin", "keratin treatment Chennai", "hair colour Chennai", "hair care", "keratin consultation", "hair treatment Maduravoyal"],
+    keywords: ["keratin on coloured hair", "keratin after colouring", "keratin bleached hair", "keratin treatment Chennai", "keratin consultation Maduravoyal"],
+    author: "Kalpana",
+    authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
+    authorRole: "Chief Stylist & Founder",
+    createdAt: "2026-11-26",
+    readTime: "6 min read",
+    featured: false,
+    ctaText: "Book a Keratin Consultation",
+    whatsappMessage: "Hi, I read your keratin on coloured hair blog and I'd like a consultation at Anaplak."
+  },
+  {
+    id: "perm-vs-curling-tong",
+    title: "Perm vs Curling Tong: Which Lasts Longer in Chennai?",
+    description: "A salon perm lasts months; a curling tong set lasts until the next wash. Compare cost, time and aftercare at Anaplak in Maduravoyal, Chennai.",
+    tldr: [
+      "A perm changes the hair shape for months.",
+      "A tong set is styling and lasts until the next wash.",
+      "Perming starts at ₹3,500 for partial and ₹7,000 for full-head.",
+      "Tongs are ₹1,700 as a salon styling service.",
+    ],
+    content: `<p>A perm and a curling tong can both give you curls. One changes the shape of the hair for months. The other is styling for the day.</p>
+
+<p>If you are choosing between them, start with how long you want the curls to last and how much time you want to spend on your hair each morning.</p>
+
+<h2>What a perm does</h2>
+<p>A perm uses a chemical process to change the hair's shape. It can add loose waves, defined curls or volume. At Anaplak, partial perming starts at ₹3,500 and full-head perming starts at ₹7,000. Plan for two to three hours. The curls typically last three to six months with aftercare.</p>
+<p>You can ask for the curl type you want. The stylist checks your hair history first. If you have had another hair treatment, perming is not suitable.</p>
+
+<h2>What a curling tong does</h2>
+<p>A tong set is styling. The hair is heated and shaped, and the curls last until the next wash. Tongs are ₹1,700 on our <a href="/menu">salon menu</a>, under blow-dry styling. It is the better choice for a party, a shoot or a one-day event.</p>
+<p>Tong styling does not change the hair's bonds. It also does not last through washing, humidity or a workout.</p>
+
+<h2>Cost comparison</h2>
+<p>One tong set is cheaper than a perm. Over several months, the math changes if you book a tong set before every event. A perm costs more upfront, and you live with the curls every day.</p>
+
+<h2>Commitment and aftercare</h2>
+<p>A perm is a commitment. You cannot undo it in one wash. It needs pre-care and aftercare, and it is not suitable if your hair has already had another treatment. A tong set has no chemical commitment, but heat styling needs a protectant and careful temperature.</p>
+
+<h2>Which one to choose</h2>
+<p>Choose a perm if you want curls or waves every day and you are ready to maintain them. Choose a tong set if you want curls for an event, a photo or a weekend. If you are unsure, book a consultation. I will check your hair and tell you whether a perm is suitable.</p>
+
+<div class="blog-mid-cta">
+<p><strong>Want curls for an event or every day?</strong> Book a perming consultation at Anaplak in Maduravoyal. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Perm Consultation →</a></p>
+</div>
+
+<h3>Frequently Asked Questions</h3>
+
+<p><strong>Q: How long does a perm last?</strong><br>
+A: Typically three to six months with aftercare.</p>
+
+<p><strong>Q: How long does a tong set last?</strong><br>
+A: Until the next wash.</p>
+
+<p><strong>Q: Is a perm cheaper than regular tong styling?</strong><br>
+A: A single tong set costs less. A perm costs more upfront and lasts months.</p>
+
+<p><strong>Q: Can I perm my hair if I have had a treatment?</strong><br>
+A: No. Tell the stylist about any previous hair treatment before booking.</p>
+
+<p><strong>Q: Can I choose the curl type?</strong><br>
+A: Yes. Ask for the curl type you want and the stylist will confirm what your hair can hold.</p>
+
+<h2 class="blog-cta">Book a Perm Consultation</h2>
+<p class="blog-cta-text">Tell us if you want curls for one event or every day. We will recommend a perm or a tong set.</p>`,
+    image: "/images/blog/womens-hair-styling-trends-2026-chennai.webp",
+    category: "Hair Care",
+    tags: ["perm vs curling tong", "hair perming", "curling tong", "hair styling Chennai", "curls Chennai", "salon styling", "perming cost Chennai", "hair care"],
+    keywords: ["perm vs curling tong", "curling tong Chennai", "hair perming Chennai", "salon curls Chennai", "perming cost Maduravoyal"],
+    author: "Kalpana",
+    authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
+    authorRole: "Chief Stylist & Founder",
+    createdAt: "2026-11-26",
+    readTime: "6 min read",
+    featured: false,
+    ctaText: "Book a Perm Consultation",
+    whatsappMessage: "Hi, I read your perm vs curling tong blog and I'd like to book a consultation at Anaplak."
+  },
+  {
     id: "how-to-choose-perfect-bridal-makeup-artist",
     title: "How to Choose a Bridal Makeup Artist in Chennai",
     description: "Questions to ask a bridal makeup artist, what to check in a trial and how to avoid a wedding-day look you did not ask for.",
@@ -1593,13 +1859,18 @@ const serviceBlogMap: Record<string, string[]> = {
   ],
   "hair-treatment-chennai": [
     "keratin-treatment-guide",
+    "partial-vs-full-keratin",
+    "keratin-aftercare-first-72-hours",
+    "keratin-on-coloured-hair",
+    "hair-perming-chennai-guide",
+    "perm-vs-curling-tong",
     "keratin-vs-smoothening",
     "best-hair-treatments-for-damaged-hair",
     "hair-spa-benefits-explained",
-    "hair-perming-chennai-guide",
   ],
   "hair-treatment-chennai/hair-perming": [
     "hair-perming-chennai-guide",
+    "perm-vs-curling-tong",
   ],
   "hair-botox-treatment-chennai": [
     "best-hair-treatments-for-damaged-hair",
