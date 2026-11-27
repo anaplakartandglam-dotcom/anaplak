@@ -152,7 +152,7 @@ Priority order: S8 → S3 → S2 → S5 → S7 → S9 → S4 → S6 → S1.
 | T51 | Hair perming service page | 🟡 | Albin | S | Deploy | Not committed/released | `/services/hair-treatment-chennai/hair-perming` with any curl type, partial/full, pre-care and aftercare, avoid-after-treatment warning, 2–3 hours, ₹3,500/₹7,000; Service/FAQ/Breadcrumb schema; linked from parent; in sitemap; brand, photos and a review still open |
 | T52 | Hair perming blog | 🟡 | Albin | S | Deploy | Not committed/released | `Hair Perming in Chennai: Cost, Aftercare and Who It Suits` (`/blogs/hair-perming-chennai-guide`); links to the perming page, keratin guide and booking; 7 FAQs; AI score 100; in sitemap and linked from the perming page |
 | T53 | Four keratin and perming blogs | 🟡 | Albin | S | Deploy | Not committed/released | Published `partial-vs-full-keratin`, `keratin-aftercare-first-72-hours`, `keratin-on-coloured-hair` and `perm-vs-curling-tong`; all 52–60 char titles, menu prices only, links to the service pages and booking; AI check 24 posts / 0 below 85; sitemap 55 URLs |
-| T54 | Header image prompts for five hair posts | 🟡 | Albin | S | — | Waiting on images | `docs/seo/planning/blog-header-image-prompts.md` has five 16:9 prompts with Indian models, shared style and negative prompt, no text/watermark, file names and alt text |
+| T54 | Header images for five hair posts | 🟡 | Albin | S | Deploy | Not committed/released | Images renamed and mapped: `hair-perming-chennai-2026.webp`, `partial-vs-full-keratin-chennai-2026.webp`, `keratin-aftercare-chennai-2026.webp`, `keratin-coloured-hair-chennai-2026.webp`, `perm-vs-curling-tong-chennai-2026.webp`; all 1600×900, no text or watermark; blog image fields updated |
 
 ---
 
