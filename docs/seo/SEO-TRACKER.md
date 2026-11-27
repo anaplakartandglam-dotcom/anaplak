@@ -396,3 +396,4 @@ real process + timings · aftercare · 8–10 FAQs + FAQPage schema · trust box
 | 2026-11-26 | T52 | ⬜ → 🟡 | Perming blog published at /blogs/hair-perming-chennai-guide; AI score 100; linked from the perming page; sitemap 51 URLs |
 | 2026-11-26 | T53 | ⬜ → 🟡 | Four planned blogs published; fixed the AI checker CRLF slicing bug so each post is scored on its own content; check:ai 24 posts, 0 below 85 |
 | 2026-11-26 | T54 | ⬜ → 🟡 | Header image prompts written for the five hair posts; Indian casting, 16:9, no text or watermark |
+| 2026-11-26 | T54 | update | Five client-supplied images renamed to SEO filenames, mapped to the five hair posts, verified 200 through the image optimiser |

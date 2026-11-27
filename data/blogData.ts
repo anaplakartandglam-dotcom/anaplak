@@ -937,7 +937,7 @@ A: Yes. Pre-care and aftercare are included. The stylist explains the wash, prod
 
 <h2 class="blog-cta">Book a Perm Consultation</h2>
 <p class="blog-cta-text">Bring a photo of the curl you want and tell us about any previous treatments. We will confirm whether perming is right for your hair.</p>`,
-    image: "/images/services/hair-treatment-salon-chennai.jpg",
+    image: "/images/blog/hair-perming-chennai-2026.webp",
     category: "Hair Care",
     tags: ["hair perming", "hair perm Chennai", "curls Chennai", "partial perming", "full head perming", "perming aftercare", "hair treatment", "hair styling", "curly hair", "salon Maduravoyal"],
     keywords: ["hair perming Chennai", "hair perming cost Chennai", "partial perming Chennai", "full head perming Chennai", "perming aftercare", "curls Chennai", "hair perm Maduravoyal", "perming near me"],
@@ -1004,7 +1004,7 @@ A: Tell the stylist first. Hair that is breaking or recently bleached may need r
 
 <h2 class="blog-cta">Book a Keratin Consultation</h2>
 <p class="blog-cta-text">Tell us how much of your hair you want treated and how much time you spend styling it. We will recommend partial or full-head.</p>`,
-    image: "/images/blog/keratin-treatment-chennai.jpg",
+    image: "/images/blog/partial-vs-full-keratin-chennai-2026.webp",
     category: "Hair Care",
     tags: ["partial keratin", "full head keratin", "keratin treatment", "keratin cost Chennai", "hair smoothening", "frizzy hair", "keratin Maduravoyal", "hair treatment Chennai"],
     keywords: ["partial vs full keratin", "partial keratin Chennai", "full head keratin Chennai", "keratin treatment cost Chennai", "keratin consultation Maduravoyal"],
@@ -1071,7 +1071,7 @@ A: Typically three to six months with sulphate-free aftercare.</p>
 
 <h2 class="blog-cta">Book Your Keratin Consultation</h2>
 <p class="blog-cta-text">Tell us how you wash and style your hair. We will match the treatment and aftercare to your routine.</p>`,
-    image: "/images/blog/hair-spa-benefits-chennai.jpg",
+    image: "/images/blog/keratin-aftercare-chennai-2026.webp",
     category: "Hair Care",
     tags: ["keratin aftercare", "keratin wash", "sulphate free shampoo", "keratin care Chennai", "keratin treatment", "hair care", "frizzy hair", "salon aftercare"],
     keywords: ["keratin aftercare", "when to wash hair after keratin", "keratin shampoo", "keratin care Chennai", "keratin treatment Maduravoyal"],
@@ -1136,7 +1136,7 @@ A: There is no single number. The stylist will check your hair and advise.</p>
 
 <h2 class="blog-cta">Book a Keratin Consultation</h2>
 <p class="blog-cta-text">Tell us your colour date and treatment history. We will confirm whether keratin is right for your hair now.</p>`,
-    image: "/images/blog/hair-color-trends-chennai.jpg",
+    image: "/images/blog/keratin-coloured-hair-chennai-2026.webp",
     category: "Hair Care",
     tags: ["keratin on coloured hair", "keratin after colour", "bleached hair keratin", "keratin treatment Chennai", "hair colour Chennai", "hair care", "keratin consultation", "hair treatment Maduravoyal"],
     keywords: ["keratin on coloured hair", "keratin after colouring", "keratin bleached hair", "keratin treatment Chennai", "keratin consultation Maduravoyal"],
@@ -1203,7 +1203,7 @@ A: Yes. Ask for the curl type you want and the stylist will confirm what your ha
 
 <h2 class="blog-cta">Book a Perm Consultation</h2>
 <p class="blog-cta-text">Tell us if you want curls for one event or every day. We will recommend a perm or a tong set.</p>`,
-    image: "/images/blog/womens-hair-styling-trends-2026-chennai.webp",
+    image: "/images/blog/perm-vs-curling-tong-chennai-2026.webp",
     category: "Hair Care",
     tags: ["perm vs curling tong", "hair perming", "curling tong", "hair styling Chennai", "curls Chennai", "salon styling", "perming cost Chennai", "hair care"],
     keywords: ["perm vs curling tong", "curling tong Chennai", "hair perming Chennai", "salon curls Chennai", "perming cost Maduravoyal"],
