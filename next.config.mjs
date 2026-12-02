@@ -1,5 +1,11 @@
 /** @type {import('next').NextConfig} */
+const devOrigins = (process.env.ALLOWED_DEV_ORIGINS ?? '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean)
+
 const nextConfig = {
+  allowedDevOrigins: ['localhost', '127.0.0.1', ...devOrigins],
   images: {
     qualities: [25, 50, 75, 90],
     formats: ['image/avif', 'image/webp'],

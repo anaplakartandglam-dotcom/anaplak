@@ -20,7 +20,7 @@ export default function Header() {
   const navItems = [
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
-    { label: "Academy", href: "/academy" },
+    // { label: "Academy", href: "/academy" },
     { label: "Menu", href: "/menu" },
     { label: "Gallery", href: "/gallery" },
     { label: "Blogs", href: "/blogs" },
@@ -93,10 +93,7 @@ export default function Header() {
       -------------------------------------------------- */}
       <header
         className={`
-          fixed left-0 w-full z-60
-          transition-all duration-500
-          ${isSticky ? "shadow-lg backdrop-blur-lg bg-[rgba(0,0,0,0.25)]" : "bg-transparent"}
-        `}
+          fixed left-0 w-full z-60 transition-all duration-500 shadow-lg backdrop-blur-lg bg-[rgba(0,0,0,0.25)]}`}
         style={{
           top: TOPBAR_HEIGHT,
           borderBottom: "none",

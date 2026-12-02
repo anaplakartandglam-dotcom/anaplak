@@ -48,7 +48,7 @@ const topServices = [
 ]
 
 // const instagramReels = [
-//     { title: "Bridal Makeup Transformation", src: "/bridal/reels-1.mp4", thumb: "/images/blog/bridal-makeup-hairstyling-chennai.jpg" },
+//     { title: "Bridal Makeup Transformation", src: "/bridal/reels-1.mp4", thumb: "/images/blog/blog-1/bridal-makeup-hairstyling-chennai.jpg" },
 //     { title: "Hair Colouring Results", src: "/hair/reels-1.mp4", thumb: "/images/services/hair-coloring-chennai.webp" },
 //     { title: "Keratin Treatment", src: "/hair/reels-2.mp4", thumb: "/images/services/hair-treatment-chennai.webp" },
 //     { title: "Engement Makeup Look", src: "/makeup/reels-1.mp4", thumb: "/images/services/party-makeup-chennai.jpg" },

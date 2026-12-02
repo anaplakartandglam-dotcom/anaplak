@@ -8,7 +8,7 @@ const slug = "bridal-makeup-chennai"
 export const metadata: Metadata = buildServiceMetadata({
     title: "Bridal Makeup in Chennai from ₹15,000",
     description: "Bridal makeup in Chennai from ₹15,000. HD makeup, hairstyling, trial sessions and saree draping add-on at Anaplak, Maduravoyal.",
-    image: "/images/blog/bridal-makeup-hairstyling-chennai.jpg",
+    image: "/images/blog/blog-1/bridal-makeup-hairstyling-chennai.jpg",
     slug,
 })
 
