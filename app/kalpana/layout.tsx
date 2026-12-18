@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 
 export const metadata: Metadata = {
     title: "Kalpana — Bridal Makeup Artist in Chennai | Anaplak",
-    description: "Meet Kalpana, founder of Anaplak Art & Glam in Maduravoyal, Chennai. Bridal makeup artistry, hair transformations and personalised beauty care.",
+    description: "Meet Kalpana, bridal makeup artist and founder of Anaplak Art & Glam in Maduravoyal, Chennai. Learn how she plans bridal looks, hair and skincare.",
     openGraph: {
         title: 'Kalpana — Bridal Makeup Artist in Chennai | Anaplak',
         description: 'Discover the artistry of Kalpana – the creative force behind Anaplak Salon. Expert bridal makeup artist and hair stylist based in Chennai, Maduravoyal.',
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
         firstName: 'Kalpana',
         images: [
             {
-                url: '/images/brand/anaplak-art-and-glam-logo.webp',
+                url: '/images/og/anaplak-salon-chennai.jpg',
                 width: 1200,
                 height: 630,
                 alt: 'Kalpana - Founder of Anaplak Art And Glam Salon',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
         card: 'summary_large_image',
         title: 'Kalpana — Bridal Makeup Artist in Chennai | Anaplak',
         description: 'Meet Kalpana – the visionary makeup artist and founder behind Anaplak Art And Glam. Expert bridal makeup & hair styling in Chennai, Maduravoyal.',
-        images: ['/images/brand/anaplak-art-and-glam-logo.jpeg'],
+        images: ['/images/og/anaplak-salon-chennai.jpg'],
     },
     alternates: {
         canonical: 'https://anaplakartandglamsalon.com/kalpana',

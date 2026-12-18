@@ -13,7 +13,7 @@ export const metadata: Metadata = {
         locale: 'en_IN',
         images: [
             {
-                url: '/images/brand/anaplak-art-and-glam-logo.webp',
+                url: '/images/og/anaplak-salon-chennai.jpg',
                 width: 1200,
                 height: 630,
                 alt: 'Contact Anaplak Salon - Book Your Beauty Appointment in Chennai, Maduravoyal',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
         card: 'summary_large_image',
         title: 'Book a Salon Appointment in Chennai | Anaplak',
         description: 'Chennai, Maduravoyal salon. Open daily 10AM-9PM. Book your appointment today.',
-        images: ['/images/brand/anaplak-art-and-glam-logo.jpeg'],
+        images: ['/images/og/anaplak-salon-chennai.jpg'],
     },
     alternates: {
         canonical: 'https://anaplakartandglamsalon.com/contact',

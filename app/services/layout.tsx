@@ -12,7 +12,7 @@ export const metadata: Metadata = {
         locale: 'en_IN',
         images: [
             {
-                url: '/images/brand/anaplak-art-and-glam-logo.webp',
+                url: '/images/og/anaplak-salon-chennai.jpg',
                 width: 1200,
                 height: 630,
                 alt: 'Anaplak Premium Hair Salon Services - Hair Coloring, Keratin Treatment & Bridal Makeup in Chennai, Maduravoyal',
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
         card: 'summary_large_image',
         title: 'Salon Services in Chennai | Anaplak Art & Glam',
         description: 'Hair colouring, keratin, bridal makeup, facials and nail care at Anaplak Art & Glam, Maduravoyal. Book your appointment today.',
-        images: ['/images/brand/anaplak-art-and-glam-logo.webp'],
+        images: ['/images/og/anaplak-salon-chennai.jpg'],
     },
     alternates: {
         canonical: 'https://anaplakartandglamsalon.com/services',

@@ -7,7 +7,7 @@ export interface PaaFaq {
 
 // "People also ask" questions (from live Google PAA research) selected per
 // service so each money page answers the most important queries it owns.
-// Every price below is copied from the live salon menu (app/menu/page.tsx)
+// Every price below is copied from the live salon menu (data/menuData.ts, rendered on /menu)
 // or the corresponding service page — no external market ranges are stated.
 
 export const HOMEPAGE_FAQS: PaaFaq[] = [
@@ -21,7 +21,7 @@ export const HOMEPAGE_FAQS: PaaFaq[] = [
   },
   {
     q: "Does keratin treatment stop frizzy hair?",
-    a: "Yes. Keratin coats the hair cuticle, seals the frizzy outer layer, and adds smoothness for roughly 3 to 6 months with proper care. At Anaplak, keratin treatment is available from ₹3,500 to ₹7,000 depending on hair length, plus Botox, Botoplex and Nano Plastia options for damaged or very frizzy hair.",
+    a: "Yes. Keratin coats the hair cuticle, seals the frizzy outer layer, and adds smoothness for roughly 3 to 6 months with proper care. At Anaplak, keratin treatment starts at ₹3,500 for a partial head and ₹7,000 for a full head, plus Botox, Botoplex and Nano Plastia options for damaged or very frizzy hair.",
   },
   {
     q: "How much does bridal makeup cost in Chennai?",
@@ -41,7 +41,7 @@ export const PAA_BY_SERVICE: Record<string, PaaFaq[]> = {
   "bridal-makeup-chennai": [
     {
       q: "What is the average cost of bridal makeup in Chennai?",
-      a: "Bridal makeup prices in Chennai vary with the artist and package. At Anaplak, bridal looks start at ₹15,000 (Classic), ₹18,000 (HD), ₹22,000 (Glossy) and ₹30,000 (Air Brush). Trial makeup is ₹3,000 and is recommended 2–3 weeks before the wedding.",
+      a: "Bridal makeup prices in Chennai vary with the artist and package. At Anaplak, bridal looks start at ₹15,000 (Classic), ₹18,000 (HD), ₹22,000 (Glossy) and ₹30,000 (Air Brush). Trial makeup is ₹3,000 and is best booked 4 to 8 weeks before the wedding.",
     },
     {
       q: "Which is better for a wedding — airbrush or traditional makeup?",
@@ -109,7 +109,7 @@ export const PAA_BY_SERVICE: Record<string, PaaFaq[]> = {
     },
     {
       q: "What is the 3:2:1 rule for haircuts?",
-      a: "There is no official 3:2:1 haircut formula — the name is sometimes used for a straightening product mixing rule. For cuts, most professional stylists recommend a trim every 6–8 weeks to protect hair ends and maintain your shape; your stylist will tailor this to your growth rate.",
+      a: "There is no official 3:2:1 haircut formula — the name is sometimes used for a straightening product mixing rule. For cuts, a trim every 6 to 8 weeks suits most longer styles, while short men's cuts need one every 3 to 5 weeks. Your stylist will tailor this to your growth rate.",
     },
   ],
   "hair-treatment-chennai": [
@@ -119,7 +119,7 @@ export const PAA_BY_SERVICE: Record<string, PaaFaq[]> = {
     },
     {
       q: "Which is costly, keratin or smoothing?",
-      a: "At Anaplak, keratin treatment is ₹3,500 to ₹7,000 depending on hair length, Hair Botox and Botoplex are from ₹8,000, and Nano Plastia is from ₹9,000. There is no single 'costlier' option — final pricing depends on hair length and density, and is confirmed before the service.",
+      a: "At Anaplak, keratin starts at ₹3,500 for a partial head and ₹7,000 for a full head, Hair Botox and Botoplex are from ₹8,000, and Nano Plastia is from ₹9,000. There is no single 'costlier' option — final pricing depends on hair length and density, and is confirmed before the service.",
     },
     {
       q: "What happens after 3 months of keratin treatment?",
@@ -231,7 +231,7 @@ export const PAA_BY_SERVICE: Record<string, PaaFaq[]> = {
   "nail-art-extension-chennai": [
     {
       q: "How much do nail extensions cost in Chennai?",
-      a: "At Anaplak, gel and soft-gel extensions are ₹2,500, acrylic extensions ₹2,700 and poly gel ₹3,000, with refills at ₹2,000 and professional removal at ₹1,500. Nail art or polish alone starts from ₹1,000.",
+      a: "At Anaplak, gel and soft-gel extensions are ₹2,500, acrylic extensions ₹2,700 and poly gel ₹3,000, with refills at ₹2,000 and professional removal at ₹1,500. Basic nail art starts at ₹500 and gel polish is ₹1,000.",
     },
     {
       q: "Which is better, gel or acrylic nails?",

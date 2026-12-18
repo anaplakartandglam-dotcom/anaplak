@@ -2,19 +2,19 @@ import { Metadata } from "next"
 
 export const metadata: Metadata = {
     title: "Best Salon in Chennai – Hair, Skin & Bridal | Anaplak",
-    description: "Top-rated salon in Chennai for haircuts, colour, keratin, bridal makeup, facials and nails. Rated 4.8 on Google. Book today.",
+    description: "Choosing the best salon in Chennai? Compare Anaplak's services, menu prices, reviews and Maduravoyal location for hair, skin, nails and bridal makeup.",
     openGraph: {
         title: "Best Salon in Chennai – Hair, Skin & Bridal | Anaplak",
-        description: "Top-rated salon in Chennai for haircuts, colour, keratin, bridal makeup, facials and nails. Rated 4.8 on Google. Book today.",
+        description: "Choosing the best salon in Chennai? Compare Anaplak's services, menu prices, reviews and Maduravoyal location for hair, skin, nails and bridal makeup.",
         url: "https://anaplakartandglamsalon.com/best-salon-in-chennai",
         type: "website",
-        images: [{ url: "/images/brand/anaplak-art-and-glam-logo.webp", width: 1200, height: 630, alt: "Best Salon in Chennai - Anaplak Art & Glam" }],
+        images: [{ url: "/images/og/anaplak-salon-chennai.jpg", width: 1200, height: 630, alt: "Best Salon in Chennai - Anaplak Art & Glam" }],
     },
     twitter: {
         card: "summary_large_image",
         title: "Best Salon in Chennai – Hair, Skin & Bridal | Anaplak",
-        description: "Top-rated salon in Chennai for haircuts, colour, keratin, bridal makeup, facials and nails. Rated 4.8 on Google. Book today.",
-        images: ["/images/brand/anaplak-art-and-glam-logo.webp"],
+        description: "Choosing the best salon in Chennai? Compare Anaplak's services, menu prices, reviews and Maduravoyal location for hair, skin, nails and bridal makeup.",
+        images: ["/images/og/anaplak-salon-chennai.jpg"],
     },
     alternates: { canonical: "https://anaplakartandglamsalon.com/best-salon-in-chennai" },
 }

@@ -87,7 +87,7 @@ export default function GalleryShowcase() {
                 label="Our Gallery"
                 title="Our"
                 titleAccent="Gallery"
-                description="Explore our portfolio of makeup, hair styling, and beauty transformations"
+                description="Browse makeup, hair styling and hair colour looks for ideas before your appointment."
             />
 
             {/* Gallery Grid - No Filter Section */}
@@ -105,8 +105,17 @@ export default function GalleryShowcase() {
                                 animate={{ opacity: 1, scale: 1 }}
                                 exit={{ opacity: 0, scale: 0.8 }}
                                 transition={{ duration: 0.4 }}
-                                className="group relative aspect-square rounded-2xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-300"
+                                className="group relative aspect-square rounded-2xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#53675C]"
                                 onClick={() => openLightbox(index)}
+                                role="button"
+                                tabIndex={0}
+                                aria-label={`Open photo ${index + 1} in full screen`}
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter" || e.key === " ") {
+                                        e.preventDefault()
+                                        openLightbox(index)
+                                    }
+                                }}
                             >
                                 <Image
                                     src={image.src}

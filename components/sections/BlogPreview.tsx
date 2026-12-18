@@ -58,7 +58,7 @@ export default function BlogPreview() {
               key={blog.id}
               style={{ transitionDelay: `${index * 100}ms` }}
             >
-              <BlogCard blog={blog} priority={index === 0} />
+              <BlogCard blog={blog} />
             </div>
           ))}
         </div>

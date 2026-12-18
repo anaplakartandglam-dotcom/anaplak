@@ -66,7 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
         {
             url: `${baseUrl}/menu`,
-            lastModified: modifiedAt('app/menu/page.tsx', 'app/menu/layout.tsx'),
+            lastModified: modifiedAt('app/menu/page.tsx', 'app/menu/layout.tsx', 'data/menuData.ts'),
             changeFrequency: 'weekly',
             priority: 0.9,
         },

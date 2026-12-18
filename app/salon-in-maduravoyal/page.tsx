@@ -9,6 +9,8 @@ import GoogleReviews from "@/components/google-reviews"
 import TrackLink from "@/components/track-link"
 import { businessInfo, mapsEmbedSrc, whatsappDeepLink } from "@/data/businessInfo"
 import { servicePages } from "@/data/serviceData"
+import { createLinkContext } from "@/lib/internalLinks"
+import { linkifyText } from "@/components/linked-text"
 
 const pageUrl = `${businessInfo.url}/salon-in-maduravoyal`
 
@@ -20,13 +22,13 @@ export const metadata: Metadata = {
         description: "Visit Anaplak Art And Glam Salon in Maduravoyal, Chennai for hair, skin, nails and bridal makeup. See the map, timings, services and book your visit.",
         url: pageUrl,
         type: "website",
-        images: [{ url: "/images/brand/anaplak-art-and-glam-logo.webp", width: 1200, height: 630, alt: "Anaplak Art And Glam Salon in Maduravoyal, Chennai" }],
+        images: [{ url: "/images/og/anaplak-salon-chennai.jpg", width: 1200, height: 630, alt: "Anaplak Art And Glam Salon in Maduravoyal, Chennai" }],
     },
     twitter: {
         card: "summary_large_image",
         title: "Salon in Maduravoyal, Chennai – Hair, Skin, Bridal | Anaplak",
         description: "Visit Anaplak Art And Glam Salon in Maduravoyal, Chennai for hair, skin, nails and bridal makeup. See the map, timings, services and book your visit.",
-        images: ["/images/brand/anaplak-art-and-glam-logo.webp"],
+        images: ["/images/og/anaplak-salon-chennai.jpg"],
     },
     alternates: { canonical: pageUrl },
 }
@@ -71,6 +73,9 @@ export default function SalonInMaduravoyalPage() {
             { "@type": "ListItem", position: 2, name: "Salon in Maduravoyal", item: pageUrl },
         ],
     }
+
+    const linkCtx = createLinkContext("/salon-in-maduravoyal", 4)
+    const linkedFaqAnswers = new Map(faqs.map((faq) => [faq.q, linkifyText(faq.a, linkCtx)]))
 
     return (
         <main className="min-h-screen bg-black">
@@ -234,7 +239,7 @@ export default function SalonInMaduravoyalPage() {
                                             </svg>
                                         </span>
                                     </summary>
-                                    <p className="mt-4 text-gray-300 leading-relaxed">{faq.a}</p>
+                                    <p className="mt-4 text-gray-300 leading-relaxed">{linkedFaqAnswers.get(faq.q)}</p>
                                 </details>
                             ))}
                         </div>

@@ -126,9 +126,9 @@ export default function About() {
           </h2>
 
           <p className="text-[#C2C2C2] leading-[1.75] max-w-2xl mb-12 text-justify">
-            Welcome to ANAPLAK ART AND GLAM SALON — where beauty meets luxury. Located in the heart of Chennai ,Maduravoyal, we are a premier destination for personalized hair care, creative styling, and rejuvenating beauty experiences.
-            At ANAPLAK ART AND GLAM SALON , we believe your hair is an expression of who you are. Our mission is to help you look and feel your absolute best with expert services rooted in innovation, premium products, and individualized care.{" "}
-            <Link href="/salon-in-maduravoyal" className="text-[#F8C8DC] underline">Visit our Maduravoyal salon</Link>.
+            Welcome to ANAPLAK ART AND GLAM SALON — where beauty meets luxury. Located in the heart of Maduravoyal, Chennai, we are a premier destination for personalized <Link href="/services/hair-treatment-chennai" className="content-link">hair care</Link>, creative <Link href="/services/hair-styling-chennai" className="content-link">styling</Link>, and rejuvenating <Link href="/services/facial-treatments-chennai" className="content-link">beauty experiences</Link>.
+            At ANAPLAK ART AND GLAM SALON, we believe your hair is an expression of who you are. Our mission is to help you look and feel your absolute best with expert services rooted in innovation, premium products, and individualized care.{" "}
+            <Link href="/salon-in-maduravoyal" className="content-link">Visit our Maduravoyal salon</Link>.
           </p>
 
 {/* BOTTOM IMAGE BLOCK */}

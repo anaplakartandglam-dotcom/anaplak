@@ -28,6 +28,7 @@ export function generateBlogSchema(blog: {
     author: string
     authorRole: string
     createdAt: string
+    updatedAt?: string
     category: string
     keywords: string[]
     id: string
@@ -44,6 +45,7 @@ export function generateBlogSchema(blog: {
         "author": {
             "@type": "Person",
             "name": blog.author,
+            "url": `${siteUrl}/kalpana`,
             "jobTitle": blog.authorRole,
             "worksFor": {
                 "@type": "Organization",
@@ -61,7 +63,7 @@ export function generateBlogSchema(blog: {
             }
         },
         "datePublished": blog.createdAt,
-        "dateModified": blog.createdAt,
+        "dateModified": blog.updatedAt ?? blog.createdAt,
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": blogUrl
@@ -90,7 +92,7 @@ export function generateBlogSchema(blog: {
             {
                 "@type": "ListItem",
                 "position": 3,
-                "name": blog.category,
+                "name": blog.title,
                 "item": `${siteUrl}/blogs/${blog.id}`
             }
         ]

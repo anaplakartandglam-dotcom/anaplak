@@ -1,3 +1,7 @@
+const WELNS_BOOKING_PAGE = "https://www.welns.io/product/booking/WFRCHN984305/Anaplak"
+/** Welns `bk_src` code for website bookings. Empty until Welns issues one. */
+const WEBSITE_BOOKING_SOURCE = ""
+
 export const businessInfo = {
   name: "Anaplak Art & Glam",
   legalName: "Anaplak Art And Glam Salon",
@@ -79,7 +83,12 @@ export const businessInfo = {
     "Chennai",
   ],
 
-  bookingUrl: "https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110",
+  // Website booking link. `bk_src=GMAPS110` is the Google Maps source code and belongs
+  // only on the Google Business Profile; using it here counted every website booking
+  // as a Maps booking. When Welns issues a website source code, set WEBSITE_BOOKING_SOURCE.
+  bookingUrl: WEBSITE_BOOKING_SOURCE
+    ? `${WELNS_BOOKING_PAGE}?bk_src=${WEBSITE_BOOKING_SOURCE}`
+    : WELNS_BOOKING_PAGE,
 
   sameAs: [
     "https://www.facebook.com/anaplakartandglam",

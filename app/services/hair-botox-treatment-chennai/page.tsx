@@ -6,7 +6,7 @@ const slug = "hair-botox-treatment-chennai"
 
 export const metadata: Metadata = buildServiceMetadata({
     title: "Hair Botox Treatment in Chennai",
-    description: "Hair botox treatment in Chennai from ₹8,000. Deep-conditioning repair for dry, damaged and frizzy hair at Anaplak Art & Glam, Maduravoyal.",
+    description: "Hair botox treatment in Chennai from ₹8,000 at Anaplak, Maduravoyal. A deep-conditioning treatment for dry, frizzy and damaged hair, with no injections.",
     image: "/images/services/hair-treatment-chennai.jpg",
     slug,
 })
@@ -18,6 +18,7 @@ export default function Page() {
             data={{
                 ...service,
                 heroTagline: "Hair Botox Treatment in Chennai — Deep Repair for Dry, Damaged Hair",
+                heroIntro: "Hair botox is a conditioning treatment for your hair, not an injection. It targets dryness, frizz and rough ends. It starts at ₹8,000, is customised to your hair and takes 2 to 3 hours.",
                 heroCta: "Book Hair Botox Consultation",
                 whoItsFor: "Anyone with dry, brittle, frizzy or over-processed hair who wants smoother, softer and healthier-looking hair without committing to a straightening treatment. It is especially useful after colouring, bleaching, heat styling or repeated keratin treatments.",
                 expectedResult: "Softer, fuller and more manageable hair with reduced frizz and visible shine. Results typically last 4 to 6 weeks, and improve further with the recommended home-care routine.",
@@ -61,13 +62,13 @@ export default function Page() {
                                     <td className="p-4 border-b border-white/10 font-medium text-white">Keratin</td>
                                     <td className="p-4 border-b border-white/10">Seals the cuticle and smooths frizz for several months</td>
                                     <td className="p-4 border-b border-white/10">Frizzy hair that needs long-lasting smoothness</td>
-                                    <td className="p-4 border-b border-white/10">₹7,000</td>
+                                    <td className="p-4 border-b border-white/10">From ₹3,500 (partial), ₹7,000 (full head)</td>
                                 </tr>
                                 <tr>
                                     <td className="p-4 font-medium text-white">Smoothening</td>
                                     <td className="p-4">Creates a sleeker, straighter texture with longer-lasting results</td>
                                     <td className="p-4">Hair that needs a straighter, more controlled finish</td>
-                                    <td className="p-4">₹7,000</td>
+                                    <td className="p-4">Not on our menu; ask us</td>
                                 </tr>
                             </tbody>
                         </table>

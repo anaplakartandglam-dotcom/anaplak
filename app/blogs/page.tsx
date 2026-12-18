@@ -71,7 +71,7 @@ export default function BlogsPage() {
         label="Our Blogs"
         title="Beauty"
         titleAccent="Insights"
-        description="Expert tips, trends, and guides from our team to help you look and feel your best"
+        description="Practical guides on hair treatments, hair colour, skincare and bridal makeup from our salon in Maduravoyal. Each post covers what to expect, what it costs and how to care for the result."
       />
 
       <section className="px-4 sm:px-6 lg:px-8 pb-20">

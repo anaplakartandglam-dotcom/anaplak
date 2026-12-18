@@ -7,7 +7,7 @@ const slug = "hair-treatment-chennai"
 
 export const metadata: Metadata = buildServiceMetadata({
     title: "Hair Botox, Keratin & Smoothing Chennai",
-    description: "Keratin, smoothing, hair botox, perming and hair spa treatments in Maduravoyal, Chennai. Healthier, smoother hair from ₹3,000. Book today.",
+    description: "Hair treatments in Chennai at Anaplak, Maduravoyal: keratin, hair botox, Nano Plastia, perming and hair spa. Hair spa from ₹3,000, keratin from ₹3,500.",
     image: "/images/services/hair-treatment-chennai.webp",
     slug,
 })
@@ -19,6 +19,7 @@ export default function Page() {
             data={{
                 ...service,
                 heroTagline: "Hair Treatments in Chennai, Maduravoyal",
+                heroIntro: "Treatments for frizz, dryness, damage and texture, compared on one page. Choose from keratin, hair botox, Nano Plastia, perming, hair spa and &Done bond strengthening. Prices start at ₹3,000 for a classic hair spa.",
                 heroCta: "Book Your Hair Treatment",
                 whoItsFor: "Anyone struggling with frizz, dryness, or unmanageable hair who wants a long-lasting solution, from partial treatments for specific areas to full-head transformations customized to your hair type.",
                 expectedResult: "Silky, smooth, and manageable hair with detailed aftercare instructions so results last 3 to 6 months. Reduces daily styling time and improves overall hair appearance.",
@@ -30,7 +31,7 @@ export default function Page() {
                     { q: "What is the difference between keratin, smoothing, and botox?", a: "Keratin treatment uses keratin protein to smooth and strengthen hair. Smoothing creates a sleeker texture with longer-lasting straightening effects. Hair Botox is a deep conditioning treatment that repairs and nourishes damaged hair without changing the hair structure." },
                     { q: "Can damaged hair undergo these treatments?", a: "Yes. Treatments such as Hair Botox and Botoplex are specifically designed to repair and improve damaged hair. Bond strengthening treatment also helps restore internal hair structure." },
                     { q: "What is nano plastia and botoplex?", a: "Nano Plastia is an advanced smoothing treatment that provides long-lasting results with a formaldehyde-free formula. Botoplex is a professional treatment that repairs and strengthens damaged hair using nano-molecular technology." },
-                    { q: "Do you offer hair spa and dandruff treatments?", a: "Yes. We offer hair spa from ₹3,000 for deep nourishment, dandruff treatment from ₹4,000 for scalp health, and hair dryness spa from ₹4,000 for intensive moisture therapy." },
+                    { q: "Do you offer hair spa and dandruff treatments?", a: "Yes. We offer hair spa from ₹3,000 for deep nourishment, dandruff treatment from ₹4,000 for scalp health, and Shea hair spa from ₹4,000 for dry, frizzy hair." },
                     { q: "Will my hair become permanently straight?", a: "No. Most texture treatments gradually fade over time as new hair growth occurs. They improve manageability rather than permanently altering hair structure." },
                 ],
             }}
@@ -43,8 +44,8 @@ export default function Page() {
                         <h3 className="text-lg font-bold text-[#F8C8DC] mb-4 text-center">Texture & Smoothing Treatments</h3>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
                             {[
-                                { title: "Keratin (Partial)", price: "from ₹3,500", duration: "2 to 3 hours", text: "Reduces frizz and improves shine." },
-                                { title: "Keratin (Full Head)", price: "from ₹7,000", duration: "2 to 3 hours", text: "Longer-lasting smoothness for the full head." },
+                                { title: "Keratin (Partial)", price: "from ₹3,500", duration: "2 to 4 hours", text: "Reduces frizz and improves shine." },
+                                { title: "Keratin (Full Head)", price: "from ₹7,000", duration: "2 to 4 hours", text: "Longer-lasting smoothness for the full head." },
                                 { title: "Perming (Partial)", price: "from ₹3,500", duration: "2 to 3 hours", text: "Adds curls and texture to part of the hair." },
                                 { title: "Perming (Full Head)", price: "from ₹7,000", duration: "2 to 3 hours", text: "Fuller curls and volume." },
                                 { title: "Hair Botox", price: "₹8,000", duration: "2 to 3 hours", text: "Deep conditioning repair for damaged hair." },
@@ -59,8 +60,11 @@ export default function Page() {
                                 </div>
                             ))}
                         </div>
-                        <p className="text-center mt-6">
-                            <Link href="/services/hair-treatment-chennai/hair-perming" className="text-[#F8C8DC] font-semibold hover:underline">
+                        <p className="text-center mt-6 flex flex-wrap justify-center gap-x-8 gap-y-2">
+                            <Link href="/services/hair-treatment-chennai/keratin-treatment" className="content-link font-semibold">
+                                Keratin treatment in Chennai →
+                            </Link>
+                            <Link href="/services/hair-treatment-chennai/hair-perming" className="content-link font-semibold">
                                 Hair perming in Chennai →
                             </Link>
                         </p>

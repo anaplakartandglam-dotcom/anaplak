@@ -126,7 +126,7 @@ export default function ServicesSection() {
           label="Our Services"
           title="Our"
           titleAccent="Services"
-          description="Discover our comprehensive range of beauty and wellness services, tailored to bring out your natural elegance"
+          description="Every service at our Maduravoyal salon, from haircuts and colour to keratin, facials, nails and bridal makeup. Open a service to see its prices, process and FAQs."
         />
 
         <div className="mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
@@ -146,10 +146,10 @@ export default function ServicesSection() {
                     {category.category}
                   </h2>
                 </div>
-
                 <div className="grid gap-6 md:grid-cols-3">
                   {category.items.map((service) => (
-                    <div
+                    <Link
+                      href={`/services/${service.slug}`}
                       key={service.slug}
                       className="group relative overflow-hidden rounded-lg bg-zinc-800/50 backdrop-blur transition-all hover:scale-[1.02]"
                       style={{ borderWidth: "1px", borderColor: "#ffffff26" }}
@@ -161,7 +161,7 @@ export default function ServicesSection() {
                           fill
                           className="object-cover transition-transform duration-300 group-hover:scale-105"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0e0e0e]/90 to-transparent"></div>
+                        {/* <div className="absolute inset-0 bg-gradient-to-t from-[#0e0e0e]/90 to-transparent"></div> */}
                       </div>
 
                       <div className="p-6">
@@ -172,12 +172,13 @@ export default function ServicesSection() {
                           className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#F8C8DC] hover:text-white transition-colors group/link"
                         >
                           Learn More
+                          <span className="sr-only"> about {service.title}</span>
                           <svg className="w-4 h-4 transition-transform group-hover/link:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                           </svg>
                         </Link>
                       </div>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -211,7 +212,7 @@ export default function ServicesSection() {
             </div>
           </div>
         </div>
-      </div>
+      </div >
       <Footer />
     </>
   )

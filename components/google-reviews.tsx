@@ -29,7 +29,7 @@ export default function GoogleReviews({
             href={businessInfo.maps.profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#F8C8DC] font-semibold hover:underline"
+            className="content-link font-semibold"
           >
             Read all reviews on Google
           </a>

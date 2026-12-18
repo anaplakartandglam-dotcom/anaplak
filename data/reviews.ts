@@ -10,6 +10,7 @@ export type ReviewCluster =
   | "keratin"
   | "botox"
   | "hair-colour"
+  | "blow-dry"
   | "extensions"
   | "facials"
   | "anti-aging"

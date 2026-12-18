@@ -5,6 +5,7 @@ import Header from "@/components/header"
 import Footer from "@/components/footer"
 import PageHeader from "@/components/page-header"
 import { businessInfo, mapsEmbedSrc } from "@/data/businessInfo"
+import Link from "next/link"
 import TrackLink from "@/components/track-link"
 
 
@@ -84,7 +85,7 @@ export default function ContactUs() {
                     label="Contact Us"
                     title="Connect"
                     titleAccent="With Us"
-                    description="Whether it's for your big day, a special occasion, or a moment of self-care, we invite you to experience luxury beauty services tailored just for you"
+                    description="Call, WhatsApp or book online to visit Anaplak Art and Glam in Maduravoyal, Chennai. We're open every day from 10 AM to 9 PM. Our address, map and directions are below."
                 />
 
                 {/* Main Content Grid */}
@@ -165,7 +166,7 @@ export default function ContactUs() {
                             <div className="pl-0 lg:pl-6">
                                 <h2 className="text-2xl md:text-3xl font-serif mb-6 text-white">Visit Our Premium Salon</h2>
                                 <p className="text-white/70 mb-8 leading-relaxed">
-                                    Anaplak Salon is one of the most trusted premium salon in Maduravoyal, with a wide range of services from hair care, hair colouring, pedicure, manicures, and nail care to keratin nourishment ,skincare, And  Bridal , under the consultation of professional staff offering the best customer satisfaction in every versatile range of services. A landmark building in the most prestigious CDN Nagar, MMDA Colony Anaplak is designed to provide a premium sensory experience with dedicated Ground Floor parking garages. If you’re wondering how a salon can change your mood, Pay us a visit at Anaplak Salon in Maduravoyal,. We’ll show you how it’s done right!&quot;
+                                    Anaplak Salon in Maduravoyal covers <Link href="/services/hair-treatment-chennai" className="content-link">hair care</Link>, <Link href="/services/hair-coloring-chennai" className="content-link">hair colouring</Link>, <Link href="/services/hair-treatment-chennai/keratin-treatment" className="content-link">keratin</Link>, <Link href="/services/facial-treatments-chennai" className="content-link">skincare</Link>, <Link href="/services/manicure-pedicure-chennai" className="content-link">manicures, pedicures</Link>, <Link href="/services/nail-art-extension-chennai" className="content-link">nail care</Link> and <Link href="/services/bridal-makeup-chennai" className="content-link">bridal services</Link>, and every visit starts with a consultation with our team. You’ll find us in CDN Nagar, MMDA Colony, and ground floor parking is available at the building. Wondering how a salon visit can change your mood? Come and see us at our <Link href="/salon-in-maduravoyal" className="content-link">Maduravoyal salon</Link>. We’ll show you how it’s done.
                                 </p>
 
                                 <div className="space-y-8">
@@ -254,6 +255,7 @@ export default function ContactUs() {
                                         href={businessInfo.socials.instagram}
                                         target="_blank"
                                         rel="noreferrer"
+                                        aria-label="Follow us on Instagram"
                                         className="p-3 bg-white/5 hover:bg-[#53675C] hover:text-white transition-all duration-300 rounded-full shadow-sm text-white"
                                     >
                                         <Instagram size={20} />
@@ -262,14 +264,16 @@ export default function ContactUs() {
                                         href={businessInfo.socials.facebook}
                                         target="_blank"
                                         rel="noreferrer"
+                                        aria-label="Follow us on Facebook"
                                         className="p-3 bg-white/5 hover:bg-[#53675C] hover:text-white transition-all duration-300 rounded-full shadow-sm text-white"
                                     >
                                         <Facebook size={20} />
                                     </a>
                                     <a
-                                        href="https://youtube.com/shorts/k5HfkZ-OuS4?feature=share"
+                                        href={businessInfo.socials.youtube}
                                         target="_blank"
                                         rel="noreferrer"
+                                        aria-label="Subscribe to our YouTube channel"
                                         className="p-3 bg-white/5 hover:bg-[#53675C] hover:text-white transition-all duration-300 rounded-full shadow-sm text-white"
                                     >
                                         <Youtube size={20} />

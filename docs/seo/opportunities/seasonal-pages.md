@@ -1,5 +1,7 @@
 # Seasonal and campaign pages
 
+Status for every page: `../planning/page-build-todo.md`.
+
 Use these as **blog posts, GBP posts and WhatsApp campaigns first**. Only turn one into a landing page when there is a real, dated offer the salon will honour.
 
 | Window | Theme | Content idea | Page? |

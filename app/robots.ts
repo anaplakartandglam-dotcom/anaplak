@@ -6,9 +6,10 @@ export default function robots(): MetadataRoute.Robots {
             {
                 userAgent: '*',
                 allow: '/',
+                // Never block /_next/: it serves the CSS, JS and optimised images
+                // that Google needs to render pages.
                 disallow: [
                     '/api/',
-                    '/_next/',
                     '/admin/',
                     '/*.json$',
                     '/private/',
@@ -17,7 +18,7 @@ export default function robots(): MetadataRoute.Robots {
             {
                 userAgent: 'Googlebot',
                 allow: '/',
-                disallow: ['/api/', '/_next/'],
+                disallow: ['/api/'],
             },
             {
                 userAgent: 'Googlebot-Image',

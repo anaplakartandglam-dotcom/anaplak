@@ -54,6 +54,11 @@ html {
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+
+  /* next/font variables are set on <html> in app/layout.tsx */
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-reddit-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-dancing-script), cursive;
 }
 
 /*
@@ -389,6 +394,95 @@ html {
   color: #fff;
 }
 
+/* IN-CONTENT LINKS: theme colour, always underlined */
+.content-link,
+.blog-article p a:not([class*="btn"]):not(.blog-source-button),
+.blog-article li a {
+  color: #F8C8DC;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+
+.content-link:hover,
+.blog-article p a:not([class*="btn"]):not(.blog-source-button):hover,
+.blog-article li a:hover {
+  color: #fff;
+}
+
+/* SOURCE BOX: sits under the paragraph it backs up */
+.blog-article .blog-source {
+  margin: -0.25rem 0 1.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  background: #12231a;
+  border: 2px solid #4f9a6a;
+}
+
+.blog-article .blog-source-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+}
+
+.blog-article .blog-source-item + .blog-source-item {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(127, 206, 155, 0.2);
+}
+
+.blog-article p.blog-source-text {
+  flex: 1 1 16rem;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #d7eadc;
+}
+
+.blog-article .blog-source-label {
+  font-weight: 700;
+  color: #9fd8b2;
+}
+
+.blog-article .blog-source-title {
+  color: #f2fbf4;
+  font-weight: 600;
+}
+
+.blog-article .blog-source-meta {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  color: #a7cdb4;
+}
+
+.blog-article a.blog-source-button {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  background: #2f7a4a;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.blog-article a.blog-source-button:hover {
+  background: #3a8c58;
+  color: #fff;
+}
+
+.blog-article a.blog-source-button:focus-visible {
+  outline: 2px solid #9fd8b2;
+  outline-offset: 2px;
+}
+
 .blog-article h3 {
   @apply text-xl md:text-2xl font-bold text-white mt-8 mb-3;
 }
@@ -463,6 +557,14 @@ html {
 
 .blog-article figcaption {
   @apply text-center text-gray-500 text-sm mt-2;
+}
+
+.blog-article .blog-table-wrap {
+  @apply my-6 overflow-x-auto;
+}
+
+.blog-article .blog-table-wrap table {
+  @apply my-0 min-w-[520px];
 }
 
 .blog-article table {
@@ -559,4 +661,55 @@ html {
   0% { transform: scale(1); }
   50% { transform: scale(1.08); }
   100% { transform: scale(1); }
+}
+
+/* Academy course timeline bar: segments grow in once, left to right. */
+.course-seg {
+  transform-origin: left center;
+  animation: course-seg-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes course-seg-in {
+  from {
+    transform: scaleX(0);
+    opacity: 0.3;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-seg {
+    animation: none;
+  }
+}
+
+/* On light sections the theme green keeps links readable */
+.light-links .content-link {
+  color: #3f5247;
+  font-weight: 600;
+}
+
+.light-links .content-link:hover {
+  color: #000;
+}
+
+/* Anchored sections (menu jump links, about video tour) clear the fixed top bar + navbar */
+h2[id],
+h3[id] {
+  scroll-margin-top: 140px;
+}
+
+/* Menu price rows (/menu): dotted leader between the service name and price */
+.price-leader {
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.15);
+  flex-grow: 1;
+  margin: 0 12px;
+  transition: all 0.3s ease;
+}
+.service-row:hover .price-leader {
+  border-color: #F8C8DC;
+  opacity: 0.7;
 }

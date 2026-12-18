@@ -6,7 +6,7 @@ const slug = "nail-art-extension-chennai"
 
 export const metadata: Metadata = buildServiceMetadata({
     title: "Nail Art & Extensions in Chennai",
-    description: "Nail art and extensions in Chennai from ₹1,000 — gel, acrylic, poly gel, French, chrome and bridal nail art at Anaplak, Maduravoyal.",
+    description: "Nail art and nail extensions in Chennai at Anaplak, Maduravoyal. Nail art from ₹500, gel polish ₹1,000, gel extensions ₹2,500 and acrylic ₹2,700.",
     image: "/images/services/nail-art-extension-chennai.webp",
     slug,
 })
@@ -18,10 +18,11 @@ export default function Page() {
             data={{
                 ...service,
                 heroTagline: "Nail Art & Nail Extensions in Chennai, Maduravoyal, Express Your Style",
+                heroIntro: "Nail art, gel polish and extensions in gel, soft gel, acrylic and poly gel. Basic nail art starts at ₹500 and gel polish is ₹1,000. Gel extensions start at ₹2,500, and refills are ₹2,000.",
                 heroCta: "Book Your Nail Appointment",
-                whoItsFor: "Anyone who wants polished, eye-catching nails ,  from elegant everyday designs and bold statement styles to intricate bridal nail art and premium long-lasting extensions.",
-                expectedResult: "Beautifully designed nails with professional precision ,  from classic French nails to creative 3D art, customized to your personal style, outfit, or occasion with superior durability and finish.",
-                pricing: { startingAt: "₹ 1,000", duration: "40 min to 2 hours", note: "Gel polish from ₹1,000. Nail extensions also available.", disclaimer: "Final price depends on the design, length, and extension type selected." },
+                whoItsFor: "Anyone who wants polished, eye-catching nails, from elegant everyday designs and bold statement styles to intricate bridal nail art and premium long-lasting extensions.",
+                expectedResult: "Beautifully designed nails with professional precision, from classic French nails to creative 3D art, customized to your personal style, outfit, or occasion with superior durability and finish.",
+                pricing: { startingAt: "₹ 500", duration: "40 min to 2 hours", note: "Basic nail art from ₹500, gel polish ₹1,000. Nail extensions also available.", disclaimer: "Final price depends on the design, length, and extension type selected." },
                 faqs: [
                     { q: "How long do nail extensions last?", a: "Longevity varies depending on the extension type, maintenance routine, and daily activities. Most clients benefit from refills every 2 to 3 weeks." },
                     { q: "Can I get custom bridal nail art?", a: "Yes. Bridal customized nail art is available from ₹1,500 onwards and is tailored to your wedding style, outfit, and preferences. Book a consultation to design your perfect wedding nails." },

@@ -41,7 +41,7 @@ export default function Features() {
           </h3>
 
           <p className="text-gray-400 max-w-xl mx-auto mt-4">
-            that highlight your natural beauty while keeping your hair strong healthy
+            that highlight your natural beauty while keeping your hair strong and healthy
           </p>
         </div>
 

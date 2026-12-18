@@ -92,9 +92,9 @@ export default function BestSalonPage() {
                                     Best Salon in <span className="italic text-[#F8C8DC]">Chennai</span>
                                 </h1>
                                 <p className="text-gray-300 text-lg leading-relaxed mb-2">
-                                    Welcome to Anaplak Art and Glam, the best hair salon and beauty parlour in Maduravoyal, Chennai.
-                                    From precision haircuts and keratin treatments to bridal makeup and facials, we deliver the best salon
-                                    experience trusted by 1000+ clients across Chennai.
+                                    Choosing a salon in Chennai comes down to skill, hygiene, clear prices and an easy location.
+                                    Anaplak Art and Glam is a hair salon and beauty parlour in Maduravoyal. Here is what we offer,
+                                    from <Link href="/services/hair-styling-chennai" className="content-link">haircuts</Link> and <Link href="/services/hair-treatment-chennai/keratin-treatment" className="content-link">keratin treatments</Link> to <Link href="/services/facial-treatments-chennai" className="content-link">facials</Link> and <Link href="/services/bridal-makeup-chennai" className="content-link">bridal makeup</Link>.
                                 </p>
                                 <p className="text-gray-400 text-base leading-relaxed mb-2">
                                     We are a unisex salon in Chennai, so men and women can book haircuts, colour,
@@ -105,7 +105,7 @@ export default function BestSalonPage() {
                                     We are the best beauty salon in Chennai, a top rated parlour for hair styling, colour, smoothening,
                                     bridal makeup, skincare and nail art. Located in MMDA Colony, we serve Koyambedu, Mogappair,
                                     Anna Nagar, Ambattur, Arumbakkam and Virugambakkam.{" "}
-                                    <Link href="/salon-in-maduravoyal" className="text-[#F8C8DC] underline">Visit our salon in Maduravoyal</Link>.
+                                    <Link href="/salon-in-maduravoyal" className="content-link">Visit our salon in Maduravoyal</Link>.
                                 </p>
                                 <div className="flex items-center gap-2 mb-4">
                                     <div className="flex gap-0.5 text-[#d4af37]">
@@ -316,7 +316,7 @@ export default function BestSalonPage() {
                                         "6+ years of excellence in hair, skin and bridal services",
                                         "Premium products and professional techniques",
                                         "Serving Maduravoyal, Koyambedu, Anna Nagar, Mogappair and all of Chennai",
-                                        "Transparent pricing and free consultations",
+                                        "Transparent pricing from our salon menu",
                                     ].map((item, i) => (
                                         <li key={i} className="flex items-start gap-2 text-gray-400 text-sm">
                                             <CheckCircle size={14} className="text-[#F8C8DC] mt-0.5 shrink-0" />

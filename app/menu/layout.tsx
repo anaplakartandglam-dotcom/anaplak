@@ -12,7 +12,7 @@ export const metadata: Metadata = {
         locale: 'en_IN',
         images: [
             {
-                url: '/images/brand/anaplak-art-and-glam-logo.jpeg',
+                url: '/images/og/anaplak-salon-chennai.jpg',
                 width: 1200,
                 height: 630,
                 alt: 'Anaplak Salon - Complete Pricing Guide for Premium Beauty Services',
@@ -23,10 +23,11 @@ export const metadata: Metadata = {
         card: 'summary_large_image',
         title: "Salon Menu & Prices in Chennai | Anaplak Art & Glam",
         description: "Check pricing for haircuts, hair coloring, bridal makeup, facials, nail services, waxing, and beauty packages in Chennai, Maduravoyal.",
-        images: ['/images/brand/anaplak-art-and-glam-logo.jpeg'],
+        images: ['/images/og/anaplak-salon-chennai.jpg'],
     },
     alternates: {
         canonical: 'https://anaplakartandglamsalon.com/menu',
+        types: { 'text/markdown': 'https://anaplakartandglamsalon.com/pricing.md' },
     },
     robots: {
         index: true,

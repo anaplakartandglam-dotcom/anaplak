@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title: "Beauty, Hair & Bridal Blog | Anaplak Art & Glam Chennai",
 
   description:
-    "Expert beauty tips, hair care guides, skincare advice and bridal makeup trends from Anaplak Art & Glam, Maduravoyal, Chennai. Read and book today.",
+    "Hair, skin and bridal makeup guides from Anaplak in Chennai. Keratin, perming, hair colour, facials and wedding prep, with prices from our salon menu.",
 
   openGraph: {
     title:
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
     images: [
       {
-        url: "/images/brand/anaplak-art-and-glam-logo.webp",
+        url: "/images/og/anaplak-salon-chennai.jpg",
         width: 1200,
         height: 630,
         alt: "Beauty Tips, Hair Care & Bridal Makeup Blog - Anaplak Art & Glam",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     description:
       "Beauty tips, skincare advice, hair care guides and bridal makeup trends from Anaplak Art & Glam, Chennai.",
 
-    images: ["/images/brand/anaplak-art-and-glam-logo.webp"],
+    images: ["/images/og/anaplak-salon-chennai.jpg"],
   },
 
   alternates: {

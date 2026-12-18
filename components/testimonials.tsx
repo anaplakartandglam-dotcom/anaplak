@@ -26,12 +26,15 @@ const REVIEWS: Review[] = publicReviews.map((review, index) => ({
   iconColor: ICON_COLORS[index % ICON_COLORS.length],
   text: review.text,
   rating: review.rating,
-  relativeTime: new Date(`${review.date}T00:00:00Z`).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  }),
+  // Some reviews only have a month label or no date at all; never render "Invalid Date".
+  relativeTime: review.date
+    ? new Date(`${review.date}T00:00:00Z`).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      })
+    : review.dateLabel,
 }))
 
 // Single Review Card Component
@@ -245,7 +248,7 @@ export default function Testimonials() {
                 href={businessInfo.maps.profileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block text-[#F8C8DC] text-sm font-semibold mt-3 hover:underline"
+                className="content-link inline-block text-sm font-semibold mt-3"
               >
                 Read all reviews on Google
               </a>

@@ -7,7 +7,7 @@ const slug = "hair-treatment-chennai/hair-perming"
 
 export const metadata: Metadata = buildServiceMetadata({
     title: "Hair Perming in Chennai, Maduravoyal",
-    description: "Hair perming in Chennai from ₹3,500 at Anaplak, Maduravoyal. Partial and full perms, any curl type, pre-care and aftercare included.",
+    description: "Hair perming in Chennai at Anaplak, Maduravoyal. Partial perm from ₹3,500 and full head from ₹7,000. Any curl type, done in 2 to 3 hours, with aftercare.",
     image: "/images/services/hair-treatment-chennai.jpg",
     slug,
 })
@@ -19,6 +19,7 @@ export default function Page() {
             data={{
                 ...service,
                 heroTagline: "Hair Perming in Chennai, Maduravoyal",
+                heroIntro: "Permanent curls or waves for part or all of your hair, in the curl type you choose. A partial perm starts at ₹3,500 and a full head at ₹7,000. Plan for 2 to 3 hours in the salon.",
                 heroCta: "Book a Perm Consultation",
                 whoItsFor: "Anyone who wants curls, waves or volume and is willing to have a consultation first. It suits partial or full-head perming, and you can ask for the curl type you want. It is not suitable if you have had another hair treatment.",
                 expectedResult: "Curls or waves shaped to the look you asked for, with pre-care and aftercare included. The stylist confirms the curl type and aftercare plan before the service.",
@@ -55,7 +56,7 @@ export default function Page() {
                         Tell the stylist about any previous hair treatment before booking. Perming is not suitable after another hair treatment.
                     </p>
                     <p className="text-center mt-6">
-                        <Link href="/services/hair-treatment-chennai" className="text-[#F8C8DC] font-semibold hover:underline">
+                        <Link href="/services/hair-treatment-chennai" className="content-link font-semibold">
                             See all hair treatments
                         </Link>
                     </p>

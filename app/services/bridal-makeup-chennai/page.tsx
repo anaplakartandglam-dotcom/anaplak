@@ -7,7 +7,7 @@ const slug = "bridal-makeup-chennai"
 
 export const metadata: Metadata = buildServiceMetadata({
     title: "Bridal Makeup in Chennai from ₹15,000",
-    description: "Bridal makeup in Chennai from ₹15,000. HD makeup, hairstyling, trial sessions and saree draping add-on at Anaplak, Maduravoyal.",
+    description: "Bridal makeup in Chennai from ₹15,000 at Anaplak, Maduravoyal. Classic, HD, glossy and airbrush looks, a ₹3,000 trial and saree draping for ₹2,000.",
     image: "/images/blog/blog-1/bridal-makeup-hairstyling-chennai.jpg",
     slug,
 })
@@ -20,12 +20,13 @@ export default function Page() {
             data={{
                 ...service,
                 heroTagline: "Bridal Makeup in Chennai, Maduravoyal, Look Stunning on Your Wedding Day",
+                heroIntro: "Bridal makeup planned around your saree, jewellery and wedding timings. Classic bridal makeup starts at ₹15,000, HD at ₹18,000 and airbrush at ₹30,000. Book a ₹3,000 trial first, and plan for 4 to 6 hours on the day.",
                 heroCta: "Book Your Bridal Trial",
-                whoItsFor: "Brides-to-be who want a stress-free, fully managed bridal beauty experience ,  from pre-wedding consultations and trial sessions to the final touch-up on your special day at Anaplak Art and Glam.",
+                whoItsFor: "Brides-to-be who want a stress-free, fully managed bridal beauty experience, from pre-wedding consultations and trial sessions to the final touch-up on your special day at Anaplak Art and Glam.",
                 expectedResult: "A flawless, photography-ready bridal look with HD makeup, elegant hairstyling, and saree draping available as an add-on at ₹2,000, plus a touch-up kit and complimentary anniversary makeup session.",
                 pricing: { startingAt: "₹ 15,000", duration: "4 to 6 hours", note: "Trial ₹3,000; saree draping add-on ₹2,000", disclaimer: "Final price depends on the chosen bridal look, products, and add-ons." },
                 faqs: [
-                    { q: "How early should I book my bridal makeup?", a: "Book your bridal package at least 6 to 8 weeks before your wedding date to secure availability and schedule your trial session. Popular dates fill quickly ,  reaching out early is highly recommended." },
+                    { q: "How early should I book my bridal makeup?", a: "Book your bridal package at least 6 to 8 weeks before your wedding date to secure availability and schedule your trial session. Popular dates fill quickly, reaching out early is highly recommended." },
                     { q: "What happens during a bridal trial?", a: "The trial includes makeup testing, hairstyle discussions, draping preferences, and customization based on your wedding outfit and personal style. It's one of the most valuable parts of preparation." },
                     { q: "Do you provide saree draping?", a: "Yes. Professional saree draping is available for bridal bookings at ₹2,000." },
                     { q: "Do you do saree pre-pleating?", a: "Yes. We pre-pleat and pin the saree so it is ready to wear on the day. Pre-pleating is booked separately, and draping on the wedding day is an add-on at ₹2,000." },

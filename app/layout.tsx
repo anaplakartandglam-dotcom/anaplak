@@ -72,7 +72,7 @@ export default function RootLayout({
         <meta name="theme-color" content="#53675C" />
         <meta name="msapplication-TileColor" content="#53675C" />
       </head>
-      <body className="font-dm-sans antialiased bg-black text-gray-100">
+      <body className="font-sans antialiased bg-black text-gray-100" suppressHydrationWarning>
         <StructuredData />
         {children}
         <GoogleTagManager gtmId="GTM-5N7G5WN4" />

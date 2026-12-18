@@ -31,8 +31,9 @@
 - **Phone:** +91-9840088867 (primary) · +91-9840088861 (secondary)
 - **WhatsApp:** +91 98400 88867 — link: https://wa.me/919840088867
 - **Email:** anaplakartandglamsalon@gmail.com
-- **Booking:** Welns.io — https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110
+- **Booking:** Welns.io — https://www.welns.io/product/booking/WFRCHN984305/Anaplak
 - **Hours:** Mon–Sun, 10:00 AM – 9:00 PM (7 days a week)
+- **Location page:** https://anaplakartandglamsalon.com/salon-in-maduravoyal
 - **Service areas:** Maduravoyal, MMDA Colony, Porur, Koyambedu, Virugambakkam, Vadapalani, Ashok Nagar, West Chennai, Anna Nagar, and wider Chennai
 
 ## SOCIAL MEDIA
@@ -49,19 +50,29 @@
 
 ## SERVICES & PRICING
 
-Prices below are from the salon's public price list (/menu) and are a guide; the live menu is the source of truth.
+Prices below are from the salon's public price list (/menu) and are a guide; the live menu is the source of truth. A plain-text copy of every price is at /pricing.md.
 
 ### Bridal & Event Makeup
 - **Bridal Makeup** (/services/bridal-makeup-chennai) — from ₹15,000: Bridal Classic ₹15,000 · HD ₹18,000 · Glossy ₹22,000 · Air Brush ₹30,000. Add-ons: Groom makeup ₹6,000 · Bridesmaids ₹7,000 · Kids (below 15) ₹3,000 · Saree draping ₹2,000 · Bridal hair style ₹3,000 · Trial ₹3,000 · Outdoor charges ₹3,000
 - **Engagement Makeup** (/services/engagement-makeup-chennai) — from ₹15,000, includes complimentary hairstyling
 - **Party Makeup** (/services/party-makeup-chennai) — ₹10,000, ~3 hours incl. styling-oriented session
-- **Fashion & Editorial Makeup** (/services/fashion-editorial-makeup-chennai) — consultation-based pricing; free initial consultation
+- **Fashion & Editorial Makeup** (/services/fashion-editorial-makeup-chennai) — quoted per project from your brief
 
 ### Hair
 - **Hair Styling** (/services/hair-styling-chennai) — men: Premier cut ₹900, Top ₹1,100, Salon Director ₹1,300, kids cut ₹650, beard trim ₹200, beard design ₹400, executive shave ₹400, oil massage ₹1,000; women: Premier ₹1,200, Top ₹1,500, Salon Director ₹1,800, hair trim ₹1,000, kids ₹750, hair wash & conditioning ₹1,000, oil massage ₹1,500; blow dry ₹1,500, tongs ₹1,700, ironing ₹1,800
 - **Keratin & Smoothing (Hair Treatment)** (/services/hair-treatment-chennai) — keratin partial ₹3,500+, keratin full ₹7,000+, perming partial ₹3,500+, perming ₹7,000+, hair botox ₹8,000, botoplex ₹8,000, nano plastia ₹9,000 (customised); hair spa from ₹3,000; dandruff treatment from ₹4,000; results last ~3–6 months
+- **Keratin Treatment** (/services/hair-treatment-chennai/keratin-treatment) — partial ₹3,500+, full head ₹7,000+, about 2–4 hours; results around 3–6 months with sulfate-free care; first wash usually after about 72 hours (depends on formula); keep hair loose and dry until then
+- **Hair Perming** (/services/hair-treatment-chennai/hair-perming) — partial ₹3,500+, full head ₹7,000+, about 2–3 hours; curls last around 3–6 months; not suitable if you have had any hair treatment
+- **Hair Spa** (/services/hair-spa-chennai) — Classic Hair Spa ₹3,000 (about 30–45 min); Shea and 3TENX hair spa ₹4,000+; dandruff treatment ₹4,000+; &Done bond strengthening ₹5,000+
 - **Hair Botox Treatment** (/services/hair-botox-treatment-chennai) — from ₹8,000, 2–3 hours; deep-conditioning repair for dry, damaged and over-processed hair; does not straighten; results last 4–6 weeks
 - **Hair Colouring** (/services/hair-coloring-chennai) — root touch-up ₹1,800 (men)/₹2,000 (women); global colour ₹3,500/₹4,500; partial highlights ₹3,000+/₹4,500+; full highlights ₹5,000+/₹6,000+; fashion colour ₹5,000+/₹7,000+; creative colour ₹5,000+/₹7,000+; ammonia-free options available at a premium
+- **Global Hair Colour** (/services/hair-coloring-chennai/global-hair-colour) — women ₹4,500, men ₹3,500; ammonia-free ₹5,000 / ₹4,000
+- **Root Touch-Up & Grey Coverage** (/services/hair-coloring-chennai/root-touch-up) — women ₹2,000, men ₹1,800; ammonia-free ₹2,200 / ₹2,000; most clients return every 4–8 weeks
+- **Hair Highlights** (/services/hair-coloring-chennai/hair-highlights) — partial from ₹4,500 (women) / ₹3,000 (men); full head from ₹6,000 / ₹5,000; per streak ₹500 / ₹400
+- **Men's Hair & Beard Colour** (/services/hair-coloring-chennai/mens-hair-colour) — moustache ₹250, beard ₹400, beard & moustache ₹600, root touch-up ₹1,800, global ₹3,500
+- **Women's Haircut** (/services/hair-styling-chennai/womens-haircut) — trim ₹1,000; haircut ₹1,200 / ₹1,500 / ₹1,800 by stylist level; kids below 7 ₹750
+- **Men's Haircut & Beard** (/services/hair-styling-chennai/mens-haircut) — haircut ₹900 / ₹1,100 / ₹1,300 by stylist level; beard trim ₹200, beard design ₹400, executive shave ₹400; kids below 7 ₹650
+- **Blow Dry, Tongs & Ironing** (/services/hair-styling-chennai/blow-dry) — blow dry ₹1,500, tongs ₹1,700, ironing ₹1,800
 - **Hair Extensions** (/services/hair-extension-chennai) — Clip & Go ₹20,000 (100g+), Tape ₹30,000 (100g+), Nano ₹30,000 (100g+), Men's patch ₹25,000 (100g+), maintenance ₹10,000
 
 ### Skin
@@ -81,28 +92,42 @@ Prices below are from the salon's public price list (/menu) and are a guide; the
 - **Premium — Women** ₹8,999 (was ₹13,030): Top stylist, L'Oréal hair spa, spa pedicure, spa manicure, gel polish, eyebrow threading, skin miracle facial
 - Variety, budget-saver and bridal packages are listed on the /menu page.
 
+## ACADEMY (BEAUTY COURSES)
+
+Anaplak Academy runs hands-on beauty courses at the Maduravoyal salon. Kalpana is the trainer. Anaplak Art And Glam Salon issues the certificates; no external accreditation is claimed. All classes are offline, at the salon. An internship is available. Fees, batch dates and class timings are shared by the team on WhatsApp or by phone (+91 98400 88867) and are not published.
+
+- **Bridal Makeup and Hairstyling Masterclass** (/academy/makeup-course-chennai): 16 days. Six core days (four makeup looks, four hairstyles with front and back variations, three saree drapes), three complimentary class days (flower making, mehndi, basic nail art) plus a groom makeover demo, four to five practice days and a portfolio shoot on day 16. Training products provided. Course completion certificate.
+- **Nail Art and Nail Extension Course** (/academy/nail-art-course-chennai): 5 days, six modules. Nail fundamentals, gel polish and basic art, advanced art (chrome, cat-eye, 3D/5D, bridal), five extension types, refills and removal, business basics. Seat confirmed with an advance payment. Course completion certificate.
+- **Saree Draping Course** (/academy/saree-draping-course-chennai): 1 day. Pre-pleating, on-the-spot draping, fluffy pleats, hanging pleats and box folding, demonstrated then practised. Certificate of participation.
+- Hairstyling is taught inside the makeup masterclass. The old /academy/hairstyling-course-chennai URL redirects there.
+
 ## BLOGS
 
-19 guides authored for the salon; see full list at /blogs:
-- 2026 Bridal Makeup Trends: 7 Stunning Looks Every Chennai Bride Must See
-- Keratin Treatment: The Complete Guide Before You Book Your Appointment
-- Professional Facials Changed My Skin: Here's Exactly What Each One Does
-- Hair Color Trends 2026: 8 Shades That Will Make You Book an Appointment Today
-- Monsoon Hair Care: 9 Tips to Stop Frizz Before It Ruins Your Hair
-- Women's Hair Styling 2026: 10 Cuts That Look Good on Literally Everyone
-- Men's Hair Trends 2026: 7 Styles That Make You Look Sharper Instantly
-- Bridal Beauty Checklist: The 3-Month Timeline That Saves You From Wedding Day Disasters
-- Anti-Aging Skincare: The Routine That Actually Works (No Gimmicks, Just Results)
-- Damaged Hair? These 6 Salon Treatments Actually Reverse It (Not Just Mask It)
-- Bridal Skincare: The 3-Month Plan That Guarantees You Glow on Your Wedding Day
-- Hair Spa Treatment: 7 Reasons Your Hair Is Begging for One Right Now
-- How to Pick a Bridal Makeup Artist Who Won't Ruin Your Wedding Day Look
-- Keratin vs Smoothening: The Honest Comparison Nobody Tells You
-- Bridal Makeup Trial: What to Expect, What to Bring, and What to Ask
-- HD vs Airbrush Bridal Makeup: Which Is Better for a Chennai Wedding?
-- Bridal Makeup for Oily Skin in Chennai: A Humidity-Proof Plan
-- Bridal Makeup for Dusky, Brown and Wheatish Skin Tones
-- South Indian Bridal Makeup: Makeup, Hair, Jewellery and Saree Draping
+24 guides authored for the salon; see full list at /blogs:
+- [Bridal Makeup Trends 2026: 7 Looks for Chennai Brides](https://anaplakartandglamsalon.com/blogs/bridal-makeup-trends-2026)
+- [Keratin Treatment: What to Know Before You Book](https://anaplakartandglamsalon.com/blogs/keratin-treatment-guide)
+- [Facials Explained: What Each Treatment Really Does](https://anaplakartandglamsalon.com/blogs/skincare-routine-facial-treatments)
+- [Hair Colour Trends 2026: 8 Shades to Try in Chennai](https://anaplakartandglamsalon.com/blogs/hair-color-trends)
+- [Monsoon Hair Care: 9 Tips to Stop Frizz in Chennai](https://anaplakartandglamsalon.com/blogs/monsoon-hair-care-tips)
+- [Bridal Beauty Checklist: 3 Months Before the Wedding](https://anaplakartandglamsalon.com/blogs/bridal-beauty-checklist-before-wedding)
+- [Men's Hair Trends 2026: 7 Sharper Styles for Chennai](https://anaplakartandglamsalon.com/blogs/top-hair-styling-trends-men-2026)
+- [Women's Hair Trends 2026: 10 Cuts to Try in Chennai](https://anaplakartandglamsalon.com/blogs/top-hair-styling-trends-women-2026)
+- [Anti-Aging Skincare: A Routine That Actually Works](https://anaplakartandglamsalon.com/blogs/anti-aging-skincare-routine)
+- [Damaged Hair? 6 Salon Treatments That Actually Repair It](https://anaplakartandglamsalon.com/blogs/best-hair-treatments-for-damaged-hair)
+- [Bridal Skincare: The 3-Month Plan for Wedding-Day Glow](https://anaplakartandglamsalon.com/blogs/bridal-skincare-routine-3-months-plan)
+- [Hair Spa Benefits: 7 Reasons to Book One in Chennai](https://anaplakartandglamsalon.com/blogs/hair-spa-benefits-explained)
+- [How to Choose a Bridal Makeup Artist in Chennai](https://anaplakartandglamsalon.com/blogs/how-to-choose-perfect-bridal-makeup-artist)
+- [Keratin vs Smoothening: What's the Difference?](https://anaplakartandglamsalon.com/blogs/keratin-vs-smoothening)
+- [Bridal Makeup Trial: What Really Happens and What to Ask](https://anaplakartandglamsalon.com/blogs/bridal-makeup-trial-guide)
+- [HD vs Airbrush Bridal Makeup: Which Survives Chennai Heat?](https://anaplakartandglamsalon.com/blogs/hd-vs-airbrush-bridal-makeup)
+- [Bridal Makeup for Oily Skin: A Chennai Humidity-Proof Plan](https://anaplakartandglamsalon.com/blogs/bridal-makeup-oily-skin-chennai)
+- [Bridal Makeup for Dusky Skin: Shades That Don't Turn Grey](https://anaplakartandglamsalon.com/blogs/bridal-makeup-dusky-skin-tones)
+- [South Indian Bridal Makeup: The Complete Look, Step by Step](https://anaplakartandglamsalon.com/blogs/south-indian-bridal-makeup-guide)
+- [Perm vs Curling Tong: Cost, Hold and Heat for Your Next Event](https://anaplakartandglamsalon.com/blogs/perm-vs-curling-tong)
+- [Keratin on Coloured Hair: Which Comes First and How Long to Wait](https://anaplakartandglamsalon.com/blogs/keratin-on-coloured-hair)
+- [Keratin Aftercare: What to Do (and Avoid) in the First 72 Hours](https://anaplakartandglamsalon.com/blogs/keratin-aftercare-first-72-hours)
+- [Partial vs Full Keratin: Cost, Coverage and How It Grows Out](https://anaplakartandglamsalon.com/blogs/partial-vs-full-keratin)
+- [Hair Perming in Chennai: Cost, Curl Types and Who Should Wait](https://anaplakartandglamsalon.com/blogs/hair-perming-chennai-guide)
 
 ## FAQ (SUMMARY)
 
@@ -110,7 +135,7 @@ Prices below are from the salon's public price list (/menu) and are a guide; the
 - **Hours:** 10:00 AM–9:00 PM, seven days a week.
 - **Parking:** Ground-floor parking available.
 - **Languages:** English, Tamil, Hindi.
-- **Bridal trial:** ₹3,000, recommended 2–3 weeks before the wedding.
+- **Bridal trial:** ₹3,000, best booked 4 to 8 weeks before the wedding.
 - **Venue travel:** Outdoor charges from ₹3,000 depending on distance within Chennai.
 - **Saree draping:** Available for bridal bookings at ₹2,000. Pre-pleating and pinning can be booked separately.
 - **Treatment longevity:** Keratin/smoothing results typically last 3–6 months with sulfate-free home care.
@@ -134,14 +159,26 @@ Prices below are from the salon's public price list (/menu) and are a guide; the
 - [Hair Styling](https://anaplakartandglamsalon.com/services/hair-styling-chennai): Cuts, blow-dry, updos — men & women
 - [Hair Treatment](https://anaplakartandglamsalon.com/services/hair-treatment-chennai): Keratin, smoothing, botox, nano plastia
 - [Hair Botox Treatment](https://anaplakartandglamsalon.com/services/hair-botox-treatment-chennai): Deep-conditioning repair for damaged hair from ₹8,000
-- [Hair Colouring](https://anaplakartandglamsalon.com/services/hair-coloring-chennai): Global colour, balayage, highlights, ammonia-free
+- [Hair Colouring](https://anaplakartandglamsalon.com/services/hair-coloring-chennai): Global colour, highlights, fashion shades, ammonia-free
+- [Global Hair Colour](https://anaplakartandglamsalon.com/services/hair-coloring-chennai/global-hair-colour): One shade root to tip from ₹3,500
+- [Root Touch-Up & Grey Coverage](https://anaplakartandglamsalon.com/services/hair-coloring-chennai/root-touch-up): Regrowth and grey coverage from ₹1,800
+- [Hair Highlights](https://anaplakartandglamsalon.com/services/hair-coloring-chennai/hair-highlights): Partial, full head and per-streak highlights
+- [Men's Hair & Beard Colour](https://anaplakartandglamsalon.com/services/hair-coloring-chennai/mens-hair-colour): Beard, moustache and men's hair colour from ₹250
+- [Women's Haircut](https://anaplakartandglamsalon.com/services/hair-styling-chennai/womens-haircut): Trim ₹1,000, haircuts ₹1,200–₹1,800
+- [Men's Haircut & Beard](https://anaplakartandglamsalon.com/services/hair-styling-chennai/mens-haircut): Haircuts ₹900–₹1,300, beard trim ₹200
+- [Blow Dry, Tongs & Ironing](https://anaplakartandglamsalon.com/services/hair-styling-chennai/blow-dry): Heat styling from ₹1,500
 - [Hair Extensions](https://anaplakartandglamsalon.com/services/hair-extension-chennai): Tape, nano, clip-in extensions
 - [Facial Treatments](https://anaplakartandglamsalon.com/services/facial-treatments-chennai): Cleanup, brightening, premium facials
 - [Anti-Aging Treatments](https://anaplakartandglamsalon.com/services/anti-aging-treatments-chennai): Skin rejuvenation for fine lines
 - [Manicure & Pedicure](https://anaplakartandglamsalon.com/services/manicure-pedicure-chennai): Nail care from ₹800
 - [Nail Art & Extension](https://anaplakartandglamsalon.com/services/nail-art-extension-chennai): Gel/acrylic/poly gel extensions & nail art
 - [Threading & Waxing](https://anaplakartandglamsalon.com/services/threading-waxing-chennai): Facial threading & full-body waxing
+- [Academy](https://anaplakartandglamsalon.com/academy): Makeup, nail art and saree draping courses
+- [Makeup Course](https://anaplakartandglamsalon.com/academy/makeup-course-chennai): 16-day bridal makeup and hairstyling masterclass
+- [Nail Art Course](https://anaplakartandglamsalon.com/academy/nail-art-course-chennai): 5-day nail art and extension course
+- [Saree Draping Course](https://anaplakartandglamsalon.com/academy/saree-draping-course-chennai): One-day saree draping masterclass
 - [Menu & Pricing](https://anaplakartandglamsalon.com/menu): Full transparent price list & packages
+- [Price list (Markdown)](https://anaplakartandglamsalon.com/pricing.md): Every menu price in plain text, generated from the live menu
 - [About](https://anaplakartandglamsalon.com/about): Brand story, team, FAQs, social
 - [Gallery](https://anaplakartandglamsalon.com/gallery): Portfolio of salon work
 - [Blogs](https://anaplakartandglamsalon.com/blogs): Beauty, hair & bridal guides
@@ -150,7 +187,7 @@ Prices below are from the salon's public price list (/menu) and are a guide; the
 - [Best Salon in Chennai](https://anaplakartandglamsalon.com/best-salon-in-chennai): Local salon overview page
 - [Sitemap](https://anaplakartandglamsalon.com/sitemap.xml): All indexable URLs
 - [Robots](https://anaplakartandglamsalon.com/robots.txt): Crawl rules
-- [Booking](https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110): Online appointment booking
+- [Booking](https://www.welns.io/product/booking/WFRCHN984305/Anaplak): Online appointment booking
 - [WhatsApp](https://wa.me/919840088867): Book via WhatsApp
 - [Maps](https://www.google.com/maps/search/?api=1&query=Anaplak+Art+%26+Glam+Salon+Maduravoyal+Chennai): Find the salon on Google Maps
 - [Instagram](https://www.instagram.com/anaplak_art_and_glam_salon): Salon Instagram

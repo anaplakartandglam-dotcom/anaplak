@@ -5,16 +5,17 @@ import { MapPin } from "lucide-react"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import JsonLd from "@/components/json-ld"
-import { getRelatedServices, getServiceBySlug, ServicePageData } from "@/data/serviceData"
+import { getRelatedServices, getServiceBySlug, servicePages, ServicePageData } from "@/data/serviceData"
 import { businessInfo, mapsEmbedSrc, whatsappDeepLink } from "@/data/businessInfo"
 import { PAA_BY_SERVICE } from "@/data/paaData"
 import { NEARBY_LOCATIONS } from "@/data/nearbyLocations"
 import TrackLink from "@/components/track-link"
 import BlogCard from "@/components/blog/BlogCard"
 import { getBlogsForService } from "@/data/blogData"
-import { toHashtags } from "@/lib/hashtags"
 import { getReviews } from "@/lib/reviews"
 import type { ReviewCluster } from "@/data/reviews"
+import { createLinkContext } from "@/lib/internalLinks"
+import { linkifyText } from "@/components/linked-text"
 
 export interface ServiceDetailMeta {
     title: string
@@ -26,6 +27,8 @@ export interface ServiceDetailMeta {
 
 export interface ServiceDetailData extends ServicePageData {
     heroTagline: string
+    /** Short hero line written for the page. Replaces the default description + "Starting at" line. */
+    heroIntro?: string
     heroCta: string
     whoItsFor: string
     expectedResult: string
@@ -35,17 +38,22 @@ export interface ServiceDetailData extends ServicePageData {
 }
 
 export function buildServiceMetadata(data: ServiceDetailMeta): Metadata {
+    const url = `https://anaplakartandglamsalon.com/services/${data.slug}`
+    // 1200x630 JPEG cards (under 200 KB) built from each service photo, so WhatsApp
+    // and social previews load. Regenerate when a service photo changes.
+    const ogImage = `/images/og/services/${data.slug.replace("/", "-")}.jpg`
     return {
         title: `${data.title} | Anaplak Art & Glam`,
         description: data.description,
         openGraph: {
             title: `${data.title} | Anaplak Art & Glam`,
             description: data.description,
+            url,
             type: "website",
-            images: [{ url: data.image, width: 1200, height: 630, alt: data.title }],
+            images: [{ url: ogImage, width: 1200, height: 630, alt: data.title }],
         },
-        twitter: { card: "summary_large_image", title: `${data.title} | Anaplak Art & Glam`, description: data.description, images: [data.image] },
-        alternates: { canonical: `https://anaplakartandglamsalon.com/services/${data.slug}` },
+        twitter: { card: "summary_large_image", title: `${data.title} | Anaplak Art & Glam`, description: data.description, images: [ogImage] },
+        alternates: { canonical: url },
         robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 } },
     }
 }
@@ -70,6 +78,16 @@ const REVIEW_CLUSTER: Record<string, ReviewCluster> = {
     "hair-styling-chennai": "haircut",
     "hair-treatment-chennai": "hair-treatment",
     "hair-treatment-chennai/hair-perming": "hair-perming",
+    // No keratin review yet; falls back to general reviews.
+    "hair-treatment-chennai/keratin-treatment": "keratin",
+    // No exact reviews exist for these yet, so getReviews falls back to general reviews.
+    "hair-coloring-chennai/global-hair-colour": "hair-colour",
+    "hair-coloring-chennai/root-touch-up": "hair-colour",
+    "hair-coloring-chennai/hair-highlights": "hair-colour",
+    "hair-coloring-chennai/mens-hair-colour": "hair-colour",
+    "hair-styling-chennai/blow-dry": "blow-dry",
+    "hair-styling-chennai/womens-haircut": "haircut",
+    "hair-styling-chennai/mens-haircut": "haircut",
     "hair-spa-chennai": "hair-spa",
     "hair-botox-treatment-chennai": "botox",
     "hair-coloring-chennai": "hair-colour",
@@ -81,31 +99,44 @@ const REVIEW_CLUSTER: Record<string, ReviewCluster> = {
     "anti-aging-treatments-chennai": "anti-aging",
 }
 
-const simpleServiceHashtags: Record<string, string[]> = {
-    Bridal: ["bridal", "bridal makeup", "wedding makeup"],
-    Makeup: ["makeup", "party makeup", "bridal makeup"],
-    Hair: ["hair care", "hair styling", "hair treatment"],
-    Skin: ["skincare", "skin care", "facial"],
-    Salon: ["salon", "beauty", "beauty salon"],
-}
-
 export default function ServiceDetailPage({
     data,
     customSection,
     hideTestimonials = false,
+    hidePricingSummary = false,
 }: {
     data: ServiceDetailData
     customSection?: React.ReactNode
     hideTestimonials?: boolean
+    /** Hide the generic "Pricing" block when the page already shows a full menu price table. */
+    hidePricingSummary?: boolean
 }) {
-    const relatedServices = getRelatedServices(data.slug, 3)
-    const relatedBlogs = getBlogsForService(data.slug, 3)
-    const serviceHashtags = toHashtags([...(simpleServiceHashtags[data.category] ?? []), ...(data.keywords ?? [])], 10)
+    // Detail pages show their sibling pages first, then the parent, so visitors stay in the same service family.
+    const familyServices = data.parent
+        ? [
+              ...servicePages.filter((s) => s.parent === data.parent && s.slug !== data.slug),
+              ...servicePages.filter((s) => s.slug === data.parent),
+          ]
+        : []
+    const relatedServices = [
+        ...familyServices,
+        ...getRelatedServices(data.slug, 6).filter((s) => !familyServices.includes(s)),
+    ].slice(0, 3)
+    // Detail pages that sit under this service. Without these links they are orphaned.
+    const childServices = servicePages.filter((s) => s.parent === data.slug)
+    const relatedBlogs = getBlogsForService(data.slug, 6)
     const p = data.pricing
     const cluster = REVIEW_CLUSTER[data.slug]
     const testimonials = hideTestimonials || !cluster ? [] : getReviews(cluster, 3)
 
     const allFaqs = [...data.faqs, ...(PAA_BY_SERVICE[data.slug] ?? [])]
+
+    // Contextual internal links in the page copy, in reading order, one per target.
+    const linkCtx = createLinkContext(`/services/${data.slug}`, 6, data.parent ? [`/services/${data.parent}`] : [])
+    const linkedDetails = linkifyText(data.details, linkCtx)
+    const linkedWho = linkifyText(data.whoItsFor, linkCtx)
+    const linkedResult = linkifyText(data.expectedResult, linkCtx)
+    const linkedFaqAnswers = allFaqs.map((faq) => linkifyText(faq.a, linkCtx))
 
     const priceDigits = p.startingAt.replace(/[^\d]/g, "")
     const serviceUrl = `${businessInfo.url}/services/${data.slug}`
@@ -179,7 +210,7 @@ export default function ServiceDetailPage({
             {/* Hero */}
             <section className="relative overflow-hidden mt-6">
                 <div className="absolute inset-0 z-0">
-                    <Image src={data.image} alt="" fill sizes="100vw" className="object-cover" priority />
+                    <Image src={data.image} alt={/chennai/i.test(data.title) ? `${data.title} at Anaplak Art & Glam` : `${data.title} at Anaplak Art & Glam, Chennai`} fill sizes="100vw" className="object-cover" priority />
                     <div className="absolute inset-0 bg-black/80 md:bg-black/70"></div>
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-transparent"></div>
                 </div>
@@ -207,7 +238,15 @@ export default function ServiceDetailPage({
                         {data.heroTagline}
                     </h1>
                     <p className="text-gray-300 text-base md:text-lg mb-6 leading-relaxed text-center">
-                        {data.description} {p.duration ? `Typically takes ${p.duration}.` : ""} Starting at <strong className="text-[#F8C8DC]">{p.startingAt}</strong>. Available at Anaplak Art and Glam Salon in Chennai, Maduravoyal.
+                        {data.heroIntro ?? (
+                            <>
+                                {data.description}
+                                {/^\d/.test(p.duration ?? "") ? ` It usually takes ${p.duration}.` : ""}
+                                {p.startingAt?.includes("₹") && !data.description.includes(p.startingAt.replace(/\s/g, "")) ? (
+                                    <> Prices start at <strong className="text-[#F8C8DC]">{p.startingAt.replace(/\s/g, "")}</strong>.</>
+                                ) : null}
+                            </>
+                        )}
                     </p>
                     {data.updatedAt && (
                         <p className="text-xs text-gray-500 text-center mb-4">Last updated: {data.updatedAt}</p>
@@ -230,15 +269,15 @@ export default function ServiceDetailPage({
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
                     <div className="lg:col-span-2">
                         <h2 className="text-2xl md:text-3xl font-bold text-white mb-6">Service Overview</h2>
-                        <p className="text-gray-300 text-base md:text-lg leading-relaxed mb-6">{data.details}</p>
+                        <p className="text-gray-300 text-base md:text-lg leading-relaxed mb-6">{linkedDetails}</p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
                             <div className="bg-[#1B1B1B] border border-[#2A2A2A] rounded-xl p-5">
                                 <h3 className="text-[#F8C8DC] font-bold text-sm uppercase tracking-wider mb-2">Who It&apos;s For</h3>
-                                <p className="text-gray-400 text-sm">{data.whoItsFor}</p>
+                                <p className="text-gray-400 text-sm">{linkedWho}</p>
                             </div>
                             <div className="bg-[#1B1B1B] border border-[#2A2A2A] rounded-xl p-5">
                                 <h3 className="text-[#F8C8DC] font-bold text-sm uppercase tracking-wider mb-2">Expected Result</h3>
-                                <p className="text-gray-400 text-sm">{data.expectedResult}</p>
+                                <p className="text-gray-400 text-sm">{linkedResult}</p>
                             </div>
                         </div>
                     </div>
@@ -250,10 +289,12 @@ export default function ServiceDetailPage({
                                     <p className="text-gray-500 text-xs uppercase tracking-wider">Starting at</p>
                                     <p className="text-2xl font-bold text-[#F8C8DC]">{p.startingAt}</p>
                                 </div>
-                                <div>
-                                    <p className="text-gray-500 text-xs uppercase tracking-wider">Duration</p>
-                                    <p className="text-white font-medium">{p.duration}</p>
-                                </div>
+                                {p.duration && (
+                                    <div>
+                                        <p className="text-gray-500 text-xs uppercase tracking-wider">Duration</p>
+                                        <p className="text-white font-medium">{p.duration}</p>
+                                    </div>
+                                )}
                                 {p.note && (
                                     <div>
                                         <p className="text-gray-500 text-xs uppercase tracking-wider">Note</p>
@@ -262,7 +303,7 @@ export default function ServiceDetailPage({
                                 )}
                                 <div className="pt-4 border-t border-[#2A2A2A]">
                                     <p className="text-gray-500 text-xs leading-relaxed">* {p.disclaimer ?? "Final price depends on the specific service and add-ons selected."}</p>
-                                    <Link href="/menu" className="text-[#F8C8DC] hover:underline text-xs font-medium mt-1.5 inline-block">
+                                    <Link href="/menu" className="content-link text-xs font-medium mt-1.5 inline-block">
                                         Check the pricing page for the service you want →
                                     </Link>
                                 </div>
@@ -279,23 +320,23 @@ export default function ServiceDetailPage({
             {customSection}
 
             {/* Pricing */}
+            {!hidePricingSummary && (
             <section className="bg-[#0E0E0E] py-16 md:py-20 border-t border-white/10 mt-20">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <h2 className="text-2xl md:text-3xl font-bold text-white mb-4 text-center">Pricing & Duration</h2>
-                    <p className="text-gray-400 text-center mb-10 max-w-xl mx-auto">Transparent pricing with no hidden charges. Prices may vary based on specific requirements.</p>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-2xl mx-auto">
+                    <h2 className="text-2xl md:text-3xl font-bold text-white mb-4 text-center">{p.duration ? "Pricing & Duration" : "Pricing"}</h2>
+                    <p className="text-gray-400 text-center mb-10 max-w-xl mx-auto">Prices come from our salon menu and may vary with your hair, the products used and any add-ons.</p>
+                    <div className={`grid grid-cols-1 gap-6 mx-auto ${p.duration ? "md:grid-cols-2 max-w-2xl" : "max-w-sm"}`}>
                         <div className="bg-[#1B1B1B] border border-[#2A2A2A] rounded-xl p-6 text-center">
                             <p className="text-gray-500 text-xs uppercase tracking-wider mb-2">Starts at</p>
                             <p className="text-3xl font-bold text-[#F8C8DC]">{p.startingAt}</p>
                         </div>
-                        <div className="bg-[#1B1B1B] border border-[#2A2A2A] rounded-xl p-6 text-center">
-                            <p className="text-gray-500 text-xs uppercase tracking-wider mb-2">Approx. Time</p>
-                            <p className="text-3xl font-bold text-white">{p.duration}</p>
-                        </div>
-                        <div className="bg-[#1B1B1B] border border-[#2A2A2A] rounded-xl p-6 text-center">
-                            <p className="text-gray-500 text-xs uppercase tracking-wider mb-2">Consultation</p>
-                            <p className="text-3xl font-bold text-[#53675C]">Free</p>
-                        </div>
+                        {/* Duration is left empty when the salon has not confirmed a timing for the service. */}
+                        {p.duration && (
+                            <div className="bg-[#1B1B1B] border border-[#2A2A2A] rounded-xl p-6 text-center">
+                                <p className="text-gray-500 text-xs uppercase tracking-wider mb-2">Approx. Time</p>
+                                <p className="text-3xl font-bold text-white">{p.duration}</p>
+                            </div>
+                        )}
                     </div>
                     <div className="text-center mt-8">
                         <Link
@@ -310,6 +351,7 @@ export default function ServiceDetailPage({
                     </div>
                 </div>
             </section>
+            )}
 
             {/* Benefits */}
             <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
@@ -329,14 +371,21 @@ export default function ServiceDetailPage({
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="text-2xl md:text-3xl font-bold text-white mb-8 text-center">What to Expect</h2>
                     <div className="space-y-0">
-                        {data.process.map((step, idx) => (
-                            <div key={idx} className="flex gap-5 items-start py-5 border-b border-white/5 last:border-b-0">
-                                <div className="w-10 h-10 rounded-full bg-[#53675C] text-white flex items-center justify-center text-sm font-bold flex-shrink-0 mt-0.5">{idx + 1}</div>
-                                <div className="pt-1.5">
-                                    <p className="text-gray-200 font-medium">{step}</p>
+                        {data.process.map((step, idx) => {
+                            // Steps are stored as "Title: detail"; show the title and detail separately.
+                            const match = step.match(/^(.*?)(?::\s+|\s+,\s+)(.*)$/)
+                            const title = match ? match[1] : step
+                            const detail = match ? match[2] : ""
+                            return (
+                                <div key={idx} className="flex gap-5 items-start py-5 border-b border-white/5 last:border-b-0">
+                                    <div className="w-10 h-10 rounded-full bg-[#53675C] text-white flex items-center justify-center text-sm font-bold flex-shrink-0 mt-0.5">{idx + 1}</div>
+                                    <div className="pt-1.5">
+                                        <p className="text-gray-100 font-semibold">{title}</p>
+                                        {detail && <p className="text-gray-400 text-sm mt-1">{detail.charAt(0).toUpperCase() + detail.slice(1)}</p>}
+                                    </div>
                                 </div>
-                            </div>
-                        ))}
+                            )
+                        })}
                     </div>
                     <div className="text-center mt-10">
                         <TrackLink kind="booking_click" href={businessInfo.bookingUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-8 py-3 border-2 border-[#F8C8DC] text-[#F8C8DC] font-semibold rounded-full hover:bg-[#F8C8DC] hover:text-black transition-all">
@@ -357,7 +406,7 @@ export default function ServiceDetailPage({
                         <p className="text-[#F8C8DC] text-xs uppercase tracking-wider font-bold mb-1">Led by</p>
                         <h3 className="text-xl font-bold text-white mb-2">Kalpana, Founder & Creative Director</h3>
                         <p className="text-gray-400 text-sm max-w-xl mb-4">6+ years of artistry, 1000+ satisfied clients. Every service at Anaplak is overseen by Kalpana and her expert beauty team.</p>
-                        <Link href="/kalpana" className="inline-flex items-center gap-2 text-[#F8C8DC] font-semibold text-sm hover:underline">Meet Kalpana →</Link>
+                        <Link href="/kalpana" className="content-link inline-flex items-center gap-2 font-semibold text-sm">Meet Kalpana →</Link>
                     </div>
                 </div>
             </section>
@@ -390,7 +439,7 @@ export default function ServiceDetailPage({
                                 <span className="text-white font-medium pr-4">{faq.q}</span>
                                 <svg className="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
                             </summary>
-                            <div className="px-5 pb-5"><p className="text-gray-400 text-sm leading-relaxed">{faq.a}</p></div>
+                            <div className="px-5 pb-5"><p className="text-gray-400 text-sm leading-relaxed">{linkedFaqAnswers[idx]}</p></div>
                         </details>
                     ))}
                 </div>
@@ -429,8 +478,8 @@ export default function ServiceDetailPage({
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-12">
                         <p className="text-[#F8C8DC] uppercase tracking-[0.3em] text-xs font-bold mb-3">Areas We Serve</p>
-                        <h2 className="text-3xl md:text-4xl font-bold text-white">The Best {data.category} Studio Near <span className="italic text-[#F8C8DC]">You</span></h2>
-                        <p className="text-gray-400 mt-4 max-w-2xl mx-auto">Located in Maduravoyal, MMDA Colony. Our {data.title.toLowerCase()} service is easily accessible from all these Chennai neighbourhoods. <Link href="/salon-in-maduravoyal" className="text-[#F8C8DC] underline">See our Maduravoyal salon page</Link>.</p>
+                        <h2 className="text-3xl md:text-4xl font-bold text-white">A {data.category} Salon Near <span className="italic text-[#F8C8DC]">You</span></h2>
+                        <p className="text-gray-400 mt-4 max-w-2xl mx-auto">We&apos;re in MMDA Colony, Maduravoyal, a short drive from these Chennai neighbourhoods. <Link href="/salon-in-maduravoyal" className="text-[#F8C8DC] underline">See our Maduravoyal salon page</Link>.</p>
                     </div>
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                         {NEARBY_LOCATIONS.map((loc, i) => (
@@ -453,7 +502,7 @@ export default function ServiceDetailPage({
                 </div>
                 <div className="max-w-3xl mx-auto text-center px-4 relative z-10">
                     <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Ready to <span className="text-[#F8C8DC] italic">Book Your Session?</span></h2>
-                    <p className="text-gray-300 text-lg mb-8 max-w-xl mx-auto">Limited slots available. Experience premium {data.title.toLowerCase()} at Chennai&apos;s most trusted salon.</p>
+                    <p className="text-gray-300 text-lg mb-8 max-w-xl mx-auto">Book online and pick a time that suits you, or send us your question on WhatsApp first.</p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <TrackLink kind="booking_click" href={businessInfo.bookingUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-8 py-4 bg-[#F8C8DC] text-black font-semibold rounded-full hover:bg-white transition-all hover:scale-105">
                             Book {data.title}
@@ -474,28 +523,31 @@ export default function ServiceDetailPage({
                         <div className="mb-8">
                             <p className="text-[#F8C8DC] uppercase tracking-[0.3em] text-xs font-bold mb-3">From the Blog</p>
                             <h2 className="text-2xl md:text-3xl font-bold text-white">Related Guides</h2>
-                            <div className="flex flex-wrap gap-2 mt-4">
-                                {serviceHashtags.map((tag) => (
-                                    <span key={tag} className="text-[11px] text-[#F8C8DC] bg-[#F8C8DC]/10 border border-[#F8C8DC]/25 rounded-full px-2.5 py-1">
-                                        #{tag}
-                                    </span>
-                                ))}
-                            </div>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                             {relatedBlogs.map((blog) => (
-                                <div key={blog.id}>
-                                    <BlogCard blog={blog} />
-                                    <div className="flex flex-wrap gap-1.5 mt-3">
-                                        {toHashtags(blog.tags, 4).map((tag) => (
-                                            <span key={tag} className="text-[11px] text-gray-400 bg-[#1B1B1B] border border-[#2A2A2A] rounded-full px-2 py-0.5">
-                                                #{tag}
-                                            </span>
-                                        ))}
-                                    </div>
-                                </div>
+                                <BlogCard key={blog.id} blog={blog} headingLevel="h3" />
                             ))}
                         </div>
+                    </div>
+                </section>
+            )}
+
+            {/* Detail pages under this service */}
+            {childServices.length > 0 && (
+                <section className="py-16 bg-black border-t border-white/10">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <h2 className="text-2xl md:text-3xl font-bold text-white mb-8">{data.title} in Detail</h2>
+                        <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            {childServices.map((child) => (
+                                <li key={child.slug}>
+                                    <Link href={`/services/${child.slug}`} className="block h-full bg-[#1B1B1B] border border-[#2A2A2A] rounded-xl p-5 hover:border-[#F8C8DC]/50 transition-colors">
+                                        <h3 className="text-white font-bold">{child.title}</h3>
+                                        <p className="text-gray-400 text-sm mt-2 leading-relaxed">{child.description}</p>
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
                     </div>
                 </section>
             )}
@@ -505,7 +557,7 @@ export default function ServiceDetailPage({
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex flex-wrap gap-3 justify-between items-center mb-8">
                         <h2 className="text-2xl md:text-3xl font-bold text-white">Explore More Services</h2>
-                        <button><a href="/services" className="underline text-secondary">More</a></button>
+                        <Link href="/services" className="underline text-secondary">See all services</Link>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {relatedServices.map((related) => (

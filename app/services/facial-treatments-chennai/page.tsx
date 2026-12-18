@@ -6,7 +6,7 @@ const slug = "facial-treatments-chennai"
 
 export const metadata: Metadata = buildServiceMetadata({
     title: "Facials in Chennai from ₹2,000",
-    description: "Facials in Chennai from ₹2,000 — deep cleansing, hydration, brightening and advanced treatments at Anaplak Art & Glam, Maduravoyal.",
+    description: "Facials in Chennai from ₹2,000 at Anaplak, Maduravoyal. Cleanups, skin brightening, glutathione, Casmara and bride-and-groom facials for dull or dry skin.",
     image: "/images/services/facial-treatment-spa-chennai.webp",
     slug,
 })
@@ -18,13 +18,14 @@ export default function Page() {
             data={{
                 ...service,
                 heroTagline: "Facial Treatments in Chennai, Maduravoyal, Healthy, Glowing Skin Starts Here",
+                heroIntro: "Cleanups and facials for dull, dry, congested or tired skin, chosen after we look at your skin. A classic cleanup is ₹2,000, a glutathione facial is ₹5,000 and the Casmara facial is ₹7,000.",
                 heroCta: "Book Your Facial",
-                whoItsFor: "Anyone wanting healthier, glowing skin ,  from first-time facial clients to skincare enthusiasts seeking targeted treatment for specific concerns like dullness, dryness, or uneven texture.",
+                whoItsFor: "Anyone wanting healthier, glowing skin, from first-time facial clients to skincare enthusiasts seeking targeted treatment for specific concerns like dullness, dryness, or uneven texture.",
                 expectedResult: "Glowing, deeply cleansed, and hydrated skin with a personalized home-care routine to maintain results between professional treatments.",
                 pricing: { startingAt: "₹ 2,000", duration: "30 to 90 min", disclaimer: "Final price depends on the treatment selected." },
                 faqs: [
                     { q: "How often should I get a facial?", a: "Most people benefit from a professional facial every 4 to 6 weeks. Regular treatments help maintain healthy skin, improve hydration, and address concerns before they become more noticeable." },
-                    { q: "What skin types do you treat?", a: "Our facial services are customized for a variety of skin types and concerns ,  oily, dry, combination, sensitive, and aging skin. Every facial is tailored to your individual needs." },
+                    { q: "What skin types do you treat?", a: "Our facial services are customized for a variety of skin types and concerns: oily, dry, combination, sensitive, and aging skin. Every facial is tailored to your individual needs." },
                     { q: "Will I have redness after the facial?", a: "Skin response varies depending on the treatment and individual skin condition. Mild redness from extractions may occur but typically fades within hours. Most clients leave with a healthy glow." },
                     { q: "Which facial is best for glowing skin?", a: "The Skin Brightening Facial is a popular choice for enhanced radiance. A consultation helps determine the most suitable facial based on your skin type and goals." },
                     { q: "Can facials help with dull skin?", a: "Many facial treatments are designed to refresh and improve the appearance of dull-looking skin by removing dead skin cells and replenishing moisture." },

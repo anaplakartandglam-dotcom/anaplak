@@ -3,10 +3,62 @@
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { MapPin, Phone } from "lucide-react"
+import {
+  BookOpen,
+  Brush,
+  Building2,
+  Crown,
+  Feather,
+  Flower2,
+  Gem,
+  GraduationCap,
+  Hand,
+  Heart,
+  HeartPulse,
+  Home,
+  Images,
+  MapPin,
+  Paintbrush,
+  PartyPopper,
+  Phone,
+  ReceiptText,
+  Scissors,
+  Sparkles,
+  UserRound,
+  Waves,
+  type LucideIcon,
+} from "lucide-react"
 import { businessInfo, whatsappDeepLink } from "@/data/businessInfo"
 import { servicePages } from "@/data/serviceData"
 import TrackLink from "@/components/track-link"
+
+const exploreLinks: { label: string; href: string; icon: LucideIcon }[] = [
+  { label: "Home", href: "/", icon: Home },
+  { label: "About Us", href: "/about", icon: UserRound },
+  { label: "All Services", href: "/services", icon: Scissors },
+  { label: "Salon in Maduravoyal", href: "/salon-in-maduravoyal", icon: MapPin },
+  { label: "Best Salon in Chennai", href: "/best-salon-in-chennai", icon: Building2 },
+  { label: "Beauty Academy", href: "/academy", icon: GraduationCap },
+  { label: "Beauty Blog", href: "/blogs", icon: BookOpen },
+  { label: "Gallery", href: "/gallery", icon: Images },
+  { label: "Contact Us", href: "/contact", icon: Phone },
+  { label: "Meet Kalpana", href: "/kalpana", icon: Heart },
+]
+
+const serviceIcons: Record<string, LucideIcon> = {
+  "bridal-makeup-chennai": Crown,
+  "engagement-makeup-chennai": Gem,
+  "hair-styling-chennai": Scissors,
+  "hair-treatment-chennai": Sparkles,
+  "hair-extension-chennai": Waves,
+  "party-makeup-chennai": PartyPopper,
+  "fashion-editorial-makeup-chennai": Brush,
+  "facial-treatments-chennai": Flower2,
+  "anti-aging-treatments-chennai": HeartPulse,
+  "manicure-pedicure-chennai": Hand,
+  "threading-waxing-chennai": Feather,
+  "nail-art-extension-chennai": Paintbrush,
+}
 
 export default function Footer() {
   const [currentYear, setCurrentYear] = useState(0)
@@ -141,34 +193,23 @@ export default function Footer() {
             Explore
           </p>
 
-          <ul className="space-y-2.5 text-[15px] md:text-[16px] uppercase tracking-[0.18em] text-white/85">
-            <li>
-              <Link href="/" className="hover:text-[#F8C8DC] cursor-pointer transition">Home +</Link>
-            </li>
-            <li>
-              <a href="/about" className="hover:text-[#F8C8DC] cursor-pointer transition">About +</a>
-            </li>
-            <li>
-              <a href="/services" className="hover:text-[#F8C8DC] cursor-pointer transition">Services +</a>
-            </li>
-            <li>
-              <a href="/salon-in-maduravoyal" className="hover:text-[#F8C8DC] cursor-pointer transition">Maduravoyal Salon +</a>
-            </li>
-            <li>
-              <Link href="/academy" className="hover:text-[#F8C8DC] cursor-pointer transition">Academy +</Link>
-            </li>
-            <li>
-              <Link href="/blogs" className="hover:text-[#F8C8DC] cursor-pointer transition">Blogs +</Link>
-            </li>
-            <li>
-              <a href="/gallery" className="hover:text-[#F8C8DC] cursor-pointer transition">Gallery +</a>
-            </li>
-            <li>
-              <a href="/contact" className="hover:text-[#F8C8DC] cursor-pointer transition">Contacts +</a>
-            </li>
-            <li>
-              <a href="/kalpana" className="hover:text-[#F8C8DC] cursor-pointer transition">Kalpana +</a>
-            </li>
+          <ul className="space-y-3 text-[14px] md:text-[15px] uppercase tracking-[0.14em] text-white/85">
+            {exploreLinks.map((link) => {
+              const Icon = link.icon
+              return (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="group inline-flex items-center gap-3 hover:text-[#F8C8DC] transition-colors"
+                  >
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-[#F8C8DC]/75 transition-colors group-hover:border-[#F8C8DC]/40 group-hover:text-[#F8C8DC]">
+                      <Icon size={14} strokeWidth={1.9} aria-hidden="true" />
+                    </span>
+                    <span>{link.label}</span>
+                  </Link>
+                </li>
+              )
+            })}
           </ul>
         </div>
 
@@ -246,18 +287,29 @@ export default function Footer() {
         <p className="uppercase text-[#F8C8DC] tracking-[0.35em] text-[13px] mb-5 font-semibold text-center md:text-left">
           Our Services
         </p>
-        <ul className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-3 text-[13px] md:text-[14px] uppercase tracking-[0.14em] text-white/80">
-          {servicePages.filter((service) => !service.isSubpage).map((service) => (
-            <li key={service.slug}>
-              <a href={`/services/${service.slug}`} className="hover:text-[#F8C8DC] transition">
-                {service.title} +
-              </a>
-            </li>
-          ))}
+        <ul className="flex flex-wrap justify-center md:justify-start gap-2.5 text-[12px] md:text-[13px] uppercase tracking-[0.12em] text-white/85">
+          {servicePages.filter((service) => !service.isSubpage).map((service) => {
+            const Icon = serviceIcons[service.slug] ?? Sparkles
+            return (
+              <li key={service.slug}>
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2.5 hover:border-[#F8C8DC]/40 hover:bg-[#F8C8DC]/10 hover:text-white transition-colors"
+                >
+                  <Icon size={14} strokeWidth={1.9} aria-hidden="true" className="shrink-0 text-[#F8C8DC]/75 transition-colors group-hover:text-[#F8C8DC]" />
+                  <span>{service.title}</span>
+                </Link>
+              </li>
+            )
+          })}
           <li>
-            <a href="/menu" className="hover:text-[#F8C8DC] transition">
-              Full Pricing Menu +
-            </a>
+            <Link
+              href="/menu"
+              className="group inline-flex items-center gap-2 rounded-full border border-[#F8C8DC]/40 bg-[#F8C8DC]/10 px-4 py-2.5 text-[#F8C8DC] hover:bg-[#F8C8DC] hover:text-black transition-colors"
+            >
+              <ReceiptText size={14} strokeWidth={1.9} aria-hidden="true" className="shrink-0" />
+              <span>Full Pricing Menu</span>
+            </Link>
           </li>
         </ul>
       </div>

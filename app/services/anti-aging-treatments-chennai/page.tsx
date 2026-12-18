@@ -6,7 +6,7 @@ const slug = "anti-aging-treatments-chennai"
 
 export const metadata: Metadata = buildServiceMetadata({
     title: "Anti-Aging Treatments in Chennai",
-    description: "Advanced anti-aging treatments in Chennai for youthful, radiant skin. Rejuvenate and revitalize with professional skincare at Anaplak Art and Glam, Maduravoyal.",
+    description: "Anti-aging facial treatments in Chennai at Anaplak, Maduravoyal for fine lines, dullness and loss of firmness. Every session starts with a skin assessment.",
     image: "/images/services/anti-aging-treatment-chennai.webp",
     slug,
 })
@@ -18,6 +18,7 @@ export default function Page() {
             data={{
                 ...service,
                 heroTagline: "Anti-Aging Treatments in Chennai, Maduravoyal, Rediscover Youthful, Radiant Skin",
+                heroIntro: "Facial treatments for fine lines, dullness and skin that has lost its firmness. We assess your skin first, then choose the products and steps. Most sessions take 45 to 60 minutes.",
                 heroCta: "Book Anti-Aging Consultation",
                 whoItsFor: "Anyone concerned about fine lines, wrinkles, loss of elasticity, or dullness who wants clinically-proven ingredients and techniques for visible, long-term skin rejuvenation.",
                 expectedResult: "Visibly younger-looking, firmer, and more radiant skin with improved texture and continued improvement recommendations for long-term skin health.",

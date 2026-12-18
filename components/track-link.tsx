@@ -13,7 +13,10 @@ export default function TrackLink({ kind, onClick, children, ...props }: TrackLi
     <a
       {...props}
       onClick={(e) => {
-        pushEvent(kind)
+        pushEvent(kind, {
+          link_url: e.currentTarget.href,
+          page_path: window.location.pathname,
+        })
         onClick?.(e)
       }}
     >

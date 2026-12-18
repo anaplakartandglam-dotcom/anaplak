@@ -7,7 +7,7 @@ const slug = "hair-spa-chennai"
 
 export const metadata: Metadata = buildServiceMetadata({
     title: "Hair Spa in Chennai, Maduravoyal",
-    description: "Hair spa in Chennai from ₹3,000 at Anaplak, Maduravoyal. Deep conditioning for dry, frizzy and chemically treated hair. Book a 30-45 minute session.",
+    description: "Hair spa in Chennai from ₹3,000 at Anaplak, Maduravoyal. Classic, Shea and 3TENX hair spas for dry, frizzy or chemically treated hair, in 30 to 45 minutes.",
     image: "/images/services/hair-treatment-chennai.jpg",
     slug,
 })
@@ -20,6 +20,7 @@ export default function Page() {
             data={{
                 ...service,
                 heroTagline: "Hair Spa in Chennai, Maduravoyal",
+                heroIntro: "Deep conditioning for dry, frizzy or chemically treated hair. A classic hair spa is ₹3,000, and the Shea and 3TENX spas start at ₹4,000. Each session takes 30 to 45 minutes.",
                 heroCta: "Book a Hair Spa",
                 whoItsFor: "Anyone whose hair feels dry, frizzy, dull or rough, especially after colouring, heat styling or a long stretch of Chennai humidity. It also suits you if your scalp feels tight and you want a slower, massage-led service rather than a treatment that changes the hair structure.",
                 expectedResult: "Softer, smoother and easier-to-manage hair that holds its shape for two to four weeks with the right aftercare. A hair spa is maintenance, not a repair treatment, so hair that is breaking or thinning needs a separate assessment.",

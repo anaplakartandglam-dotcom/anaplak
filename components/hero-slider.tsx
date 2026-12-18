@@ -11,6 +11,9 @@ import { pushEvent } from "@/lib/gtm"
 
 export default function HeroSlider() {
   const [current, setCurrent] = useState(0)
+  // Only slide 1 loads with the page. Later slides mount one step ahead of when they show,
+  // so their images do not compete with the first paint on slow mobile connections.
+  const [mountedUpTo, setMountedUpTo] = useState(0)
 
   // BRAND COLORS
   const PRIMARY = "#53675C"
@@ -40,12 +43,19 @@ export default function HeroSlider() {
   ]
 
   useEffect(() => {
-    const timer = setInterval(
-      () => setCurrent((prev) => (prev + 1) % slides.length),
-      5000
-    )
-    return () => clearInterval(timer)
-  }, [])
+    const preload = setTimeout(() => setMountedUpTo((m) => Math.max(m, 1)), 2500)
+    const timer = setInterval(() => {
+      setCurrent((prev) => {
+        const next = (prev + 1) % slides.length
+        setMountedUpTo((m) => Math.max(m, Math.min(next + 1, slides.length - 1)))
+        return next
+      })
+    }, 5000)
+    return () => {
+      clearTimeout(preload)
+      clearInterval(timer)
+    }
+  }, [slides.length])
 
   return (
     <section className="relative min-h-screen overflow-hidden bg-transparent">
@@ -59,7 +69,7 @@ export default function HeroSlider() {
             ${current === index ? "opacity-100" : "opacity-0"}
           `}
         >
-          <Image
+          {index <= mountedUpTo && <Image
             src={slide.image}
             alt={`${slide.line1} ${slide.line2}`}
             fill
@@ -72,7 +82,7 @@ export default function HeroSlider() {
               transition-transform duration-[9000ms] ease-out
               ${current === index ? "scale-[1.18]" : "scale-[1.05]"}
             `}
-          />
+          />}
           <div className="absolute inset-0"></div>
         </div>
       ))}
@@ -90,14 +100,14 @@ export default function HeroSlider() {
               className="mt-4 text-[16px] sm:text-[18px] md:text-[20px] text-[#e8ded3]/90 max-w-[650px] animate-fadeUp"
               style={{ animationDelay: "0.2s" }}
             >
-              Best bridal makeup, hair styling & personalized beauty services in Chennai, Maduravoyal
+              Bridal makeup, haircuts, hair treatments and skincare at our salon in Maduravoyal, Chennai
             </h1>
 
             {/* H2 — CHANGING HIGHLIGHT TEXT */}
             <h2
               className="uppercase text-[#e8ded3] animate-fadeUp"
               style={{
-                fontFamily: "Gilroy",
+                fontFamily: "var(--font-reddit-sans), ui-sans-serif, system-ui, sans-serif",
                 fontWeight: 800,
                 lineHeight: "1.05",
                 animationDelay: "0.35s",
@@ -121,16 +131,15 @@ export default function HeroSlider() {
             <Link
               href={businessInfo.bookingUrl}
               target="_blank"
-              onClick={() => pushEvent("booking_click")}
+              rel="noopener noreferrer"
+              onClick={(e) => pushEvent("booking_click", { link_url: e.currentTarget.href, page_path: window.location.pathname })}
             >
               {/* PRIMARY CTA */}
-              <button
-                className="px-10 py-4 rounded-full transition-all duration-400 cursor-pointer"
+              <span
+                className="inline-block px-8 py-4 rounded-full font-[family-name:var(--font-dm-sans)] font-semibold transition-all duration-400 cursor-pointer"
                 style={{
                   backgroundColor: PRIMARY,
                   color: "#ffffff",
-                  fontFamily: "Gilroy",
-                  fontWeight: 600,
                   fontSize: "13px",
                   letterSpacing: "2px",
                   textTransform: "uppercase",
@@ -146,10 +155,9 @@ export default function HeroSlider() {
                   e.currentTarget.style.color = "#ffffff"
                   e.currentTarget.style.transform = "translateY(0px)"
                 }}
-                aria-label="Book appointment"
               >
                 Book Appointment
-              </button>
+              </span>
             </Link>
 
             {/* SECONDARY CTA */}
@@ -157,7 +165,7 @@ export default function HeroSlider() {
               kind="whatsapp_click"
               href={whatsappDeepLink()}
               target="_blank"
-              className="px-8 py-4 rounded-full border border-white/40 text-white text-[13px] tracking-[2px] uppercase transition-all duration-300 hover:bg-white hover:text-black"
+              className="px-8 py-4 rounded-full border border-white/40 font-[family-name:var(--font-dm-sans)] font-semibold text-white text-[13px] tracking-[2px] uppercase transition-all duration-300 hover:bg-white hover:text-black"
               onMouseOver={(e) => {
                 e.currentTarget.style.transform = "translateY(-3px)"
               }}

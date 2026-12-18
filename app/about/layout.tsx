@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
         images: [
             {
-                url: '/images/brand/anaplak-art-and-glam-logo.webp',
+                url: '/images/og/anaplak-salon-chennai.jpg',
                 width: 1200,
                 height: 630,
                 alt: 'Anaplak Art & Glam - Luxury Hair, Beauty & Bridal Salon in Chennai, Maduravoyal',
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
         description:
             'Explore our journey, expert beauty services, bridal makeup, hair styling, skincare, and nail treatments in Chennai, Maduravoyal.',
 
-        images: ['/images/brand/anaplak-art-and-glam-logo.webp'],
+        images: ['/images/og/anaplak-salon-chennai.jpg'],
     },
 
     alternates: {

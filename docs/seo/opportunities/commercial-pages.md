@@ -1,6 +1,6 @@
 # Commercial and conversion pages
 
-These pages support booking intent without competing with `/menu` or the existing service pages.
+These pages support booking intent without competing with `/menu` or the existing service pages. Status for every page: `../planning/page-build-todo.md`.
 
 ## 1. Bridal hub — `/bridal`
 
@@ -76,14 +76,14 @@ These are blogs, not service pages. Some are already planned.
 
 | Comparison | Status | URL |
 |---|---|---|
-| HD vs airbrush bridal makeup | Published | `/blogs/hd-vs-airbrush-bridal-makeup` |
-| Keratin vs smoothening | Published | `/blogs/keratin-vs-smoothening` |
-| Hair botox vs keratin | Planned | `blog-posts.md` |
-| Tape-in vs nano ring | Planned | `blog-posts.md` |
-| Gel vs acrylic vs polygel | Planned | `blog-posts.md` |
-| Partial vs full keratin | Planned | `blog-posts.md` |
-| Perm vs curling tong | Planned | `blog-posts.md` |
-| HydraFacial vs regular facial | Planned, blocked | HydraFacial is not on the menu |
+| HD vs airbrush bridal makeup | ✅ Deployed | `/blogs/hd-vs-airbrush-bridal-makeup` |
+| Keratin vs smoothening | ✅ Deployed | `/blogs/keratin-vs-smoothening` |
+| Partial vs full keratin | ✅ Deployed | `/blogs/partial-vs-full-keratin` |
+| Perm vs curling tong | ✅ Deployed | `/blogs/perm-vs-curling-tong` |
+| Hair botox vs keratin | ⬜ Not created | Planned in `../planning/page-build-todo.md` |
+| Tape-in vs nano ring | ⬜ Not created | Planned in `../planning/page-build-todo.md` |
+| Gel vs acrylic vs polygel | ⬜ Not created | Planned in `../planning/page-build-todo.md` |
+| HydraFacial vs regular facial | ⬜ Not created | Blocked: HydraFacial is not on the menu |
 
 Do not create a comparison page and a blog on the same comparison.
 
@@ -93,9 +93,9 @@ Cost searches are high intent. Keep them as blogs that link to `/menu`, not as a
 
 | Guide | Status |
 |---|---|
-| Bridal makeup cost in Chennai | Planned in `blog-posts.md` |
-| Hair extension cost in Chennai | Planned in `blog-posts.md` |
-| Perming cost and aftercare | Planned in `blog-posts.md` |
+| Bridal makeup cost in Chennai | ⬜ Not created — planned in `../planning/page-build-todo.md` |
+| Hair extension cost in Chennai | ⬜ Not created — planned in `../planning/page-build-todo.md` |
+| Perming cost and aftercare | ✅ Deployed — `/blogs/hair-perming-chennai-guide` |
 | Hair spa cost | `hair-spa-chennai` service page already shows ₹3,000 / ₹4,000 |
 | Keratin cost | `keratin-treatment-guide` blog + keratin service pages |
 

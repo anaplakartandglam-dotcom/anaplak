@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import Link from "next/link"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import PageHeader from "@/components/page-header"
@@ -53,7 +54,7 @@ export default function KalpanaPage() {
                     label="Founder"
                     title="Kalpana"
                     titleAccent=""
-                    description="I'm Kalpana, the founder of Anaplak Art And Glam – turning beautiful into a work of art through makeup!"
+                    description="I'm Kalpana, the founder of Anaplak Art And Glam in Maduravoyal, Chennai. I'm a makeup artist, and I treat every face I work on as a work of art."
                 />
 
                 {/* Founder Profile Section */}
@@ -102,15 +103,15 @@ export default function KalpanaPage() {
                                         Bringing Unmatched Beauty through{" "}
                                         <span className="italic font-serif text-[#53675C]">Passionate Creation</span>
                                     </h2>
-                                    <div className="space-y-5 text-gray-600 leading-relaxed">
+                                    <div className="space-y-5 text-gray-600 leading-relaxed light-links">
                                         <p className="text-base">
-                                            Hi, I&apos;m Kalpana — the founder of Anaplak Art And Glam. My story began right here in Chennai, Maduravoyal, where I fell in love with the way makeup and hair styling can make a woman feel truly confident, not just beautiful.
+                                            Hi, I&apos;m Kalpana — the founder of Anaplak Art And Glam. My story began right here in Chennai, <Link href="/salon-in-maduravoyal" className="content-link">Maduravoyal</Link>, where I fell in love with the way makeup and <Link href="/services/hair-styling-chennai" className="content-link">hair styling</Link> can make a woman feel truly confident, not just beautiful.
                                         </p>
                                         <p className="text-base">
-                                            I started Anaplak with a simple dream: to give every client the care, patience, and artistry they deserve. From styling a bride on her wedding morning to helping you find the haircut that finally feels like you, I pour my heart into every single transformation that walks through our doors.
+                                            I started Anaplak with a simple dream: to give every client the care, patience, and artistry they deserve. From <Link href="/services/bridal-makeup-chennai" className="content-link">styling a bride</Link> on her wedding morning to helping you find the <Link href="/services/hair-styling-chennai/womens-haircut" className="content-link">haircut</Link> that finally feels like you, I pour my heart into every single transformation that walks through our doors.
                                         </p>
                                         <p className="text-base">
-                                            Today, I lead a team of brilliant beauty artists who share this passion, and I love training young talent to discover the artist within themselves. What makes me proudest isn&apos;t awards or numbers — it&apos;s the trust of thousands of clients who keep coming back and bring their families with them. That trust is what made Anaplak the premier salon it is today, and it&apos;s what I promise you every time you visit.
+                                            Today, I lead a team of brilliant beauty artists who share this passion, and I love <Link href="/academy" className="content-link">training young talent</Link> to discover the artist within themselves. What makes me proudest isn&apos;t awards or numbers — it&apos;s the trust of thousands of clients who keep coming back and bring their families with them. That trust is what made Anaplak the premier salon it is today, and it&apos;s what I promise you every time you visit.
                                         </p>
                                     </div>
                                 </div>

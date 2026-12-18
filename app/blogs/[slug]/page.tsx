@@ -9,11 +9,13 @@ import TableOfContents from "@/components/blog/TableOfContents"
 import BlogSchema from "@/components/blog/BlogSchema"
 import { getBlogBySlug, blogData, getRelatedBlogs } from "@/data/blogData"
 import { addHeadingIds, extractHeadings, extractCTA, stripCTA } from "@/lib/blogHeadings"
+import { injectSectionSources } from "@/lib/blogSources"
+import { linkifyHtml } from "@/lib/internalLinks"
 import { extractFAQs, generateBlogSchema, generateFAQSchema } from "@/lib/blogSchema"
 import { businessInfo, whatsappDeepLink } from "@/data/businessInfo"
 import TrackLink from "@/components/track-link"
+import BlogLinkTracker from "@/components/blog/BlogLinkTracker"
 import AiSummaryBar from "@/components/ai-summary-bar"
-import { toHashtags } from "@/lib/hashtags"
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -46,14 +48,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: `${blog.title}`,
       description: blog.description,
+      url: `${businessInfo.url}/blogs/${blog.id}`,
       type: "article",
       publishedTime: blog.createdAt,
+      modifiedTime: blog.updatedAt ?? blog.createdAt,
       authors: [blog.author],
       images: [
         {
           url: blog.image,
-          width: 1200,
-          height: 630,
           alt: blog.title,
         },
       ],
@@ -92,7 +94,16 @@ export default async function BlogPage({ params }: Props) {
 
   const relatedBlogs = getRelatedBlogs(blog, 3)
 
-  const processedContent = addHeadingIds(stripCTA(blog.content))
+  // Contextual internal links first, then the per-paragraph source boxes.
+  const processedContent = injectSectionSources(
+    linkifyHtml(
+      addHeadingIds(stripCTA(blog.content))
+        .replace(/<table>/g, '<div class="blog-table-wrap"><table>')
+        .replace(/<\/table>/g, "</table></div>"),
+      `/blogs/${blog.id}`,
+    ),
+    blog.sources,
+  )
   const headings = extractHeadings(blog.content)
   const cta = extractCTA(blog.content)
   const faqs = extractFAQs(blog.content)
@@ -103,6 +114,7 @@ export default async function BlogPage({ params }: Props) {
     <main className="min-h-screen bg-black mt-10 md:mt-25">
       <Header />
       <BlogSchema articleSchema={articleSchema} breadcrumbSchema={breadcrumbSchema} faqSchema={faqSchema} />
+      <BlogLinkTracker slug={blog.id} />
 
       <article className="pt-20 pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
@@ -120,7 +132,7 @@ export default async function BlogPage({ params }: Props) {
                 </Link>
               </li>
               <li>/</li>
-              <li className="text-[#F8C8DC]">{blog.category}</li>
+              <li className="text-[#F8C8DC] truncate max-w-[60vw] md:max-w-md" aria-current="page">{blog.title}</li>
             </ol>
           </nav>
 
@@ -158,6 +170,14 @@ export default async function BlogPage({ params }: Props) {
                 <time dateTime={blog.createdAt}>{formatDate(blog.createdAt)}</time>
                 <span>•</span>
                 <span>{blog.readTime}</span>
+                {blog.updatedAt && blog.updatedAt !== blog.createdAt && (
+                  <>
+                    <span>•</span>
+                    <span>
+                      Updated <time dateTime={blog.updatedAt}>{formatDate(blog.updatedAt)}</time>
+                    </span>
+                  </>
+                )}
               </div>
             </div>
           </header>
@@ -251,17 +271,6 @@ export default async function BlogPage({ params }: Props) {
                 <TableOfContents headings={headings} />
               </div>
             </aside>
-          </div>
-
-          <div className="flex flex-wrap gap-2 mb-8">
-            {toHashtags([...blog.tags, ...blog.keywords], 10).map((tag) => (
-              <span
-                key={tag}
-                className="bg-[#1B1B1B] border border-[#2A2A2A] text-gray-400 text-sm px-3 py-1 rounded-full"
-              >
-                #{tag}
-              </span>
-            ))}
           </div>
 
           {categoryServiceLinks[blog.category] && (

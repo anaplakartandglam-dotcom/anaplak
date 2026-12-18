@@ -12,7 +12,7 @@ export default function WhatsAppFloat() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Contact us on WhatsApp"
-            className="fixed bottom-[20px] right-[20px] sm:bottom-[30px] sm:right-[30px] z-[9999] cursor-pointer transition-transform duration-300 hover:scale-110 hover:[animation:none] animate-[wa-pulse_2s_infinite]"
+            className="fixed bottom-[20px] right-[20px] sm:bottom-[30px] sm:right-[30px] z-[65] cursor-pointer transition-transform duration-300 hover:scale-110 hover:[animation:none] animate-[wa-pulse_2s_infinite]"
         >
             <Image
                 src="/images/brand/whatsapp-chat-icon.webp"

@@ -1,5 +1,3 @@
-"use client"
-
 import Image from "next/image"
 import Link from "next/link"
 import Header from "@/components/header"
@@ -7,18 +5,7 @@ import Footer from "@/components/footer"
 import PageHeader from "@/components/page-header"
 import TrackLink from "@/components/track-link"
 import { businessInfo, whatsappDeepLink } from "@/data/businessInfo"
-
-interface PriceItem {
-    name: string
-    price: string | { men: string; women: string }
-    note?: string
-}
-
-interface PriceCategory {
-    title: string
-    subtitle?: string
-    items: PriceItem[]
-}
+import { MENU_CATEGORIES, SALON_PACKAGES } from "@/data/menuData"
 
 function MenuActions({ slug }: { slug: string }) {
     return (
@@ -37,239 +24,15 @@ function MenuActions({ slug }: { slug: string }) {
                 className="px-5 py-2.5 border border-white/25 text-gray-200 text-xs font-bold tracking-widest uppercase hover:border-[#F8C8DC] hover:text-white transition-all"
             >
                 Read More
+                {/* Gives each link a unique, descriptive name for search engines and screen readers. */}
+                <span className="sr-only"> about {slug.replace(/-chennai$/, "").replace(/-/g, " ")}</span>
             </Link>
         </div>
     )
 }
 
 export default function PricingPage() {
-    const categories: PriceCategory[] = [
-        {
-            title: "Styling — Men",
-            items: [
-                // { name: "Senior Stylist", price: "700" },
-                { name: "Premier Stylist", price: "900" },
-                { name: "Top Stylist", price: "1100" },
-                { name: "Salon Director", price: "1300" },
-                { name: "Beard Trim", price: "200" },
-                { name: "Beard Design", price: "400" },
-                { name: "Executive Shave", price: "400" },
-                { name: "Kids Cut (Below 7 Years)", price: "650" },
-                { name: "Moustache Colour", price: "250" },
-                { name: "Beard Colour", price: "400" },
-                { name: "Beard & Moustache Colour", price: "600" },
-                { name: "Oil Massage", price: "1000" },
-            ],
-        },
-        {
-            title: "Styling — Women",
-            items: [
-                // { name: "Senior Stylist", price: "900" },
-                { name: "Premier Stylist", price: "1200" },
-                { name: "Top Stylist", price: "1500" },
-                { name: "Salon Director", price: "1800" },
-                { name: "Hair Trim", price: "1000" },
-                { name: "Kids (Below 7 Years)", price: "750" },
-                { name: "Hair Wash & Conditioning", price: "1000" },
-                { name: "Oil Massage", price: "1500" },
-            ],
-        },
-        {
-            title: "Blow Dry",
-            items: [
-                { name: "Blow Dry", price: "1500" },
-                { name: "Tongs", price: "1700" },
-                { name: "Ironing", price: "1800" },
-                { name: "EPRES (Add On)", price: "2000" },
-                { name: "Deep Conditioning", price: "2000" },
-            ],
-        },
-        {
-            title: "Hair Colour",
-            subtitle: "Men / Women",
-            items: [
-                {
-                    name: "Root Touch Up",
-                    price: { men: "1,800", women: "2,000" },
-                },
-                {
-                    name: "Ammonia Free (Root Touch Up)",
-                    price: { men: "2,000", women: "2,200" },
-                },
-                {
-                    name: "Global Colour",
-                    price: { men: "3,500", women: "4,500" },
-                },
-                {
-                    name: "Ammonia Free (Global Colour)",
-                    price: { men: "4,000", women: "5,000" },
-                },
-                { name: "Fashion (price onwards)", price: { men: "5,000", women: "7,000" } },
-                { name: "Partial Head Highlight (price onwards)", price: { men: "3,000", women: "4,500" } },
-                { name: "Full Head Highlight (price onwards)", price: { men: "5,000", women: "6,000" } },
-                { name: "Colour Refresh (price onwards)", price: { men: "3,000", women: "4,000" } },
-                { name: "Creative Colour (price onwards)", price: { men: "5,000", women: "7,000" } },
-                { name: "Per Streak", price: { men: "400", women: "500" } },
-            ],
-        },
-        {
-            title: "Texture & Smoothing",
-            items: [
-                { name: "Perming (Partial)", price: "3,500", note: "onwards" },
-                { name: "Keratin (Partial)", price: "3,500", note: "onwards" },
-                { name: "Perming", price: "7,000", note: "onwards" },
-                { name: "Keratin", price: "7,000", note: "onwards" },
-                { name: "Botox", price: "8,000", note: "customised" },
-                { name: "Botoplex", price: "8,000", note: "customised" },
-                { name: "Nano Plastia", price: "9,000", note: "customised" },
-            ],
-        },
-        {
-            title: "Hair Treatment",
-            items: [
-                { name: "Classic Hair Spa", price: "3,000" },
-                { name: "Shea Hair Spa", price: "4,000", note: "onwards" },
-                { name: "3TENX Hair Spa", price: "4,000", note: "onwards" },
-                { name: "Dandruff Treatment", price: "4,000", note: "onwards" },
-                { name: "&Done Bond Strengthening", price: "5,000", note: "onwards" },
-            ],
-        },
-        {
-            title: "Hair Extension",
-            items: [
-                { name: "Tape Hair Extension", price: "30,000", note: "100g onwards" },
-                { name: "Nano Hair Extension", price: "30,000", note: "100g onwards" },
-                { name: "Mens Patch", price: "25,000", note: "100g onwards" },
-                { name: "Clip & Go", price: "20,000", note: "100g onwards" },
-                { name: "Maintenance", price: "10,000" },
-            ],
-        },
-        {
-            title: "Pedicure",
-            items: [
-                { name: "Classic Pedicure", price: "1,000" },
-                { name: "Spa Pedicure", price: "1,700" },
-                { name: "Heel Peel", price: "2,000" },
-                { name: "Signature Pedicure", price: "2,500" },
-                { name: "Anaplak Signature Pedicure", price: "3,000" },
-            ],
-        },
-        {
-            title: "Manicure",
-            items: [
-                { name: "Classic Manicure", price: "800" },
-                { name: "Spa Manicure", price: "1,500" },
-                { name: "Signature Manicure", price: "2,000" },
-                { name: "Anaplak Signature Manicure", price: "2,500" },
-            ],
-        },
-        {
-            title: "Nail Extension",
-            items: [
-                { name: "Cut & File", price: "150" },
-                { name: "Gel Polish", price: "1,000" },
-                { name: "Gel Extension", price: "2,500" },
-                { name: "Soft Gel Extension", price: "2,500" },
-                { name: "Acrylic Extensions", price: "2,700" },
-                { name: "Poly Gel Extensions", price: "3,000" },
-                { name: "Overlay", price: "2,000" },
-                { name: "Temp Extensions + Gel Polish", price: "1,500" },
-                { name: "Press On Nails", price: "1,300" },
-                { name: "Tip Repair (Per Finger)", price: "500" },
-                { name: "Refill", price: "2,000" },
-                { name: "Extensions Removal", price: "1,500" },
-                { name: "Gel Polish Removal", price: "1,000" },
-            ],
-        },
-        {
-            title: "Nail Art",
-            items: [
-                { name: "Basic Nail Art", price: "500" },
-                { name: "French Nail Art (Fingers)", price: "800" },
-                { name: "French Nail Art (Toes)", price: "800" },
-                { name: "Cat Eye", price: "1,300" },
-                { name: "Galaxy with Gel", price: "1,200" },
-                { name: "Chrome Art", price: "1,000" },
-                { name: "Creative Nail Design", price: "1,500" },
-                { name: "Ombre Nail Art", price: "1,000" },
-                { name: "Neon Art", price: "700" },
-                { name: "3D Art", price: "1,200" },
-                { name: "Marble Nail Art", price: "1,000" },
-                { name: "Bridal Customised Nail Art", price: "1,500", note: "onwards" },
-            ],
-        },
-        {
-            title: "Threading",
-            items: [
-                { name: "Eyebrow", price: "130" },
-                { name: "Upper Lip", price: "100" },
-                { name: "Chin", price: "100" },
-                { name: "Forehead", price: "100" },
-                { name: "Neck", price: "150" },
-                { name: "Sides Face", price: "300" },
-                { name: "Full Face", price: "700" },
-            ],
-        },
-        {
-            title: "Waxing",
-            items: [
-                { name: "Under Arms", price: "300" },
-                { name: "Half Hands", price: "400" },
-                { name: "Full Hands", price: "800" },
-                { name: "Half Legs", price: "400" },
-                { name: "Full Legs", price: "800" },
-                { name: "Half Back", price: "500" },
-                { name: "Full Back", price: "1,000" },
-                { name: "Full Face", price: "1,000" },
-                { name: "Abdomen", price: "700" },
-                { name: "Full Body", price: "4,500" },
-            ],
-        },
-        {
-            title: "Facials",
-            items: [
-                { name: "Classic Cleanup", price: "2,000" },
-                { name: "Skin Brightening", price: "3,000" },
-                { name: "Skin Miracle Facial", price: "4,000" },
-                { name: "Furutsu Avocado Facial", price: "4,000" },
-                { name: "Glutathione Facial", price: "5,000" },
-                { name: "Anaplak Gensly Facial", price: "5,000" },
-                { name: "Bride & Groom Spl", price: "6,000" },
-                { name: "Casmara Facial", price: "7,000" },
-            ],
-        },
-        {
-            title: "Detan",
-            items: [
-                { name: "Face / Neck Detan", price: "1,300" },
-                { name: "Under Arms Detan", price: "400" },
-                { name: "Half Arms Detan", price: "500" },
-                { name: "Full Arms Detan", price: "700" },
-                { name: "Half Legs Detan", price: "700" },
-                { name: "Full Legs Detan", price: "1,100" },
-                { name: "Half Back Detan", price: "600" },
-                { name: "Full Back Detan", price: "1,000" },
-                { name: "Feet Detan", price: "400" },
-            ],
-        },
-        {
-            title: "Bridal Makeup",
-            items: [
-                { name: "Bridal Classic Makeup", price: "15,000" },
-                { name: "HD Makeup", price: "18,000" },
-                { name: "Glossy Makeup", price: "22,000" },
-                { name: "Air Brush", price: "30,000" },
-                { name: "Groom (Men's)", price: "6,000" },
-                { name: "Bridesmaids Makeup", price: "7,000" },
-                { name: "Party Makeup", price: "10,000" },
-                { name: "Kids Makeup (Below 15)", price: "3,000" },
-                { name: "Saree Drapping", price: "2,000" },
-                { name: "Hair Style", price: "3,000" },
-                { name: "Trial Makeup", price: "3,000" },
-                { name: "Outdoor Charges", price: "3,000" },
-            ],
-        },
-    ]
+    const categories = MENU_CATEGORIES
 
     const hairStylingMen = categories[0]
     const hairStylingWomen = categories[1]
@@ -288,36 +51,7 @@ export default function PricingPage() {
     const pedicure = categories[7]
     const manicure = categories[8]
 
-    const salonPackages = [
-        {
-            title: "Classic Package — Men",
-            services: ["Top Stylist", "Beard Trim", "Classic Hair Spa", "Classic Pedicure", "Face & Neck Detan"],
-            originalPrice: "6,800",
-            offerPrice: "4,999",
-            featured: false,
-        },
-        {
-            title: "Classic Package — Women",
-            services: ["Top Stylist", "Classic Hair Spa", "Classic Pedicure", "Eyebrow Threading", "Clean Up"],
-            originalPrice: "7,630",
-            offerPrice: "5,999",
-            featured: false,
-        },
-        {
-            title: "Premium Package — Men",
-            services: ["Top Stylist", "Beard Trim", "L'Oréal Hair Spa", "Spa Pedicure", "Spa Manicure", "Skin Miracle Facial"],
-            originalPrice: "11,000",
-            offerPrice: "7,999",
-            featured: true,
-        },
-        {
-            title: "Premium Package — Women",
-            services: ["Top Stylist", "L'Oréal Hair Spa", "Spa Pedicure", "Spa Manicure", "Gel Polish", "Eyebrow Threading", "Skin Miracle Facial"],
-            originalPrice: "13,030",
-            offerPrice: "8,999",
-            featured: true,
-        },
-    ]
+    const salonPackages = SALON_PACKAGES
 
     const accent = "#F8C8DC"
     const gold = "#D4AF37"
@@ -352,21 +86,9 @@ export default function PricingPage() {
                     label="Our Menu & Pricing"
                     title="Salon"
                     titleAccent="Menu"
-                    description="Explore our full menu of salon services with transparent pricing. Pick your favourite service, book it instantly, or read more about each treatment before you visit."
+                    description="Prices for every service at our Maduravoyal salon, including haircuts, colour, keratin, hair spa, nails, facials, waxing and bridal makeup. Book a service straight from the menu or read about it first."
                 />
 
-                <style jsx global>{`
-                    .service-row:hover .price-leader {
-                        border-color: ${accent};
-                        opacity: 0.7;
-                    }
-                    .price-leader {
-                        border-bottom: 1px dotted rgba(255, 255, 255, 0.15);
-                        flex-grow: 1;
-                        margin: 0 12px;
-                        transition: all 0.3s ease;
-                    }
-                `}</style>
 
                 {/* Hair Styling */}
                 <section className="bg-[#0c0c0c] px-4 sm:px-6 lg:px-8 py-12 md:py-20">
@@ -374,8 +96,8 @@ export default function PricingPage() {
                         {/* Men — price left, image right */}
                         <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16">
                             <div className="w-full md:w-1/2">
-                                <h2
-                                    className="text-lg md:text-xl font-reddit-sans font-bold mb-10 flex items-center"
+                                <h2 id="hair-styling"
+                                    className="text-lg md:text-xl font-heading font-bold mb-10 flex items-center"
                                     style={{ color: accent }}
                                 >
                                     <span className="w-10 h-px mr-4" style={{ backgroundColor: accent }}></span>
@@ -411,7 +133,7 @@ export default function PricingPage() {
                         <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16">
                             <div className="w-full md:w-1/2 md:order-2">
                                 <h2
-                                    className="text-lg md:text-xl font-reddit-sans font-bold mb-10 flex items-center"
+                                    className="text-lg md:text-xl font-heading font-bold mb-10 flex items-center"
                                     style={{ color: accent }}
                                 >
                                     <span className="w-10 h-px mr-4" style={{ backgroundColor: accent }}></span>
@@ -451,7 +173,7 @@ export default function PricingPage() {
                         <div className="flex flex-col md:flex-row items-center gap-12 md:gap-16">
                             {/* Left Text */}
                             <div className="w-full md:w-1/3">
-                                <h2 className="text-4xl md:text-5xl font-reddit-sans font-bold text-white mb-6 leading-tight">
+                                <h2 id="hair-colour" className="text-4xl md:text-5xl font-heading font-bold text-white mb-6 leading-tight">
                                     Hair <br /><span className="italic" style={{ color: accent }}>Colour</span>
                                 </h2>
                                 <p className="text-gray-400 text-base md:text-lg mb-8 leading-relaxed">
@@ -517,8 +239,8 @@ export default function PricingPage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-16">
                         {/* Texture & Smoothing */}
                         <div>
-                            <h3
-                                className="text-lg md:text-xl font-reddit-sans font-bold mb-10 flex items-center"
+                            <h3 id="hair-treatments"
+                                className="text-lg md:text-xl font-heading font-bold mb-10 flex items-center"
                                 style={{ color: accent }}
                             >
                                 <span className="w-10 h-px mr-4" style={{ backgroundColor: accent }}></span>
@@ -548,7 +270,7 @@ export default function PricingPage() {
                             {/* Hair Treatment */}
                             <div>
                                 <h3
-                                    className="text-lg md:text-xl font-reddit-sans font-bold mb-10 flex items-center"
+                                    className="text-lg md:text-xl font-heading font-bold mb-10 flex items-center"
                                     style={{ color: accent }}
                                 >
                                     <span className="w-10 h-px mr-4" style={{ backgroundColor: accent }}></span>
@@ -576,7 +298,7 @@ export default function PricingPage() {
                             {/* Hair Extension */}
                             <div>
                                 <h3
-                                    className="text-lg md:text-xl font-reddit-sans font-bold mb-10 flex items-center"
+                                    className="text-lg md:text-xl font-heading font-bold mb-10 flex items-center"
                                     style={{ color: accent }}
                                 >
                                     <span className="w-10 h-px mr-4" style={{ backgroundColor: accent }}></span>
@@ -627,7 +349,7 @@ export default function PricingPage() {
                             >
                                 Exclusive Offers
                             </p>
-                            <h2 className="text-3xl md:text-5xl font-reddit-sans font-bold mb-4">
+                            <h2 id="packages" className="text-3xl md:text-5xl font-heading font-bold mb-4">
                                 <span style={{ color: yellow }}>Salon</span>{" "}
                                 <span className="italic text-white">Packages</span>
                             </h2>
@@ -656,7 +378,7 @@ export default function PricingPage() {
                                             Most Popular
                                         </div>
                                     )}
-                                    <h3 className="text-base font-reddit-sans font-bold text-white mb-5 leading-snug">
+                                    <h3 className="text-base font-heading font-bold text-white mb-5 leading-snug">
                                         {pkg.title}
                                     </h3>
                                     <ul className="space-y-2.5 mb-7">
@@ -678,7 +400,7 @@ export default function PricingPage() {
                                     <div className="pt-5 border-t border-white/10">
                                         <p className="text-gray-500 line-through text-xs">₹{pkg.originalPrice}</p>
                                         <p
-                                            className="text-3xl font-reddit-sans font-bold mt-1"
+                                            className="text-3xl font-heading font-bold mt-1"
                                             style={{ color: yellow }}
                                         >
                                             ₹{pkg.offerPrice}
@@ -715,8 +437,8 @@ export default function PricingPage() {
                     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-16">
                             <div>
-                                <h3
-                                    className="text-lg md:text-xl font-reddit-sans font-bold mb-10 flex items-center"
+                                <h3 id="blow-dry"
+                                    className="text-lg md:text-xl font-heading font-bold mb-10 flex items-center"
                                     style={{ color: accent }}
                                 >
                                     <span className="w-10 h-px mr-4" style={{ backgroundColor: accent }}></span>
@@ -735,8 +457,8 @@ export default function PricingPage() {
                                 </div>
                                 <MenuActions slug="hair-styling-chennai" />
 
-                                <h3
-                                    className="text-lg md:text-xl font-reddit-sans font-bold mt-16 mb-10 flex items-center"
+                                <h3 id="manicure-pedicure"
+                                    className="text-lg md:text-xl font-heading font-bold mt-16 mb-10 flex items-center"
                                     style={{ color: accent }}
                                 >
                                     <span className="w-10 h-px mr-4" style={{ backgroundColor: accent }}></span>
@@ -756,7 +478,7 @@ export default function PricingPage() {
                                 <MenuActions slug="manicure-pedicure-chennai" />
 
                                 <h3
-                                    className="text-lg md:text-xl font-reddit-sans font-bold mt-16 mb-10 flex items-center"
+                                    className="text-lg md:text-xl font-heading font-bold mt-16 mb-10 flex items-center"
                                     style={{ color: accent }}
                                 >
                                     <span className="w-10 h-px mr-4" style={{ backgroundColor: accent }}></span>
@@ -777,8 +499,8 @@ export default function PricingPage() {
                             </div>
 
                             <div>
-                                <h3
-                                    className="text-lg md:text-xl font-reddit-sans font-bold mb-10 flex items-center"
+                                <h3 id="threading"
+                                    className="text-lg md:text-xl font-heading font-bold mb-10 flex items-center"
                                     style={{ color: accent }}
                                 >
                                     <span className="w-10 h-px mr-4" style={{ backgroundColor: accent }}></span>
@@ -797,8 +519,8 @@ export default function PricingPage() {
                                 </div>
                                 <MenuActions slug="threading-waxing-chennai" />
 
-                                <h3
-                                    className="text-lg md:text-xl font-reddit-sans font-bold mt-16 mb-10 flex items-center"
+                                <h3 id="facials"
+                                    className="text-lg md:text-xl font-heading font-bold mt-16 mb-10 flex items-center"
                                     style={{ color: accent }}
                                 >
                                     <span className="w-10 h-px mr-4" style={{ backgroundColor: accent }}></span>
@@ -823,7 +545,7 @@ export default function PricingPage() {
                                 <MenuActions slug="facial-treatments-chennai" />
 
                                 <h3
-                                    className="text-lg md:text-xl font-reddit-sans font-bold mt-16 mb-10 flex items-center"
+                                    className="text-lg md:text-xl font-heading font-bold mt-16 mb-10 flex items-center"
                                     style={{ color: accent }}
                                 >
                                     <span className="w-10 h-px mr-4" style={{ backgroundColor: accent }}></span>
@@ -859,8 +581,8 @@ export default function PricingPage() {
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-16">
                         <div>
-                            <h3
-                                className="text-lg md:text-xl font-reddit-sans font-bold mb-10 flex items-center"
+                            <h3 id="nails"
+                                className="text-lg md:text-xl font-heading font-bold mb-10 flex items-center"
                                 style={{ color: accent }}
                             >
                                 <span className="w-10 h-px mr-4" style={{ backgroundColor: accent }}></span>
@@ -881,7 +603,7 @@ export default function PricingPage() {
                             </div>
                         <div>
                             <h3
-                                className="text-lg md:text-xl font-reddit-sans font-bold mb-10 flex items-center"
+                                className="text-lg md:text-xl font-heading font-bold mb-10 flex items-center"
                                 style={{ color: accent }}
                             >
                                 <span className="w-10 h-px mr-4" style={{ backgroundColor: accent }}></span>
@@ -913,8 +635,8 @@ export default function PricingPage() {
                     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-16">
                             <div>
-                                <h3
-                                    className="text-lg md:text-xl font-reddit-sans font-bold mb-10 flex items-center"
+                                <h3 id="waxing"
+                                    className="text-lg md:text-xl font-heading font-bold mb-10 flex items-center"
                                     style={{ color: accent }}
                                 >
                                     <span className="w-10 h-px mr-4" style={{ backgroundColor: accent }}></span>
@@ -934,8 +656,8 @@ export default function PricingPage() {
                                 <MenuActions slug="threading-waxing-chennai" />
                             </div>
                             <div>
-                                <h3
-                                    className="text-lg md:text-xl font-reddit-sans font-bold mb-10 flex items-center"
+                                <h3 id="bridal-makeup"
+                                    className="text-lg md:text-xl font-heading font-bold mb-10 flex items-center"
                                     style={{ color: accent }}
                                 >
                                     <span className="w-10 h-px mr-4" style={{ backgroundColor: accent }}></span>

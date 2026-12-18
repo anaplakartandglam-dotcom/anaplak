@@ -31,8 +31,8 @@ export default function PeopleAlsoAsk() {
           <p className="mt-4 text-gray-300 max-w-2xl mx-auto">
             Straight answers about prices, treatments and booking at Anaplak Art & Glam, Maduravoyal, Chennai.
             For anything specific, call us on{" "}
-            <a href={businessInfo.phone.primaryHref} className="text-[#F8C8DC] hover:underline">
-              {businessInfo.phone.primaryDisplay.replace(" ", "")}
+            <a href={businessInfo.phone.primaryHref} className="content-link">
+              {businessInfo.phone.primaryDisplay}
             </a>{" "}
             or WhatsApp us directly.
           </p>

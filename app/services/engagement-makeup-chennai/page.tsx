@@ -7,7 +7,7 @@ const slug = "engagement-makeup-chennai"
 
 export const metadata: Metadata = buildServiceMetadata({
     title: "Engagement Makeup in Chennai",
-    description: "Engagement makeup in Chennai from ₹15,000 — HD makeup, hairstyling and long-lasting looks for your ring ceremony at Anaplak, Maduravoyal.",
+    description: "Engagement makeup in Chennai from ₹15,000 at Anaplak, Maduravoyal. HD makeup and hairstyling that last through the ring ceremony, photos and dinner.",
     image: "/images/services/engagement-makeup-chennai.webp",
     slug,
 })
@@ -20,9 +20,10 @@ export default function Page() {
             data={{
                 ...service,
                 heroTagline: "Engagement Makeup in Chennai, Maduravoyal, Look Stunning for Your Special Celebration",
+                heroIntro: "Makeup and hairstyling for your engagement or ring ceremony, matched to your outfit and jewellery. Engagement makeup starts at ₹15,000. Plan for 3 to 4 hours before you need to leave.",
                 heroCta: "Book Engagement Makeup",
                 whoItsFor: "Brides-to-be and grooms celebrating their engagement who want a camera-ready, long-lasting makeup look that complements traditional or modern outfits for the ceremony and photoshoot.",
-                expectedResult: "A radiant, HD-photography-ready look with complimentary hairstyling and a pre-event skin preparation guide ,  so you look your best throughout the celebration.",
+                expectedResult: "A radiant, HD-photography-ready look with complimentary hairstyling and a pre-event skin preparation guide, so you look your best throughout the celebration.",
                 pricing: { startingAt: "₹ 15,000", duration: "3 to 4 hours", disclaimer: "Final price depends on the chosen look, session type, and add-ons." },
                 faqs: [
                     { q: "What's the difference between bridal and engagement makeup?", a: "Engagement makeup is generally lighter, softer, and designed for engagement functions and photoshoots. Bridal makeup involves more detailed preparation, heavier coverage, and extended wear for the wedding day." },
@@ -30,7 +31,7 @@ export default function Page() {
                     { q: "How long does engagement makeup last?", a: "Professional products and application techniques help maintain the look throughout the event, typically lasting several hours with minimal touch-ups needed." },
                     { q: "Is engagement makeup suitable for photoshoots?", a: "Yes. HD makeup techniques are specifically designed to photograph beautifully under professional lighting, making them ideal for engagement photoshoots." },
                     { q: "How early should I book?", a: "Booking at least a few weeks in advance is recommended, especially during wedding seasons when dates fill quickly." },
-                    { q: "Can the makeup be customized?", a: "Absolutely. Every look is customized according to your outfit, preferences, and event style ,  from soft natural finishes to glamorous evening looks." },
+                    { q: "Can the makeup be customized?", a: "Absolutely. Every look is customized according to your outfit, preferences, and event style, from soft natural finishes to glamorous evening looks." },
                 ],
             }}
             customSection={

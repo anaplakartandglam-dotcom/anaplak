@@ -7,9 +7,12 @@ import { Blog } from "@/data/blogData"
 interface BlogCardProps {
   blog: Blog
   priority?: boolean
+  /** Use h3 when the card sits under a section h2 (e.g. on service pages). */
+  headingLevel?: "h2" | "h3"
 }
 
-export default function BlogCard({ blog, priority = false }: BlogCardProps) {
+export default function BlogCard({ blog, priority = false, headingLevel = "h2" }: BlogCardProps) {
+  const Heading = headingLevel
   const formatDate = (dateString: string) => {
     const [year, month, day] = dateString.split("-").map(Number)
     return new Date(year, month - 1, day).toLocaleDateString("en-IN", {
@@ -39,9 +42,9 @@ export default function BlogCard({ blog, priority = false }: BlogCardProps) {
         </div>
 
         <div className="p-6 flex flex-col flex-grow">
-          <h2 className="text-white text-lg md:text-xl font-bold mb-2 line-clamp-2 group-hover:text-[#F8C8DC] transition-colors">
+          <Heading className="text-white text-lg md:text-xl font-bold mb-2 line-clamp-2 group-hover:text-[#F8C8DC] transition-colors">
             {blog.title}
-          </h2>
+          </Heading>
 
           <p className="text-gray-400 text-sm mb-4 line-clamp-2 flex-grow">
             {blog.description}

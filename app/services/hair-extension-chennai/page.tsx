@@ -8,7 +8,7 @@ const slug = "hair-extension-chennai"
 
 export const metadata: Metadata = buildServiceMetadata({
     title: "Hair Extensions in Chennai",
-    description: "Hair extensions and non-surgical men's bald patch coverage in Chennai, matched to your hair at Anaplak, Maduravoyal. Book a consultation.",
+    description: "Hair extensions in Chennai at Anaplak, Maduravoyal. Clip & Go from ₹20,000, tape and nano extensions from ₹30,000, and men's hair patches from ₹25,000.",
     image: "/images/services/hair-extension-chennai.webp",
     slug,
 })
@@ -20,15 +20,16 @@ export default function Page() {
             data={{
                 ...service,
                 heroTagline: "Hair Extensions in Chennai, Maduravoyal, Instantly Add Length and Volume",
+                heroIntro: "Add length or volume with extensions matched to your hair. Clip & Go starts at ₹20,000, and tape or nano extensions start at ₹30,000 for 100g. Non-surgical men's hair patches start at ₹25,000.",
                 heroCta: "Book Extension Consultation",
                 whoItsFor: "Brides wanting fuller hairstyles, clients with fine or thin hair, anyone seeking instant length and volume, or individuals preparing for special events, photoshoots, and celebrations.",
-                expectedResult: "Seamlessly blended, natural-looking extensions with professional colour matching ,  giving you longer, fuller, and more voluminous hair instantly with maintenance guidance for lasting results.",
+                expectedResult: "Seamlessly blended, natural-looking extensions with professional colour matching, giving you longer, fuller, and more voluminous hair instantly with maintenance guidance for lasting results.",
                 pricing: { startingAt: "₹ 20,000", duration: "4 to 6 hours", note: "Price depends on hair length and customization. Men bald patches from ₹25,000", disclaimer: "Final price depends on hair length, density, and the extension method selected." },
                 faqs: [
                     { q: "What's the difference between tape and nano extensions?", a: "Tape extensions use adhesive strips for attachment and are lightweight and comfortable. Nano extensions use extremely small attachment points that are virtually invisible within the hair, ideal for finer hair types." },
                     { q: "How long do hair extensions last?", a: "Longevity depends on the extension type, maintenance routine, and hair growth cycle. Regular maintenance appointments help extensions remain secure and natural-looking." },
                     { q: "Will extensions damage my natural hair?", a: "When professionally applied and properly maintained, extensions are designed to be worn safely and comfortably without damaging natural hair." },
-                    { q: "Can I style my extensions?", a: "Yes. Extensions can be styled similarly to natural hair ,  blow drying, curling, and straightening ,  following professional care recommendations." },
+                    { q: "Can I style my extensions?", a: "Yes. Extensions can be styled similarly to natural hair (blow drying, curling and straightening), following professional care recommendations." },
                     { q: "Are extensions suitable for thin hair?", a: "Yes. A consultation helps determine the most suitable method for your hair density. Nano extensions in particular work very well for finer hair types." },
                     { q: "How often do extensions require maintenance?", a: "Maintenance schedules vary depending on the extension type and natural hair growth. We provide detailed aftercare guidance specific to your chosen method." },
                 ],

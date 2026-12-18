@@ -1,9 +1,13 @@
+import { businessInfo } from "@/data/businessInfo"
+import type { BlogSectionSources } from "@/lib/blogSources"
+
 export interface Blog {
   id: string
   title: string
   description: string
   tldr?: string[]
   content: string
+  sources?: BlogSectionSources[]
   image: string
   category: string
   tags: string[]
@@ -12,6 +16,7 @@ export interface Blog {
   authorImage: string
   authorRole: string
   createdAt: string
+  updatedAt?: string
   readTime: string
   featured?: boolean
   ctaText?: string
@@ -27,7 +32,7 @@ export const blogData: Blog[] = [
       "2026 bridal looks lean natural and dewy rather than heavy.",
       "Bold lips with soft eyes are the easiest way to modernise a classic look.",
       "HD and airbrush both photograph well; the base match matters more than the label.",
-      "Book a trial 3 to 6 months ahead and test the look in daylight and flash.",
+      "Book the trial 4 to 8 weeks before the wedding and test the look in daylight and flash.",
     ],
     content: `<p>Bridal makeup in 2026 is moving away from heavy contour and towards skin that looks like skin. Brides still want to look polished in photos. They also want to recognise themselves in the mirror.</p>
 
@@ -50,7 +55,7 @@ export const blogData: Blog[] = [
 <p>Book the trial four to eight weeks before the wedding. Confirm the finish, the hairstyle and the draping. Bridal packages at Anaplak start at ₹15,000, with HD at ₹18,000, Glossy at ₹22,000 and Airbrush at ₹30,000. A trial is ₹3,000. Details are on our <a href="/menu">salon menu</a>.</p>
 
 <div class="blog-mid-cta">
-<p><strong>Want to see the trend on your own face?</strong> Book a bridal trial at our Maduravoyal studio. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Bridal Trial →</a></p>
+<p><strong>Want to see the trend on your own face?</strong> Book a bridal trial at our Maduravoyal studio. <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a Bridal Trial →</a></p>
 </div>
 
 <h3>Frequently Asked Questions</h3>
@@ -65,7 +70,7 @@ A: Yes, when the base is matched and the products are flash-safe. Natural does n
 A: Test both at the trial. Airbrush lasts longer in humidity. HD covers more.</p>
 
 <p><strong>Q: How early should I book?</strong><br>
-A: Three to six months for peak season. Four to eight weeks is the minimum for a trial.</p>
+A: Book the artist three to six months ahead for peak season. Hold the trial four to eight weeks before the wedding.</p>
 
 <h2 class="blog-cta">Book Your Bridal Trial</h2>
 <p class="blog-cta-text">Bring your outfit and references. We will find the version of the trend that suits your face, not the one on the mood board.</p>`,
@@ -89,7 +94,7 @@ A: Three to six months for peak season. Four to eight weeks is the minimum for a
     tldr: [
       "Keratin smooths frizz by coating the cuticle, and results last about 3 to 6 months.",
       "It suits frizzy, unmanageable hair, not hair that needs volume.",
-      "Expect 2 to 3 hours in the salon and no washing for about 72 hours.",
+      "Expect 2 to 4 hours in the salon and no washing for about 72 hours.",
       "Use sulphate-free shampoo to make it last and book a top-up when frizz returns.",
     ],
     content: `<p>Keratin is a smoothing treatment, not a repair treatment. That one distinction explains most of the disappointment people bring to consultations.</p>
@@ -107,7 +112,7 @@ A: Three to six months for peak season. Four to eight weeks is the minimum for a
 <p>Results usually last three to six months. Use sulphate-free shampoo. Add a weekly mask. Avoid chlorine and salt water for a week. Book a top-up when the frizz returns, not when the hair is already unmanageable.</p>
 
 <h2>Cost</h2>
-<p>At Anaplak, keratin starts at ₹3,500 for a partial head and ₹7,000 for a full head. The final price depends on length and density. The full list is on our <a href="/menu">salon menu</a>.</p>
+<p>At Anaplak, keratin starts at ₹3,500 for a partial head and ₹7,000 for a full head. The final price depends on length and density. See the <a href="/services/hair-treatment-chennai/keratin-treatment">keratin treatment page</a> for timings and aftercare, or the full list on our <a href="/menu">salon menu</a>.</p>
 
 <h2>What can go wrong</h2>
 <p>Over-processing makes hair drier and more brittle. Applying keratin to damaged hair without assessing it can make the damage worse. A cheap treatment with weak aftercare often fades in weeks. Ask what is included and what aftercare is recommended.</p>
@@ -125,7 +130,7 @@ A: Three to six months for peak season. Four to eight weeks is the minimum for a
 <p>Keratin starts at ₹3,500 for a partial head and ₹7,000 for a full head. Hair botox is ₹8,000 and nano plastia starts at ₹9,000. Plan for two to four hours in the salon.</p>
 
 <div class="blog-mid-cta">
-<p><strong>Not sure if your hair is ready for keratin?</strong> Book a consultation and we will assess it first. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Hair Consultation →</a></p>
+<p><strong>Not sure if your hair is ready for keratin?</strong> Book a consultation and we will assess it first. <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a Hair Consultation →</a></p>
 </div>
 
 <h3>Frequently Asked Questions</h3>
@@ -187,7 +192,7 @@ A: Ask your doctor. Some formulas contain ingredients you may prefer to avoid.</
 <p>Skip exfoliation for three days. Avoid direct sun for 24 hours. Keep the routine simple for a week. If the skin feels sensitive, stop the active you were using and let it settle.</p>
 
 <div class="blog-mid-cta">
-<p><strong>Not sure which facial suits your skin?</strong> Book a skin assessment at Anaplak. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Skin Assessment →</a></p>
+<p><strong>Not sure which facial suits your skin?</strong> Book a skin assessment at Anaplak. <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a Skin Assessment →</a></p>
 </div>
 
 <h3>Frequently Asked Questions</h3>
@@ -264,7 +269,7 @@ A: Exfoliation for three days, direct sun for 24 hours and strong actives for a 
 <p>Global colour starts at ₹3,500 for men and ₹4,500 for women. Partial highlights start at ₹3,000 and ₹4,500. Fashion shades start at ₹5,000 and ₹7,000. Plan for one to three hours depending on the service.</p>
 
 <div class="blog-mid-cta">
-<p><strong>Not sure which shade suits you?</strong> Book a colour consultation at Anaplak. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Colour Consultation →</a></p>
+<p><strong>Not sure which shade suits you?</strong> Book a colour consultation at Anaplak. <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a Colour Consultation →</a></p>
 </div>
 
 <h3>Frequently Asked Questions</h3>
@@ -338,7 +343,7 @@ A: It can. Use a colour-safe shampoo and a weekly mask, and space out lightening
 <p>Book a consultation if your hair is matting, breaking or shedding more than usual. Monsoon makes existing damage worse. A hair spa every three to four weeks helps, and keratin can control frizz if the hair is healthy enough.</p>
 
 <div class="blog-mid-cta">
-<p><strong>Struggling with monsoon frizz?</strong> Book a hair consultation at Anaplak and we will find the right routine. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Hair Consultation →</a></p>
+<p><strong>Struggling with monsoon frizz?</strong> Book a hair consultation at Anaplak and we will find the right routine. <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a Hair Consultation →</a></p>
 </div>
 
 <h3>Frequently Asked Questions</h3>
@@ -412,7 +417,7 @@ A: It can help, but the hair needs to be healthy enough. Book a consultation fir
 <p>Women's styling at Anaplak starts at ₹1,200 with a Premier stylist, ₹1,500 with a Top stylist and ₹1,800 with the Salon Director. A wash and blow-dry is ₹1,000 and ironing is ₹1,800. Plan for 45 to 90 minutes depending on length.</p>
 
 <div class="blog-mid-cta">
-<p><strong>Want a cut that suits your hair type?</strong> Book a consultation at Anaplak. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Hair Styling Appointment →</a></p>
+<p><strong>Want a cut that suits your hair type?</strong> Book a consultation at Anaplak. <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a Hair Styling Appointment →</a></p>
 </div>
 
 <h3>Frequently Asked Questions</h3>
@@ -492,7 +497,7 @@ A: Longer layers and a side part usually work well. Avoid heavy, blunt fringes.<
 <p>A men's cut at Anaplak starts at ₹900 with a Premier stylist, ₹1,100 with a Top stylist and ₹1,300 with the Salon Director. A beard trim is ₹200 and beard design is ₹400. Plan for 30 to 45 minutes.</p>
 
 <div class="blog-mid-cta">
-<p><strong>Want a cut that suits your hair type?</strong> Book a men's styling appointment at Anaplak. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book Men's Styling →</a></p>
+<p><strong>Want a cut that suits your hair type?</strong> Book a men's styling appointment at Anaplak. <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">Book Men's Styling →</a></p>
 </div>
 
 <h3>Frequently Asked Questions</h3>
@@ -561,7 +566,7 @@ A: Premier stylist cuts start at ₹900, Top stylist at ₹1,100 and Salon Direc
 <p>Eat something before the artist arrives. Wear a button-down shirt if you are getting hair done before the outfit. Keep the room well lit. Hand the touch-up kit to one person and tell them where it is.</p>
 
 <div class="blog-mid-cta">
-<p><strong>Want help building the timeline?</strong> Book a bridal consultation and we will map it around your wedding date. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Bridal Consultation →</a></p>
+<p><strong>Want help building the timeline?</strong> Book a bridal consultation and we will map it around your wedding date. <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a Bridal Consultation →</a></p>
 </div>
 
 <h3>Frequently Asked Questions</h3>
@@ -627,7 +632,7 @@ A: Blotting paper, powder, the exact lip colour, a concealer pen, cotton buds an
 <p>Fine lines soften slowly. Pigmentation fades slowly. Texture improves slowly. If a clinic promises a dramatic change in two weeks, ask what is in the treatment and what the recovery time is.</p>
 
 <div class="blog-mid-cta">
-<p><strong>Want a routine for your skin?</strong> Book a skin consultation at Anaplak and we will keep it simple. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Skin Consultation →</a></p>
+<p><strong>Want a routine for your skin?</strong> Book a skin consultation at Anaplak and we will keep it simple. <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a Skin Consultation →</a></p>
 </div>
 
 <h3>Frequently Asked Questions</h3>
@@ -693,7 +698,7 @@ A: Many people use vitamin C in the morning and retinol at night. If your skin i
 <p>Use a sulphate-free shampoo. Add a weekly mask. Limit heat styling and use a heat protectant. Do not skip trims. A treatment buys time, but it does not replace basic care.</p>
 
 <div class="blog-mid-cta">
-<p><strong>Not sure which treatment your hair needs?</strong> Book a hair consultation at Anaplak and we will assess the damage first. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Hair Consultation →</a></p>
+<p><strong>Not sure which treatment your hair needs?</strong> Book a hair consultation at Anaplak and we will assess the damage first. <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a Hair Consultation →</a></p>
 </div>
 
 <h3>Frequently Asked Questions</h3>
@@ -758,7 +763,7 @@ A: Yes, if the ends are split. Otherwise the damage travels up the strand.</p>
 <p>Sunscreen does more for pigmentation and ageing than any serum. Retinol helps fine lines, but it needs months and it can irritate. Do not start retinol in the final month. A simple routine you follow beats a complicated one you abandon.</p>
 
 <div class="blog-mid-cta">
-<p><strong>Want a plan for your skin type?</strong> Book a bridal skin assessment at Anaplak. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Skin Assessment →</a></p>
+<p><strong>Want a plan for your skin type?</strong> Book a bridal skin assessment at Anaplak. <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a Skin Assessment →</a></p>
 </div>
 
 <h3>Frequently Asked Questions</h3>
@@ -796,7 +801,7 @@ A: New products, strong actives, waxing, threading, and facials later than one w
   {
     id: "hair-spa-benefits-explained",
     title: "Hair Spa Benefits: 7 Reasons to Book One in Chennai",
-    description: "What a hair spa does, who it helps, how often to book one and what it costs at Anaplak in Maduravoyal, Chennai.",
+    description: "What a hair spa does, who it helps and how often to book one. Anaplak's hair spas in Maduravoyal, Chennai start at ₹3,000.",
     tldr: [
       "Hair spa is deep conditioning, not a medical treatment.",
       "It helps dry, frizzy and chemically treated hair.",
@@ -835,7 +840,7 @@ A: New products, strong actives, waxing, threading, and facials later than one w
 <p>A classic hair spa is ₹3,000 and takes about 30 to 45 minutes. Shea and 3TENX start at ₹4,000. Dandruff treatment starts at ₹4,000 and bond strengthening at ₹5,000. Book every three to four weeks if your hair is dry.</p>
 
 <div class="blog-mid-cta">
-<p><strong>Want softer, more manageable hair?</strong> Book a hair spa at Anaplak in Maduravoyal. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Hair Spa →</a></p>
+<p><strong>Want softer, more manageable hair?</strong> Book a hair spa at Anaplak in Maduravoyal. <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a Hair Spa →</a></p>
 </div>
 
 <h3>Frequently Asked Questions</h3>
@@ -880,45 +885,46 @@ A: A classic hair spa at Anaplak is ₹3,000. Shea and 3TENX start at ₹4,000.<
       "Rod size and winding decide the curl, from loose waves to tight spirals.",
       "Curls relax over the first two weeks and usually last around three to six months.",
     ],
-    content: `<p><strong>Hair perming in Chennai</strong> at my salon starts at ₹3,500 for a partial perm and ₹7,000 for a full head. Plan for about two to three hours. Your hair is wound on rods, softened with a waving lotion, then set with a neutraliser so it keeps the curl. I only perm hair that hasn't had any other chemical treatment.</p>
+    content: `<p><strong>Hair perming in Chennai</strong> at our salon starts at ₹3,500 for a partial perm and ₹7,000 for a full head. Plan for about two to three hours. Your hair is wound on rods and softened with a waving lotion. A neutraliser then sets it so it keeps the curl. I only perm hair that hasn't had any other chemical treatment.</p>
 
 <figure class="blog-image">
-<img src="/images/blog/blog-24/perm-hair-history-consultation-chennai.webp" alt="Guest discusses her hair history with a stylist before a perm" width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/blog/blog-24/perm-hair-history-consultation-chennai.webp?v=2" alt="Guest discusses her hair history with a stylist before a perm" width="1200" height="800" loading="lazy" decoding="async" />
 <figcaption>Every perm starts with your hair history.</figcaption>
 </figure>
 
 <h2>What actually happens to your hair during a perm</h2>
-<p>Each strand holds its shape through bonds inside the hair. A <a href="https://www.mdpi.com/2079-9284/3/4/34" target="_blank" rel="noopener noreferrer">waving lotion</a> loosens the strongest of those bonds while the hair sits wound around a rod. After timed processing, I rinse the lotion out and apply a neutraliser. That re-forms the bonds around the rod, so the curl is still there once the hair dries.</p>
-<p>That's why a perm outlasts any curl you make with heat. A curling tong only moves the <a href="https://onlinelibrary.wiley.com/doi/full/10.1111/ics.12967" target="_blank" rel="noopener noreferrer">weaker bonds</a>, the ones water resets, so the shape drops after a wash. A perm changes the structure itself. The curl stays in the treated lengths until it grows out or gets trimmed away.</p>
-<p>Timing matters at every step. Hair doesn't all process at the same speed, so I check sections as we go. If your scalp starts to <a href="https://www.aad.org/public/everyday-care/hair-scalp-care/hair/coloring-perming-tips" target="_blank" rel="noopener noreferrer">sting or burn</a>, tell me straight away and the lotion comes off. Please don't sit through it to be polite.</p>
+<p>Each strand holds its shape through bonds inside the hair. A waving lotion loosens the strongest of those bonds while the hair sits wound around a rod. After timed processing, I rinse the lotion out and apply a neutraliser. That re-forms the bonds around the rod, so the curl is still there once the hair dries.</p>
+<p>That's why a perm outlasts any curl you make with heat. A curling tong only moves the weaker bonds, the ones water resets, so the shape drops after a wash. A perm changes the structure itself. The curl stays in the treated lengths until it grows out or gets trimmed away.</p>
+<p>Timing matters at every step. Hair doesn't all process at the same speed, so I check sections as we go. If your scalp starts to sting or burn, tell us straight away and the lotion comes off. Please don't sit through it to be polite.</p>
 
 <figure class="blog-image">
-<img src="/images/blog/blog-24/perm-rods-process-chennai.webp" alt="Stylist wraps a section of dark hair around a perm rod" width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/blog/blog-24/perm-rods-process-chennai.webp?v=2" alt="Stylist wraps a section of dark hair around a perm rod" width="1200" height="800" loading="lazy" decoding="async" />
 <figcaption>The rod and the wrap shape the final curl.</figcaption>
 </figure>
 
 <h2>Why I won't perm hair that has had another treatment</h2>
 <p>This is the one rule I don't bend. If your hair has had colour, keratin, hair botox, smoothening or any other chemical treatment, I won't perm it. That hair has already been opened up and reshaped once. A perm on top of it is how lengths turn rough and stretchy, then start to snap.</p>
-<p>So at the consultation I ask about everything. Salon colour, box dye at home, highlights from two years ago, a smoothening you've half forgotten. Henna counts too. Bring dates if you have them. If you aren't sure what an old service was, say so and we'll look at the hair together.</p>
+<p>So at the consultation I ask about everything. Salon colour, box dye at home, highlights from two years ago, a smoothening you've half forgotten. Bring dates if you have them. If you aren't sure what an old service was, say so and we'll look at the hair together.</p>
+<p>Henna needs its own conversation. It can react unpredictably with some perm formulas, especially compound henna or a dye with metallic salts. Bring the exact henna product or its packet. I'll check it and do a strand test before we decide on a perm.</p>
 <p>Hearing no is disappointing when you've arrived with a reference photo. I'd still rather say it at the consultation than watch your hair break a month later. If a perm isn't right for you now, a <a href="/blogs/perm-vs-curling-tong">curling tong set</a> can give you curls for an occasion. A <a href="/services/hair-spa-chennai">hair spa</a> can make treated hair softer in the meantime.</p>
 
 <figure class="blog-image">
-<img src="/images/blog/blog-24/perm-colour-history-consultation-chennai.webp" alt="Stylist checks a hair strand during a perm suitability consultation" width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/blog/blog-24/perm-colour-history-consultation-chennai.webp?v=2" alt="Stylist checks a hair strand during a perm suitability consultation" width="1200" height="800" loading="lazy" decoding="async" />
 <figcaption>Colour, keratin and smoothening history all rule a perm out.</figcaption>
 </figure>
 
 <h2>Picking a curl pattern: waves, spirals and root lift</h2>
-<p>You can ask for any curl type. At the consultation I'll tell you honestly what your hair can hold. Most of the result comes down to the <a href="https://www.hair.com/types-of-perms.html" target="_blank" rel="noopener noreferrer">rod size</a> and the way I wind it.</p>
+<p>You can ask for any curl type. At the consultation I'll tell you honestly what your hair can hold. Most of the result comes down to the rod size and the way I wind it.</p>
 <ul>
 <li><strong>Loose waves:</strong> bigger rods and a softer bend, for movement more than ringlets.</li>
 <li><strong>Spiral curls:</strong> hair wound vertically for a defined, bouncy curl through the lengths.</li>
 <li><strong>Root lift:</strong> the perm sits close to the scalp to add volume where fine hair lies flat.</li>
 <li><strong>Mixed rods:</strong> two sizes, so the curl looks natural instead of identical from root to end.</li>
 </ul>
-<p>Bring a photo. Then tell me how you wear your hair on an ordinary weekday. Do you tie it for work? Do you blow-dry or let it air-dry? A tight spiral looks lovely in a picture and can feel like a lot at 8 am. Fine hair often looks tighter at first and then relaxes. Thick hair usually looks fuller once it settles.</p>
+<p>Bring a photo. Then tell us how you wear your hair on an ordinary weekday. Do you tie it for work? Do you blow-dry or let it air-dry? A tight spiral looks lovely in a picture and can feel like a lot at 8 am. Fine hair often looks tighter at first and then relaxes. Thick hair usually looks fuller once it settles.</p>
 
 <figure class="blog-image">
-<img src="/images/blog/blog-24/perm-curl-pattern-options-chennai.webp" alt="Different perm rod sizes beside soft waves and spiral curls" width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/blog/blog-24/perm-curl-pattern-options-chennai.webp?v=2" alt="Different perm rod sizes beside soft waves and spiral curls" width="1200" height="800" loading="lazy" decoding="async" />
 <figcaption>Bigger rods give softer waves; smaller rods give tighter curls.</figcaption>
 </figure>
 
@@ -930,37 +936,28 @@ A: A classic hair spa at Anaplak is ₹3,000. Shea and 3TENX start at ₹4,000.<
 <tr><td>Full perm</td><td>The whole head</td><td>₹7,000 onwards</td><td>About 2 to 3 hours</td></tr>
 </tbody>
 </table>
-<p>Both prices come from my menu and are starting points. Your final quote depends on hair length and density, and I confirm it before we begin. Pre-care and aftercare are included either way.</p>
-<p>A partial perm makes sense when you only want curl through the lengths or a bit of lift at the crown. Choose a full perm if you want curls all over and you're ready for the grow-out that comes with it.</p>
+<p>Both prices come from our menu and are starting points. Your final quote depends on hair length and density, and I confirm it before we begin. Pre-care and aftercare are included either way.</p>
+<p>A partial perm makes sense when you only want curl through the lengths. It also suits a bit of lift at the crown. Choose a full perm if you want curls all over and you're ready for the grow-out that comes with it.</p>
 
 <h2>Your first two weeks with permed hair</h2>
 <p>Day one is usually the tightest your curls will ever look. Over the first couple of weeks they relax into their real shape. That's normal, and it doesn't mean the perm has failed.</p>
-<p>Before you leave, I'll tell you when you can first wash, based on the product used on your hair. <a href="https://farmasi.unimman.ac.id/wp-content/uploads/2022/07/Cosmetics-and-Dermatologic-Problems-and-Solutions-3rd-Edition-2011.pdf" target="_blank" rel="noopener noreferrer">General guidance</a> asks for one to two days without washing or heavy handling, so plan your week around that. In those first days, skip tight buns and clips, and don't brush the curls out while they're dry.</p>
+<p>Before you leave, I'll tell you when you can first wash, based on the product used on your hair. Plan your week around that time. Until that first wash, skip tight buns and clips, and don't brush the curls out while they're dry.</p>
 <p>After that, be gentle. Wash with the products I recommend and use a wide-tooth comb on wet hair. Scrunch with the towel instead of rubbing. It also helps to take a photo on the day and another after your first wash, in the same light. You'll see how the curl has settled far more fairly than in a mirror.</p>
-<p>With good aftercare, a perm usually lasts around three to six months. New growth comes in with your natural texture, and trims slowly remove the treated ends. If a section feels rough, starts breaking, or your scalp stays irritated, message me. Don't wait it out.</p>
+<p>With good aftercare, a perm usually lasts around three to six months. New growth comes in with your natural texture, and trims slowly remove the treated ends. If a section feels rough, starts breaking, or your scalp stays irritated, message us. Don't wait it out.</p>
 
 <figure class="blog-image">
-<img src="/images/blog/blog-24/permed-curls-first-weeks-chennai.webp" alt="Woman gently separates a soft curl after a perm" width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/blog/blog-24/permed-curls-first-weeks-chennai.webp?v=2" alt="Woman gently separates a soft curl after a perm" width="1200" height="800" loading="lazy" decoding="async" />
 <figcaption>Curls soften over the first two weeks. That's expected.</figcaption>
 </figure>
 
 <h2>Does Chennai humidity ruin a perm?</h2>
-<p>No. Humidity works on the <a href="https://onlinelibrary.wiley.com/doi/full/10.1111/ics.12967" target="_blank" rel="noopener noreferrer">weaker, water-sensitive bonds</a>, which is why a tong curl drops on a sticky afternoon. A perm has reshaped the stronger bonds, so the curl itself stays. What changes is definition. On humid days your curls may look fuller or a little frizzy. The leave-in from your aftercare routine helps keep them together.</p>
+<p>No. Humidity works on the weaker, water-sensitive bonds, which is why a tong curl drops on a sticky afternoon. A perm has reshaped the stronger bonds, so the curl itself stays. What changes is definition. On humid days your curls may look fuller or a little frizzy. The leave-in from your aftercare routine helps keep them together.</p>
 
-<p><strong>Have a curl photo saved on your phone?</strong> Bring it, along with your hair history, to a consultation in Maduravoyal. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Perm Consultation →</a></p>
+<p><strong>Have a curl photo saved on your phone?</strong> Bring it, along with your hair history, to a consultation in Maduravoyal. <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a Perm Consultation →</a></p>
 
 <p>See the full <a href="/services/hair-treatment-chennai/hair-perming">hair perming service</a>, browse other <a href="/services/hair-treatment-chennai">hair treatments</a>, or check every price on the <a href="/menu">salon menu</a>.</p>
 
-<h2>Sources</h2>
-<ul>
-<li><a href="https://www.mdpi.com/2079-9284/3/4/34" target="_blank" rel="noopener noreferrer">Essentials of Hair Care Cosmetics</a>, Indian Journal of Dermatology, 2015.</li>
-<li><a href="https://onlinelibrary.wiley.com/doi/full/10.1111/ics.12967" target="_blank" rel="noopener noreferrer">Chemical bonds and hair behaviour: a review</a>, International Journal of Cosmetic Science, 2024.</li>
-<li><a href="https://www.aad.org/public/everyday-care/hair-scalp-care/hair/coloring-perming-tips" target="_blank" rel="noopener noreferrer">Coloring and perming tips for healthier-looking hair</a>, American Academy of Dermatology.</li>
-<li><a href="https://farmasi.unimman.ac.id/wp-content/uploads/2022/07/Cosmetics-and-Dermatologic-Problems-and-Solutions-3rd-Edition-2011.pdf" target="_blank" rel="noopener noreferrer">Cosmetics and Dermatologic Problems and Solutions</a>, Zoe Diana Draelos, 2011.</li>
-<li><a href="https://www.hair.com/types-of-perms.html" target="_blank" rel="noopener noreferrer">Types of Perms for Every Hair Type and Length</a>, Hair.com by L'Oréal.</li>
-</ul>
-
-<h3>Frequently Asked Questions</h3>
+<h2>Frequently Asked Questions</h2>
 
 <p><strong>Q: How does a hair perm work?</strong><br>
 A: A waving lotion loosens the strong bonds inside each strand while the hair is wound on rods. A neutraliser then re-forms those bonds in the rod's shape, so the curl stays after the hair dries.</p>
@@ -978,24 +975,70 @@ A: Usually around three to six months with the right aftercare. The treated hair
 A: Yes, a little. Curls are tightest on day one and relax over the first two weeks into their settled shape.</p>
 
 <p><strong>Q: Can you perm coloured or keratin-treated hair?</strong><br>
-A: Not at my salon. If your hair has had colour, keratin, botox, smoothening or any other treatment, perming isn't suitable. Tell me about every past service before you book.</p>
+A: Not at our salon. If your hair has had colour, keratin, botox, smoothening or any other treatment, perming isn't suitable. Tell us about every past service before you book.</p>
+
+<p><strong>Q: Can I perm hair that has henna on it?</strong><br>
+A: Not without checking first. Henna can react unpredictably with some perm formulas, especially compound henna or dyes with metallic salts. Bring the exact product so I can check it and run a strand test.</p>
 
 <p><strong>Q: When can I wash my hair after a perm?</strong><br>
-A: I'll give you the timing for the product used on your hair. General guidance is one to two days without washing or heavy handling.</p>
+A: It depends on the perm product, so I'll give you the exact timing before you leave. Until then, avoid tight buns, clips and brushing the curls dry.</p>
 
 <p><strong>Q: Does humidity affect permed hair?</strong><br>
 A: Humidity won't undo a perm, but it can make curls look fuller or frizzier on sticky days. A leave-in from your aftercare routine helps.</p>
 
 <h2 class="blog-cta">Plan your perm around your hair and your routine</h2>
-<p class="blog-cta-text">Bring your reference picture and your full hair history to my salon in Maduravoyal. We'll choose the curl together and check your hair is ready for it.</p>`,
-    image: "/images/blog/blog-24/hair-perming-chennai-2026.webp",
+<p class="blog-cta-text">Bring your reference picture and your full hair history to our salon in Maduravoyal. We'll choose the curl together and check your hair is ready for it.</p>`,
+    sources: [
+      {
+        heading: "What actually happens to your hair during a perm",
+        sources: [
+          {
+            label: "Essential of Hair Care Cosmetics",
+            note: "Alessandrini and Piraccini, Cosmetics (MDPI), 2016",
+            url: "https://www.mdpi.com/2079-9284/3/4/34",
+          },
+          {
+            label: "Chemical bonds and hair behaviour: a review",
+            note: "International Journal of Cosmetic Science, 2024",
+            url: "https://onlinelibrary.wiley.com/doi/full/10.1111/ics.12967",
+          },
+          {
+            label: "Coloring and perming tips for healthier-looking hair",
+            note: "American Academy of Dermatology",
+            url: "https://www.aad.org/public/everyday-care/hair-scalp-care/hair/coloring-perming-tips",
+          },
+        ],
+      },
+      {
+        heading: "Picking a curl pattern: waves, spirals and root lift",
+        sources: [
+          {
+            label: "Types of Perms for Every Hair Type and Length",
+            note: "Hair.com by L'Oréal",
+            url: "https://www.hair.com/types-of-perms.html",
+          },
+        ],
+      },
+      {
+        heading: "Does Chennai humidity ruin a perm?",
+        sources: [
+          {
+            label: "Chemical bonds and hair behaviour: a review",
+            note: "International Journal of Cosmetic Science, 2024",
+            url: "https://onlinelibrary.wiley.com/doi/full/10.1111/ics.12967",
+          },
+        ],
+      },
+    ],
+    image: "/images/blog/blog-24/hair-perming-chennai-2026.webp?v=2",
     category: "Hair Care",
-    tags: ["hair perming", "hair perm Chennai", "curls Chennai", "partial perming", "full head perming", "perming aftercare", "hair treatment", "hair styling", "curly hair", "salon Maduravoyal"],
+    tags: ["hair perming", "hair perm Chennai", "curls Chennai", "partial perming", "full head perming", "perming aftercare", "hair treatment", "hair styling", "hair care", "salon Maduravoyal"],
     keywords: ["hair perming Chennai", "hair perming cost Chennai", "partial perming Chennai", "full head perming Chennai", "perming aftercare", "curls Chennai", "hair perm Maduravoyal", "perming near me"],
     author: "Kalpana",
     authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-11-26",
+    updatedAt: "2026-12-02",
     readTime: "7 min read",
     featured: false,
     ctaText: "Book a Perm Consultation",
@@ -1011,23 +1054,23 @@ A: Humidity won't undo a perm, but it can make curls look fuller or frizzier on 
       "New growth always comes in natural, whichever option you choose.",
       "Ask for the product name and its ingredient list before any smoothing service.",
     ],
-    content: `<p><strong>Partial vs full keratin</strong> comes down to how much of your head gets treated. Partial keratin smooths the sections you choose and starts at ₹3,500 on my menu. Full keratin covers the whole head and starts at ₹7,000. I pick between them by looking at where your frizz actually bothers you and how you wear your hair every day.</p>
+    content: `<p><strong>Partial vs full keratin</strong> comes down to how much of your head gets treated. Partial keratin smooths the sections you choose and starts at ₹3,500 on our menu. Full keratin covers the whole head and starts at ₹7,000. I choose between them by looking at where your frizz bothers you most. How you wear your hair every day matters too.</p>
 
 <h2>What partial keratin covers</h2>
 <p>"Partial" describes an area, not a fixed technique. For one person it's the front sections that puff up after every wash. For another it's the crown, or the rough lengths below the shoulders. We agree on the exact boundary before I start, so you know what changes and what stays as it is.</p>
 <p>Partial works well when one area causes most of the trouble. It's also a sensible first step if you're curious about keratin but unsure about smoothing your whole head. Please don't assume it means a much shorter appointment, though. I'll give you the time for your hair at the consultation.</p>
 
 <figure class="blog-image">
-<img src="/images/blog/blog-23/partial-keratin-coverage-chennai.webp" alt="Stylist sections a small area for a partial keratin consultation" width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/blog/blog-23/partial-keratin-coverage-chennai.webp?v=2" alt="Stylist sections a small area for a partial keratin consultation" width="1200" height="800" loading="lazy" decoding="async" />
 <figcaption>Partial keratin treats only the sections we agree on.</figcaption>
 </figure>
 
 <h2>Where treated and untreated hair meet</h2>
 <p>This is the part people don't hear enough about. The hair I leave untreated keeps its natural frizz, wave or curl. Right next to a smoothed section, that difference can show. On some heads it's barely visible. On curlier or very frizzy hair it can be obvious.</p>
-<p>So I ask how you part your hair and how you tie it. A side parting, a high ponytail or a plait can all expose the edge of a partial treatment. If you switch between styles a lot, tell me. Then I can place the boundary where it hides best, or tell you honestly that full coverage will suit you better.</p>
+<p>So I ask how you part your hair and how you tie it. A side parting, a high ponytail or a plait can all expose the edge of a partial treatment. If you switch between styles a lot, tell us. Then we can place the boundary where it hides best. Or we'll tell you honestly that full coverage suits you better.</p>
 
 <figure class="blog-image">
-<img src="/images/blog/blog-23/keratin-coverage-comparison-chennai.webp" alt="Guest and stylist discuss treated and untreated hair sections" width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/blog/blog-23/keratin-coverage-comparison-chennai.webp?v=2" alt="Guest and stylist discuss treated and untreated hair sections" width="1200" height="800" loading="lazy" decoding="async" />
 <figcaption>Your parting decides where a partial boundary might show.</figcaption>
 </figure>
 
@@ -1037,7 +1080,7 @@ A: Humidity won't undo a perm, but it can make curls look fuller or frizzier on 
 <p>One honest note on either choice. Keratin smooths the hair, but it won't mend breakage. Is your hair breaking, very weak, or bleached several times over? Then the right first step may be a strand test, a <a href="/services/hair-spa-chennai">hair spa</a>, or simply waiting.</p>
 
 <figure class="blog-image">
-<img src="/images/blog/blog-23/full-keratin-coverage-chennai.webp" alt="Stylist checks the hair lengths during a full coverage consultation" width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/blog/blog-23/full-keratin-coverage-chennai.webp?v=2" alt="Stylist checks the hair lengths during a full coverage consultation" width="1200" height="800" loading="lazy" decoding="async" />
 <figcaption>Full keratin evens out texture across the whole head.</figcaption>
 </figure>
 
@@ -1051,14 +1094,14 @@ A: Humidity won't undo a perm, but it can make curls look fuller or frizzier on 
 <tr><td>Grow-out</td><td>Roots plus the edge between treated and natural hair</td><td>Roots only</td></tr>
 </tbody>
 </table>
-<p>Both prices are starting points from my menu. The final quote depends on your hair length and density, and I confirm it at the consultation before we begin.</p>
+<p>Both prices are starting points from our menu. The final quote depends on your hair length and density, and I confirm it at the consultation before we begin.</p>
 
 <h2>How keratin grows out</h2>
 <p>Keratin only changes the hair it touches. Every new millimetre that grows from your scalp comes in with your natural texture. Over the weeks, that root area gets longer while the smoothed lengths stay smooth.</p>
-<p>With full keratin, the grow-out is simple: natural roots, smooth lengths. With partial keratin you watch two edges, the roots and the line where the treatment stopped. Ask me where that line will sit, and what it will look like as your hair grows. You'll know what to expect before you commit.</p>
+<p>With full keratin, the grow-out is simple: natural roots, smooth lengths. With partial keratin you watch two edges, the roots and the line where the treatment stopped. Ask us where that line will sit, and what it will look like as your hair grows. You'll know what to expect before you commit.</p>
 
 <figure class="blog-image">
-<img src="/images/blog/blog-23/keratin-grow-out-chennai.webp" alt="Stylist discusses new growth beside smoothed lengths" width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/blog/blog-23/keratin-grow-out-chennai.webp?v=2" alt="Stylist discusses new growth beside smoothed lengths" width="1200" height="800" loading="lazy" decoding="async" />
 <figcaption>New growth always comes in with your natural texture.</figcaption>
 </figure>
 
@@ -1069,29 +1112,22 @@ A: Humidity won't undo a perm, but it can make curls look fuller or frizzier on 
 <li><strong>Choose full</strong> if frizz runs from crown to ends, or you change hairstyles often.</li>
 <li><strong>Wait</strong> if your hair is breaking or heavily bleached. Let's look at its condition first.</li>
 </ul>
-<p>Still unsure? Start with the question I ask everyone: on a bad hair day, which part of your head do you fight with first? Your answer usually points to the right coverage.</p>
+<p>Still unsure? Start with the question I ask everyone. On a bad hair day, which part of your head do you fight first? Your answer usually points to the right coverage.</p>
 
 <h2>Ask what's in the smoothing formula</h2>
-<p>"Keratin" on its own tells you very little about a product. Some smoothing formulas contain formaldehyde or related ingredients such as formalin or methylene glycol. Heat can release formaldehyde into the air. The <a href="https://www.fda.gov/media/146213/download" target="_blank" rel="noopener noreferrer">US FDA</a> suggests asking the salon what the product contains. You can also ask to see its ingredient list or Safety Data Sheet.</p>
-<p>A label isn't the whole answer either. <a href="https://www.osha.gov/hair-salons/" target="_blank" rel="noopener noreferrer">US workplace safety inspectors</a> have found formaldehyde in some smoothing products sold as "formaldehyde-free". Ask me the exact product name and I'll walk you through it. If you've reacted badly to a smoothing service before, tell me before the appointment, not during it.</p>
+<p>"Keratin" on its own tells you very little about a product. Some smoothing formulas contain formaldehyde or related ingredients such as formalin or methylene glycol. Heat can release formaldehyde into the air. The US FDA suggests asking the salon what the product contains. You can also ask to see its ingredient list or Safety Data Sheet.</p>
+<p>A label isn't the whole answer either. US workplace safety inspectors have found formaldehyde in some smoothing products sold as "formaldehyde-free". Ask us the exact product name and we'll walk you through it. If you've reacted badly to a smoothing service before, tell us before the appointment, not during it.</p>
 
 <figure class="blog-image">
-<img src="/images/blog/blog-23/keratin-product-questions-chennai.webp" alt="Stylist discusses smoothing product information with a guest" width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/blog/blog-23/keratin-product-questions-chennai.webp?v=2" alt="Stylist discusses smoothing product information with a guest" width="1200" height="800" loading="lazy" decoding="async" />
 <figcaption>Ask for the product name before any smoothing service.</figcaption>
 </figure>
 
-<p><strong>Not sure which sections need treatment?</strong> Bring your usual parting and hairstyle to a consultation. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Keratin Consultation →</a></p>
+<p><strong>Not sure which sections need treatment?</strong> Bring your usual parting and hairstyle to a consultation. <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a Keratin Consultation →</a></p>
 
-<p>New to smoothing? Start with my <a href="/blogs/keratin-treatment-guide">keratin treatment guide</a> and compare <a href="/blogs/keratin-vs-smoothening">keratin and smoothening</a>. Then read <a href="/blogs/keratin-aftercare-first-72-hours">what to do in the first 72 hours</a>. Every price is on the <a href="/menu">salon menu</a>.</p>
+<p>New to smoothing? Start with my <a href="/blogs/keratin-treatment-guide">keratin treatment guide</a> and compare <a href="/blogs/keratin-vs-smoothening">keratin and smoothening</a>. Then read <a href="/blogs/keratin-aftercare-first-72-hours">what to do in the first 72 hours</a>. See <a href="/services/hair-treatment-chennai/keratin-treatment">keratin treatment at our salon</a>, or check every price on the <a href="/menu">salon menu</a>.</p>
 
-<h2>Sources</h2>
-<ul>
-<li><a href="https://www.fda.gov/media/146213/download" target="_blank" rel="noopener noreferrer">What Consumers Should Know About Hair-Smoothing Products and Formaldehyde</a>, U.S. FDA, 2021.</li>
-<li><a href="https://www.osha.gov/hair-salons/" target="_blank" rel="noopener noreferrer">Hair Salons: Facts about Formaldehyde in Hair Products</a>, U.S. OSHA.</li>
-<li><a href="https://www.aad.org/public/everyday-care/hair-scalp-care/hair/coloring-perming-tips" target="_blank" rel="noopener noreferrer">Coloring and perming tips for healthier-looking hair</a>, American Academy of Dermatology.</li>
-</ul>
-
-<h3>Frequently Asked Questions</h3>
+<h2>Frequently Asked Questions</h2>
 
 <p><strong>Q: What is the difference between partial and full keratin?</strong><br>
 A: Partial keratin smooths the sections you choose, such as the front or the lengths. Full keratin treats the whole head. At Anaplak, partial starts at ₹3,500 and full at ₹7,000.</p>
@@ -1118,15 +1154,39 @@ A: Check the ingredient list and Safety Data Sheet for the exact product. Some p
 A: It can help frizzy hair that's in reasonable condition. Weak, breaking or heavily bleached hair needs an assessment first, because keratin smooths hair without repairing it.</p>
 
 <h2 class="blog-cta">Decide on coverage after I've seen your hair</h2>
-<p class="blog-cta-text">Bring your questions to my salon in Maduravoyal. We'll map the sections, talk through the product, and confirm the price before you book.</p>`,
-    image: "/images/blog/blog-23/partial-vs-full-keratin-chennai-2026.webp",
+<p class="blog-cta-text">Bring your questions to our salon in Maduravoyal. We'll map the sections, talk through the product, and confirm the price before you book.</p>`,
+    sources: [
+      {
+        heading: "Ask what's in the smoothing formula",
+        sources: [
+          {
+            label: "Hair Smoothing Products That Release Formaldehyde When Heated",
+            note: "U.S. FDA, updated 2024",
+            url: "https://www.fda.gov/cosmetics/cosmetic-products/hair-smoothing-products-release-formaldehyde-when-heated",
+          },
+        ],
+      },
+      {
+        heading: "Ask what's in the smoothing formula",
+        anchor: "US workplace safety inspectors",
+        sources: [
+          {
+            label: "Hair Salons: Facts about Formaldehyde in Hair Products",
+            note: "U.S. OSHA",
+            url: "https://www.osha.gov/hair-salons/",
+          },
+        ],
+      },
+    ],
+    image: "/images/blog/blog-23/partial-vs-full-keratin-chennai-2026.webp?v=2",
     category: "Hair Care",
-    tags: ["partial keratin", "full head keratin", "keratin treatment", "keratin cost Chennai", "hair smoothening", "frizzy hair", "keratin Maduravoyal", "hair treatment Chennai"],
+    tags: ["partial keratin", "full head keratin", "keratin treatment", "hair care", "keratin cost Chennai", "hair smoothening", "frizzy hair", "keratin Maduravoyal", "hair treatment Chennai"],
     keywords: ["partial vs full keratin", "partial keratin Chennai", "full head keratin Chennai", "keratin treatment cost Chennai", "keratin consultation Maduravoyal"],
     author: "Kalpana",
     authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-11-20",
+    updatedAt: "2026-12-02",
     readTime: "6 min read",
     featured: false,
     ctaText: "Book a Keratin Consultation",
@@ -1142,49 +1202,49 @@ A: It can help frizzy hair that's in reasonable condition. Weak, breaking or hea
       "Always wear your helmet; just lay your hair flat and smooth underneath.",
       "Hold off on oil until after the first wash, and check which shampoo suits your system.",
     ],
-    content: `<p><strong>Keratin aftercare</strong> in the first 72 hours is mostly about keeping your hair loose, dry and untouched. Don't tie it, clip it or tuck it behind your ears. Keep it away from water, including rain and heavy sweat. The exact wait depends on the formula: some systems allow a wash the same evening, but <a href="https://storage.googleapis.com/sales-resources/1125-Smoothing-Treatment-Guide_Updates_RIO_Final_Digital.pdf" target="_blank" rel="noopener noreferrer">many ask for about three days</a>.</p>
+    content: `<p><strong>Keratin aftercare</strong> in the first 72 hours is mostly about keeping your hair loose, dry and untouched. Don't tie it, clip it or tuck it behind your ears. Keep it away from water, including rain and heavy sweat. The exact wait depends on the formula. Some systems allow a wash the same evening, but many ask for about three days.</p>
 
 <h2>Check your first-wash time before you leave</h2>
-<p>"Wait 72 hours" is common advice, and it's what I usually tell people. It isn't true for every product, though. Some smoothing systems allow a first wash within a few hours. Others ask for three full days. <a href="https://storage.googleapis.com/sales-resources/1125-Smoothing-Treatment-Guide_Updates_RIO_Final_Digital.pdf" target="_blank" rel="noopener noreferrer">Even two products from the same brand</a> can have different rules.</p>
-<p>So please don't count from a friend's appointment or a reel you saw online. Before you leave my chair, ask me the product name and the earliest time you can wash. Write it on your phone along with the time your service finished. If you forget later, message me before your hair gets wet.</p>
+<p>"Wait 72 hours" is common advice, and it's what I usually tell people. It isn't true for every product, though. Some smoothing systems allow a first wash within a few hours. Others ask for three full days. Even two products from the same brand can have different rules.</p>
+<p>So please don't count from a friend's appointment or a reel you saw online. Before you leave our chair, ask us the product name and the earliest time you can wash. Write it on your phone along with the time your service finished. If you forget later, message us before your hair gets wet.</p>
 <p>While you're at it, ask what counts as "wet" for your formula. Does a damp fringe matter? A splash from washing your face? It's easier to ask now than to wonder at 11 pm.</p>
 
 <figure class="blog-image">
-<img src="/images/blog/blog-22/keratin-first-wash-timing-chennai.webp" alt="Stylist reviews an aftercare card with a guest" width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/blog/blog-22/keratin-first-wash-timing-chennai.webp?v=2" alt="Stylist reviews an aftercare card with a guest" width="1200" height="800" loading="lazy" decoding="async" />
 <figcaption>Note your product name and first-wash time before you leave.</figcaption>
 </figure>
 
 <h2>Can I tie my hair, use clips or tuck it behind my ears?</h2>
 <p>Not until your first wash. While the treatment is still setting, a hair tie, clip or headband can press a crease into the hair. That bend can stay until the next wash, and sometimes longer. Keep your hair down and loose.</p>
-<p>Tucking hair behind your ears is the habit people forget. A quick tuck probably won't leave a mark, but doing it all afternoon can. If the front pieces keep falling into your face, ask me before you leave for a way to manage them safely.</p>
+<p>Tucking hair behind your ears is the habit people forget. A quick tuck probably won't leave a mark, but doing it all afternoon can. If the front pieces keep falling into your face, ask us how to manage them safely.</p>
 <p>Sunglasses pushed up on your head count too. So do caps and dupattas pulled tight over the hair. If it presses, it can bend.</p>
 
 <figure class="blog-image">
-<img src="/images/blog/blog-22/loose-hair-keratin-aftercare-chennai.webp" alt="Woman wears her hair loose during the aftercare window" width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/blog/blog-22/loose-hair-keratin-aftercare-chennai.webp?v=2" alt="Woman wears her hair loose during the aftercare window" width="1200" height="800" loading="lazy" decoding="async" />
 <figcaption>Leave the clips and ties on the counter until your first wash.</figcaption>
 </figure>
 
 <h2>Sleeping in the first three nights</h2>
-<p>Sleep normally, just with your hair down. Smooth it back before you lie on the pillow so you aren't sleeping on a folded section. A <a href="https://www.beautyaswell.com/en/frequently-asked-questions/" target="_blank" rel="noopener noreferrer">satin or silk pillowcase</a> reduces friction, and some people like it. It's optional, so don't rush out to buy one.</p>
+<p>Sleep normally, just with your hair down. Smooth it back before you lie on the pillow so you aren't sleeping on a folded section. A satin or silk pillowcase reduces friction, and some people like it. It's optional, so don't rush out to buy one.</p>
 
 <h2>Sweat, workouts and Chennai rain</h2>
-<p>Sweat is water, and for many formulas the hair has to stay dry for the full window. If yours is one of them, skip the hard workout for a few days or keep it light. <a href="https://www.keratinresearch.com/guides/keratin-aftercare-first-72-hours" target="_blank" rel="noopener noreferrer">A few systems allow exercise</a>, so ask me which rule applies to your product.</p>
-<p>Rain is harder to plan for in Chennai. Carry an umbrella for the first three days. If you do get caught, get under cover and pat your hair gently with a dry towel. Don't rub it. Never run a straightener or curler over damp hair to "fix" it yourself. Message me, and I'll tell you what to do for that formula.</p>
+<p>Sweat is water, and for many formulas the hair has to stay dry for the full window. If yours is one of them, skip the hard workout for a few days or keep it light. A few systems allow exercise, so ask us which rule applies to your product.</p>
+<p>Rain is harder to plan for in Chennai. Carry an umbrella for the first three days. If you do get caught, get under cover and pat your hair gently with a dry towel. Don't rub it. Never run a straightener or curler over damp hair to "fix" it yourself. Message us, and we'll tell you what to do for that formula.</p>
 
 <h2>Riding with a helmet after keratin</h2>
-<p>Wear your helmet. Every ride, no exceptions. Your hair can be fixed and your head can't. What you can do is reduce creasing. Lay your hair flat and smooth down your back before the helmet goes on, and don't twist it into a bun. Take the helmet off as soon as you arrive, then smooth your hair with your fingers. If you ride every day, tell me at booking and we'll plan the aftercare around it.</p>
+<p>Wear your helmet. Every ride, no exceptions. Your hair can be fixed and your head can't. What you can do is reduce creasing. Lay your hair flat down your back before the helmet goes on. Don't twist it into a bun. Take the helmet off as soon as you arrive, then smooth your hair with your fingers. If you ride every day, tell us at booking and we'll plan the aftercare around it.</p>
 
 <figure class="blog-image">
-<img src="/images/blog/blog-22/keratin-hair-helmet-aftercare-chennai.webp" alt="Helmet rests beside a guest preparing for a ride after treatment" width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/blog/blog-22/keratin-hair-helmet-aftercare-chennai.webp?v=2" alt="Helmet rests beside a guest preparing for a ride after treatment" width="1200" height="800" loading="lazy" decoding="async" />
 <figcaption>Keep wearing your helmet. Lay your hair flat underneath it.</figcaption>
 </figure>
 
 <h2>When can I oil my hair or shampoo it again?</h2>
-<p>Wait for your first wash before any shampoo. After that, use the shampoo and conditioner I recommend for your system. <a href="https://inovaprofessional.com/en-au/pages/faq" target="_blank" rel="noopener noreferrer">Many smoothing systems</a> suggest a sulfate-free shampoo because it's gentler on the treatment. Avoid clarifying or anti-residue shampoos unless I've suggested one.</p>
-<p>Oil is where most people ask me first, because oiling is part of so many routines here. There isn't one oiling date that applies to every keratin product. At the very least, wait until after your first wash. Then ask me which oil to use and whether to keep it to the lengths. If you're unsure about a product, send me its name before it goes on your hair.</p>
+<p>Wait for your first wash before any shampoo. After that, use the shampoo and conditioner I recommend for your system. Many smoothing systems suggest a sulfate-free shampoo because it's gentler on the treatment. Avoid clarifying or anti-residue shampoos unless I've suggested one.</p>
+<p>Oil is where most people ask us first, because oiling is part of so many routines here. There isn't one oiling date that applies to every keratin product. At the very least, wait until after your first wash. Then ask us which oil to use and whether to keep it to the lengths. If you're unsure about a product, send us its name before it goes on your hair.</p>
 
 <figure class="blog-image">
-<img src="/images/blog/blog-22/keratin-oil-and-shampoo-aftercare-chennai.webp" alt="Unbranded shampoo and oil bottles on an aftercare counter" width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/blog/blog-22/keratin-oil-and-shampoo-aftercare-chennai.webp?v=2" alt="Unbranded shampoo and oil bottles on an aftercare counter" width="1200" height="800" loading="lazy" decoding="async" />
 <figcaption>Check the shampoo and oil before going back to your routine.</figcaption>
 </figure>
 
@@ -1192,23 +1252,15 @@ A: It can help frizzy hair that's in reasonable condition. Weak, breaking or hea
 <p>Once the waiting window is over, the hard part is done. Wash gently, condition the lengths and dry your hair the way I showed you. How long the smoothness lasts depends on the product, your hair, and how often you wash. Keep your aftercare notes somewhere you'll find them in a month.</p>
 
 <figure class="blog-image">
-<img src="/images/blog/blog-22/first-wash-after-keratin-chennai.webp" alt="Stylist explains a gentle first wash after keratin" width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/blog/blog-22/first-wash-after-keratin-chennai.webp?v=2" alt="Stylist explains a gentle first wash after keratin" width="1200" height="800" loading="lazy" decoding="async" />
 <figcaption>Your first wash is the end of the strictest part of aftercare.</figcaption>
 </figure>
 
-<p><strong>Not sure about a wash time, a tie or an oil?</strong> Send me the name of your treatment and your question. <a href="https://wa.me/919840088867" target="_blank" rel="noopener noreferrer">Ask an Aftercare Question on WhatsApp →</a></p>
+<p><strong>Not sure about a wash time, a tie or an oil?</strong> Send us the name of your treatment and your question. <a href="https://wa.me/919840088867" target="_blank" rel="noopener noreferrer">Ask an Aftercare Question on WhatsApp →</a></p>
 
-<p>Still deciding on keratin? Read my <a href="/blogs/keratin-treatment-guide">keratin treatment guide</a>, compare <a href="/blogs/partial-vs-full-keratin">partial and full keratin</a>, or see <a href="/blogs/keratin-on-coloured-hair">keratin on coloured hair</a>.</p>
+<p>Still deciding on keratin? See our <a href="/services/hair-treatment-chennai/keratin-treatment">keratin treatment service</a>, read my <a href="/blogs/keratin-treatment-guide">keratin treatment guide</a>, compare <a href="/blogs/partial-vs-full-keratin">partial and full keratin</a>, or see <a href="/blogs/keratin-on-coloured-hair">keratin on coloured hair</a>.</p>
 
-<h2>Sources</h2>
-<ul>
-<li><a href="https://www.keratinresearch.com/guides/keratin-aftercare-first-72-hours" target="_blank" rel="noopener noreferrer">Keratin Aftercare: The First 72 Hours</a>, Keratin Research.</li>
-<li><a href="https://storage.googleapis.com/sales-resources/1125-Smoothing-Treatment-Guide_Updates_RIO_Final_Digital.pdf" target="_blank" rel="noopener noreferrer">Natural Keratin Smoothing Treatment Guide</a>, Keratin Complex.</li>
-<li><a href="https://www.beautyaswell.com/en/frequently-asked-questions/" target="_blank" rel="noopener noreferrer">Frequently asked questions</a>, Beauty as Well.</li>
-<li><a href="https://inovaprofessional.com/en-au/pages/faq" target="_blank" rel="noopener noreferrer">Keratin Treatment FAQs and Help Center</a>, Inova Professional.</li>
-</ul>
-
-<h3>Frequently Asked Questions</h3>
+<h2>Frequently Asked Questions</h2>
 
 <p><strong>Q: Can I tie my hair after keratin treatment?</strong><br>
 A: Not until your first wash. A tie, clip or headband can crease the hair while the treatment is still setting, so keep it loose.</p>
@@ -1217,26 +1269,68 @@ A: Not until your first wash. A tie, clip or headband can crease the hair while 
 A: It depends on the formula. Some allow an earlier wash and many ask for about 72 hours. Follow the time you were given for your product.</p>
 
 <p><strong>Q: What happens if my hair gets wet after keratin?</strong><br>
-A: Pat it gently with a dry towel and don't rub. Don't use a hot tool on damp hair, and message your salon for the right next step for that formula.</p>
+A: Pat it gently with a dry towel and don't rub. Don't use a hot tool on damp hair, and message us for the right next step for that formula.</p>
 
 <p><strong>Q: Can I tuck my hair behind my ears after keratin?</strong><br>
 A: Try not to until your first wash. A long tuck can leave a bend in the front sections.</p>
 
 <p><strong>Q: Can I sweat or work out after keratin?</strong><br>
-A: Many formulas need hair kept dry for the full window, so keep workouts light. Some systems allow exercise, so check with your stylist.</p>
+A: Many formulas need hair kept dry for the full window, so keep workouts light. Some systems allow exercise, so check with us first.</p>
 
 <p><strong>Q: Can I wear a helmet after keratin treatment?</strong><br>
 A: Yes, always wear it. Lay your hair flat and smooth underneath, avoid a bun, and take the helmet off as soon as you arrive.</p>
 
 <p><strong>Q: Can I oil my hair after keratin treatment?</strong><br>
-A: Wait until after your first wash at the very least. Then ask your stylist which oil suits your product and where to apply it.</p>
+A: Wait until after your first wash at the very least. Then ask us which oil suits your product and where to apply it.</p>
 
 <p><strong>Q: What shampoo should I use after keratin?</strong><br>
-A: Use the one your stylist recommends for your system. Many smoothing systems suggest a sulfate-free shampoo and advise against clarifying shampoos.</p>
+A: Use the one I recommend for your system. Many smoothing systems suggest a sulfate-free shampoo and advise against clarifying shampoos.</p>
 
 <h2 class="blog-cta">Keep your aftercare notes close</h2>
-<p class="blog-cta-text">If you're unsure about a wash time, a tie or an oil, message me on WhatsApp with your treatment name. I'll tell you what applies to your hair.</p>`,
-    image: "/images/blog/blog-22/keratin-aftercare-chennai-2026.webp",
+<p class="blog-cta-text">If you're unsure about a wash time, a tie or an oil, message us on WhatsApp with your treatment name. We'll tell you what applies to your hair.</p>`,
+    sources: [
+      {
+        heading: "Check your first-wash time before you leave",
+        sources: [
+          {
+            label: "Natural Keratin Smoothing Treatment Guide",
+            note: "Keratin Complex",
+            url: "https://storage.googleapis.com/sales-resources/1125-Smoothing-Treatment-Guide_Updates_RIO_Final_Digital.pdf",
+          },
+        ],
+      },
+      {
+        heading: "Sleeping in the first three nights",
+        sources: [
+          {
+            label: "Frequently asked questions",
+            note: "Beauty as Well",
+            url: "https://www.beautyaswell.com/en/frequently-asked-questions/",
+          },
+        ],
+      },
+      {
+        heading: "Sweat, workouts and Chennai rain",
+        sources: [
+          {
+            label: "Keratin Aftercare: The First 72 Hours",
+            note: "Keratin Research",
+            url: "https://www.keratinresearch.com/guides/keratin-aftercare-first-72-hours",
+          },
+        ],
+      },
+      {
+        heading: "When can I oil my hair or shampoo it again?",
+        sources: [
+          {
+            label: "Keratin Treatment FAQs and Help Center",
+            note: "Inova Professional",
+            url: "https://inovaprofessional.com/en-au/pages/faq",
+          },
+        ],
+      },
+    ],
+    image: "/images/blog/blog-22/keratin-aftercare-chennai-2026.webp?v=2",
     category: "Hair Care",
     tags: ["keratin aftercare", "keratin wash", "sulphate free shampoo", "keratin care Chennai", "keratin treatment", "hair care", "frizzy hair", "salon aftercare"],
     keywords: ["keratin aftercare", "when to wash hair after keratin", "keratin shampoo", "keratin care Chennai", "keratin treatment Maduravoyal"],
@@ -1244,9 +1338,10 @@ A: Use the one your stylist recommends for your system. Many smoothing systems s
     authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-11-15",
+    updatedAt: "2026-12-02",
     readTime: "6 min read",
     featured: false,
-    ctaText: "Book a Keratin Consultation",
+    ctaText: "Book a Follow-up Visit",
     whatsappMessage: "Hi, I read your keratin aftercare blog and I have a question about my treatment at Anaplak."
   },
   {
@@ -1262,80 +1357,73 @@ A: Use the one your stylist recommends for your system. Many smoothing systems s
     content: `<p><strong>Keratin on coloured hair</strong> is often possible if the hair is still in good condition. The usual order is colour first and keratin second, because the flat-iron step can shift a fresh tone. How long to wait between them depends on the keratin formula. Bleached or highlighted hair needs more care, and a strand test should come first.</p>
 
 <h2>Can coloured hair have a keratin treatment?</h2>
-<p>Often, yes. But "coloured hair" covers a lot. A root touch-up and a full bleach leave hair in very different states. So do highlights, global colour and colour correction. When you tell me your hair is coloured, I'll ask what was used, when, and whether it has felt different since.</p>
-<p><a href="https://inovaprofessional.com/en-au/pages/faq" target="_blank" rel="noopener noreferrer">Some smoothing systems</a> happily treat colour-treated hair in good condition. Others limit what they'll work on, and a few exclude pre-lightened or highlighted hair entirely. That's a rule for the product, so it won't apply to every keratin service. It's one reason I always want to know your history before we choose a formula.</p>
-<p>Bring dates if you have them. A photo of the box from a home colour helps too. If you're not sure whether the last salon visit included bleach or a colour remover, just say so. An honest "I don't know" is far more useful to me than a guess.</p>
+<p>Often, yes. But "coloured hair" covers a lot. A root touch-up and a full bleach leave hair in very different states. So do highlights, global colour and colour correction. When you say your hair is coloured, I'll ask what was used and when. I'll also ask whether it has felt different since.</p>
+<p>Some smoothing systems happily treat colour-treated hair in good condition. Others limit what they'll work on, and a few exclude pre-lightened or highlighted hair entirely. That's a rule for the product, so it won't apply to every keratin service. It's one reason I always want to know your history before we choose a formula.</p>
+<p>Bring dates if you have them. A photo of the box from a home colour helps too. If you're not sure whether the last salon visit included bleach or a colour remover, just say so. An honest "I don't know" is far more useful to us than a guess.</p>
 
 <figure class="blog-image">
-<img src="/images/blog/blog-21/colour-history-keratin-consultation-chennai.webp" alt="Guest shows her coloured hair to a stylist during consultation" width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/blog/blog-21/colour-history-keratin-consultation-chennai.webp?v=2" alt="Guest shows her coloured hair to a stylist during consultation" width="1200" height="675" loading="lazy" decoding="async" />
 <figcaption>Your colour history decides which keratin plan is safe.</figcaption>
 </figure>
 
 <h2>Should colour come before or after keratin?</h2>
-<p>Colour first is the common professional order. Keratin is sealed in with a hot flat iron, and that heat can change the tone of colour already in the hair. When the colour goes on first, we see that effect at the smoothing stage and can plan for it.</p>
-<p>The gap between the two has no single answer. <a href="https://pro.keune.com.au/media/document/L60029-2302-My-Reference.pdf" target="_blank" rel="noopener noreferrer">One professional manual</a> I've read asks for at least two weeks after colouring before its keratin system. Other formulas give different timings. Colour put on after keratin can also take differently, because the smoothed hair accepts dye in its own way.</p>
-<p>If you want both, tell me before you book either. Share the colour date if it's already fixed. If keratin comes first, ask your colourist when they're comfortable colouring over it. One agreed timeline from both of us beats a gap copied from someone else's product.</p>
+<p>Colour first is the common professional order. Keratin is sealed in with a hot flat iron. That heat can change the tone of colour already in the hair. When the colour goes on first, we see that effect at the smoothing stage and can plan for it.</p>
+<p>The gap between the two has no single answer. Each keratin system sets its own wait after colouring, and the timings differ from brand to brand. Colour put on after keratin can also take differently, because the smoothed hair accepts dye in its own way.</p>
+<p>If you want both, tell us before you book either. Share the colour date if it's already fixed. If keratin comes first, ask your colourist when they're comfortable colouring over it. One agreed timeline from both of us beats a gap copied from someone else's product.</p>
 <p>And if you have to choose, pick the result that matters most right now. Fresh tone for a wedding next week, or smoother hair for the monsoon? Knowing that lets me plan the order and explain any trade-off honestly.</p>
 
 <figure class="blog-image">
-<img src="/images/blog/blog-21/hair-colour-keratin-service-order-chennai.webp" alt="Stylist lays out a colour swatch and appointment cards" width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/blog/blog-21/hair-colour-keratin-service-order-chennai.webp?v=2" alt="Stylist lays out a colour swatch and appointment cards" width="1200" height="800" loading="lazy" decoding="async" />
 <figcaption>Agree on the order before you book either service.</figcaption>
 </figure>
 
 <h2>Why bleach and highlights change the plan</h2>
-<p>Lightening removes pigment from inside the hair. It also leaves the strand <a href="https://inovaprofessional.com/en-au/pages/faq" target="_blank" rel="noopener noreferrer">more porous</a>, so it soaks up product faster and reacts to heat differently. That's why bleached and highlighted hair can behave unpredictably during smoothing.</p>
+<p>Lightening removes pigment from inside the hair. It also leaves the strand more porous, so it soaks up product faster and reacts to heat differently. That's why bleached and highlighted hair can behave unpredictably during smoothing.</p>
 <p>A strand test is the best preview we have. I treat a small, hidden section and look at how it responds to the product, the timing and the heat. It shows whether the tone shifts and whether the hair stays strong. It can't undo earlier damage, and it can't promise that every section will behave the same way.</p>
-<p>Very light hair needs extra care with heat. <a href="https://inovaprofessional.com/en-au/pages/faq" target="_blank" rel="noopener noreferrer">Professional guidance</a> often suggests working at the lower end of the iron's range on blondes and checking for tone change first. If the strand test shows breakage or stretch, the right answer may be to wait, condition, and reassess.</p>
+<p>Very light hair needs extra care with heat. Professional guidance often suggests the lower end of the iron's range on blondes. It also suggests checking for tone change first. If the strand test shows breakage or stretch, the right answer may be to wait, condition, and reassess.</p>
 
 <figure class="blog-image">
-<img src="/images/blog/blog-21/keratin-strand-test-coloured-hair-chennai.webp" alt="Stylist checks a strand of colour-treated hair" width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/blog/blog-21/keratin-strand-test-coloured-hair-chennai.webp?v=2" alt="Stylist checks a strand of colour-treated hair" width="1200" height="800" loading="lazy" decoding="async" />
 <figcaption>A strand test shows how lightened hair reacts before a full treatment.</figcaption>
 </figure>
 
 <h2>Does keratin fade hair colour?</h2>
-<p>It can <a href="https://inovaprofessional.com/en-au/pages/faq" target="_blank" rel="noopener noreferrer">shift it</a>, especially on light or porous hair. The heat step is usually the cause. Darker, untouched colour tends to hold up better. After the treatment, a colour-safe, sulfate-free shampoo from your aftercare routine helps the tone last.</p>
+<p>It can shift it, especially on light or porous hair. The heat step is usually the cause. Darker, untouched colour tends to hold up better. After the treatment, a colour-safe, sulfate-free shampoo from your aftercare routine helps the tone last.</p>
 
 <h2>Bond strengthening: helpful, but not a free pass</h2>
-<p>If your hair has had repeated chemical work, we may talk about bond strengthening. My menu lists &amp;Done Bond Strengthening from ₹5,000 onwards. It's a separate service with its own purpose, and not everyone needs it before keratin.</p>
-<p>It also doesn't override the keratin product's own rules. If a formula says not to use it on pre-lightened or fragile hair, adding a bond treatment won't change that answer. I'll tell you what I see in your hair and why I'm recommending each step. Then you decide with the full picture.</p>
+<p>If your hair has had repeated chemical work, we may talk about bond strengthening. Our menu lists &amp;Done Bond Strengthening from ₹5,000 onwards. It's a separate service with its own purpose, and not everyone needs it before keratin.</p>
+<p>It also doesn't override the keratin product's own rules. Some formulas say not to use them on pre-lightened or fragile hair. Adding a bond treatment won't change that answer. I'll tell you what I see in your hair and why I'm recommending each step. Then you decide with the full picture.</p>
 
 <figure class="blog-image">
-<img src="/images/blog/blog-21/keratin-bond-care-consultation-chennai.webp" alt="Stylist explains a conditioning option during a hair assessment" width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/blog/blog-21/keratin-bond-care-consultation-chennai.webp?v=2" alt="Stylist explains a conditioning option during a hair assessment" width="1200" height="800" loading="lazy" decoding="async" />
 <figcaption>Bond care is a separate decision from keratin.</figcaption>
 </figure>
 
-<h2>What to tell me before you book</h2>
+<h2>What to tell us before you book</h2>
 <ul>
 <li>The date of your last colour, and whether it was salon or home dye.</li>
 <li>Any bleach, highlights, balayage or colour correction, even years back.</li>
 <li>Henna, and any earlier keratin or smoothening.</li>
 <li>Breakage, dryness or stretchy wet hair you've noticed.</li>
 </ul>
-<p>Every chemical service at my salon starts with a consultation, and that's where we put this together. Keratin starts at ₹7,000 for a full head and ₹3,500 for a partial on my menu. The final price depends on hair length and density, and I confirm it before we begin.</p>
+<p>Every chemical service at our salon starts with a consultation, and that's where we put this together. Keratin starts at ₹7,000 for a full head and ₹3,500 for a partial on our menu. The final price depends on hair length and density, and I confirm it before we begin.</p>
 
 <figure class="blog-image">
-<img src="/images/blog/blog-21/keratin-colour-history-checklist-chennai.webp" alt="Guest shares her colour history during a salon consultation" width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/blog/blog-21/keratin-colour-history-checklist-chennai.webp?v=2" alt="Guest shares her colour history during a salon consultation" width="1200" height="800" loading="lazy" decoding="async" />
 <figcaption>Bring your colour dates to the consultation.</figcaption>
 </figure>
 
-<p><strong>Planning colour and keratin together?</strong> Talk to me about the order before you pick dates. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Colour and Keratin Consultation →</a></p>
+<p><strong>Planning colour and keratin together?</strong> Talk to us about the order before you pick dates. <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a Colour and Keratin Consultation →</a></p>
 
-<p>Read my <a href="/blogs/keratin-treatment-guide">keratin treatment guide</a>, compare <a href="/blogs/keratin-vs-smoothening">keratin and smoothening</a>, and see <a href="/blogs/keratin-aftercare-first-72-hours">aftercare for the first 72 hours</a>. You can also explore <a href="/services/hair-coloring-chennai">hair colouring</a> or check the <a href="/menu">salon menu</a>.</p>
+<p>Read my <a href="/blogs/keratin-treatment-guide">keratin treatment guide</a>, compare <a href="/blogs/keratin-vs-smoothening">keratin and smoothening</a>, and see <a href="/blogs/keratin-aftercare-first-72-hours">aftercare for the first 72 hours</a>. You can also see our <a href="/services/hair-treatment-chennai/keratin-treatment">keratin treatment service</a>, explore <a href="/services/hair-coloring-chennai">hair colouring</a> or check the <a href="/menu">salon menu</a>.</p>
 
-<h2>Sources</h2>
-<ul>
-<li><a href="https://inovaprofessional.com/en-au/pages/faq" target="_blank" rel="noopener noreferrer">Keratin Treatment FAQs and Help Center</a>, Inova Professional.</li>
-<li><a href="https://pro.keune.com.au/media/document/L60029-2302-My-Reference.pdf" target="_blank" rel="noopener noreferrer">Reference Manual</a>, Keune, 2023.</li>
-<li><a href="https://www.aad.org/public/everyday-care/hair-scalp-care/hair/coloring-perming-tips" target="_blank" rel="noopener noreferrer">Coloring and perming tips for healthier-looking hair</a>, American Academy of Dermatology.</li>
-</ul>
-
-<h3>Frequently Asked Questions</h3>
+<h2>Frequently Asked Questions</h2>
 
 <p><strong>Q: Can you get a keratin treatment on coloured hair?</strong><br>
 A: Often, yes, if the hair is in good condition. Some formulas limit or exclude certain colour histories, so the product and a consultation decide it.</p>
 
 <p><strong>Q: How long after colouring can I get keratin?</strong><br>
-A: It depends on the formula. One professional system asks for at least two weeks after colour; others differ. Ask your stylist before booking both.</p>
+A: It depends on the keratin formula, because each system sets its own wait. Ask us before you book both so we can plan the gap.</p>
 
 <p><strong>Q: Should I colour my hair before or after keratin?</strong><br>
 A: Colour first is the usual order, because the flat-iron heat used in keratin can shift tone. The gap depends on both products.</p>
@@ -1353,8 +1441,42 @@ A: Yes, if your hair has been lightened or heavily coloured. It shows how your h
 A: Not always. It depends on your hair's condition, and it doesn't override a keratin product's restrictions on fragile or pre-lightened hair.</p>
 
 <h2 class="blog-cta">Bring your colour history to the consultation</h2>
-<p class="blog-cta-text">Tell me when and how your hair was coloured. We'll choose the order, the timing and the formula together before anything is booked.</p>`,
-    image: "/images/blog/blog-21/keratin-coloured-hair-chennai-2026.webp",
+<p class="blog-cta-text">Tell us when and how your hair was coloured. We'll choose the order, the timing and the formula together before anything is booked.</p>`,
+    sources: [
+      {
+        heading: "Can coloured hair have a keratin treatment?",
+        anchor: "Some smoothing systems happily treat",
+        sources: [
+          {
+            label: "Keratin Treatment FAQs and Help Center",
+            note: "Inova Professional",
+            url: "https://inovaprofessional.com/en-au/pages/faq",
+          },
+        ],
+      },
+      {
+        heading: "Why bleach and highlights change the plan",
+        anchor: "Very light hair needs extra care",
+        sources: [
+          {
+            label: "Keratin Treatment FAQs and Help Center",
+            note: "Inova Professional",
+            url: "https://inovaprofessional.com/en-au/pages/faq",
+          },
+        ],
+      },
+      {
+        heading: "Does keratin fade hair colour?",
+        sources: [
+          {
+            label: "Keratin Treatment FAQs and Help Center",
+            note: "Inova Professional",
+            url: "https://inovaprofessional.com/en-au/pages/faq",
+          },
+        ],
+      },
+    ],
+    image: "/images/blog/blog-21/keratin-coloured-hair-chennai-2026.webp?v=2",
     category: "Hair Care",
     tags: ["keratin on coloured hair", "keratin after colour", "bleached hair keratin", "keratin treatment Chennai", "hair colour Chennai", "hair care", "keratin consultation", "hair treatment Maduravoyal"],
     keywords: ["keratin on coloured hair", "keratin after colouring", "keratin bleached hair", "keratin treatment Chennai", "keratin consultation Maduravoyal"],
@@ -1362,6 +1484,7 @@ A: Not always. It depends on your hair's condition, and it doesn't override a ke
     authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-11-09",
+    updatedAt: "2026-12-02",
     readTime: "6 min read",
     featured: false,
     ctaText: "Book a Keratin Consultation",
@@ -1377,15 +1500,15 @@ A: Not always. It depends on your hair's condition, and it doesn't override a ke
       "Humidity drops tong curls much faster than it affects a perm.",
       "I don't perm treated hair, so if yours is coloured or smoothed, tongs are the way to get curls.",
     ],
-    content: `<p><strong>Perm vs curling tong</strong> comes down to how often you want curls. A perm reshapes the hair chemically and lasts months. A tong set is a heat style for one day or one event. On my menu, a full perm starts at ₹7,000 and a tong set is ₹1,700. So one full perm costs about the same as four tong appointments.</p>
+    content: `<p><strong>Perm vs curling tong</strong> comes down to how often you want curls. A perm reshapes the hair chemically and lasts months. A tong set is a heat style for one day or one event. On our menu, a full perm starts at ₹7,000 and a tong set is ₹1,700. So one full perm costs about the same as four tong appointments.</p>
 
 <h2>Two very different ways to make a curl</h2>
-<p>A perm uses a <a href="https://www.mdpi.com/2079-9284/3/4/34" target="_blank" rel="noopener noreferrer">waving lotion</a> to loosen the strong bonds inside each strand while the hair is wound on rods. A neutraliser then sets those bonds in the new shape. The curl stays in the treated hair until it grows out or gets trimmed off. Usually that's around three to six months with good aftercare.</p>
-<p>A curling tong works on <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8456181/" target="_blank" rel="noopener noreferrer">weaker bonds</a> that respond to heat and water. The heat moves them into a curl, and the curl holds as the hair cools. Water moves them back again. That's why a tong curl drops after a wash, in the rain, or on a sticky afternoon.</p>
+<p>A perm uses a waving lotion to loosen the strong bonds inside each strand while the hair is wound on rods. A neutraliser then sets those bonds in the new shape. The curl stays in the treated hair until it grows out or gets trimmed off. Usually that's around three to six months with good aftercare.</p>
+<p>A curling tong works on weaker bonds that respond to heat and water. The heat moves them into a curl, and the curl holds as the hair cools. Water moves them back again. That's why a tong curl drops after a wash, in the rain, or on a sticky afternoon.</p>
 <p>If you want curls for a wedding or a party, tongs make sense. If you want to wake up with curls every day for months, it's worth talking about a perm. The deciding question is how often you want that shape, plus the condition your hair is in today.</p>
 
 <figure class="blog-image">
-<img src="/images/blog/blog-20/perm-and-tong-curl-methods-chennai.webp" alt="Perm rods and a tong illustrate two ways to shape curls" width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/blog/blog-20/perm-and-tong-curl-methods-chennai.webp?v=2" alt="Perm rods and a tong illustrate two ways to shape curls" width="1200" height="800" loading="lazy" decoding="async" />
 <figcaption>A perm reshapes the hair; a tong sets a temporary curl.</figcaption>
 </figure>
 
@@ -1403,7 +1526,7 @@ A: Not always. It depends on your hair's condition, and it doesn't override a ke
 <p>The maths is simple. Four tong sets come to ₹6,800, just under one full perm. A fifth set takes you to ₹8,500. If you only want curls for a handful of functions a year, tongs usually cost less. If you'd style with heat every week, a perm may work out better for both your budget and your hair. Perm prices are starting points, and the final quote depends on length and density.</p>
 
 <figure class="blog-image">
-<img src="/images/blog/blog-20/perm-vs-tong-cost-chennai.webp" alt="Calculator beside a perm rod and curling tong during a styling discussion" width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/blog/blog-20/perm-vs-tong-cost-chennai.webp?v=2" alt="Calculator beside a perm rod and curling tong during a styling discussion" width="1200" height="800" loading="lazy" decoding="async" />
 <figcaption>Four tong sets cost about the same as one full perm.</figcaption>
 </figure>
 
@@ -1411,28 +1534,28 @@ A: Not always. It depends on your hair's condition, and it doesn't override a ke
 <p>This narrows the choice for a lot of people. I don't perm hair that has had colour, keratin, hair botox, smoothening or any other chemical treatment. That hair has already been reshaped once, and a perm on top can make it break. If that's you, a tong set is the safe way to get curls for an event.</p>
 
 <h2>How humidity affects tong curls</h2>
-<p>Humidity is the tong curl's biggest enemy in Chennai. Moisture in the air gets into the hair and loosens the temporary bonds holding the curl. <a href="https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/admi.202300274" target="_blank" rel="noopener noreferrer">Lab tests on curled hair</a> show the same thing: curls held in high humidity lose their shape faster.</p>
-<p>So I won't promise you curls that stay tight all day at an outdoor muhurtham in May. How long they last depends on your hair's thickness, how porous it is, the products we use, and where you'll be. Tell me if the event is outdoors or runs late into the night. I'll pick a curl that still looks good when the last photos are taken.</p>
+<p>Humidity is the tong curl's biggest enemy in Chennai. Moisture in the air gets into the hair and loosens the water-sensitive hydrogen bonds holding the curl. That's why a curl that looked tight at home can drop by the time you reach the venue.</p>
+<p>So I won't promise you curls that stay tight all day at an outdoor muhurtham in May. How long they last depends on your hair's thickness and how porous it is. The products and the venue matter too. Tell us if the event is outdoors or runs late into the night. We'll pick a curl that still looks good when the last photos are taken.</p>
 <p>A perm handles humidity differently, because it has changed the stronger bonds. The curl stays. What changes on humid days is definition, so permed curls can look fuller or a little frizzier.</p>
 
 <figure class="blog-image">
-<img src="/images/blog/blog-20/humidity-and-tong-curls-chennai.webp" alt="Guest checks a softly relaxed tong curl near a window" width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/blog/blog-20/humidity-and-tong-curls-chennai.webp?v=2" alt="Guest checks a softly relaxed tong curl near a window" width="1200" height="800" loading="lazy" decoding="async" />
 <figcaption>Humidity loosens tong curls faster than permed curls.</figcaption>
 </figure>
 
 <h2>Heat styling has a real cost too</h2>
-<p>Neither option is damage-free. A perm is a chemical process. A tong adds heat every time you use it, and that adds up. <a href="https://pubmed.ncbi.nlm.nih.gov/21635843/" target="_blank" rel="noopener noreferrer">Research on thermal styling</a> found damage rises sharply with temperature, while extra heat adds very little extra hold. In practice, hotter isn't better.</p>
-<p>When I use a tong, I work on completely dry hair, in small sections, at the lowest temperature that holds your hair. I avoid going over the same section twice. If you tong at home, do the same. A heat protectant is worth using, but it won't make a very hot tool safe.</p>
+<p>Neither option is damage-free. A perm is a chemical process. A tong adds heat every time you use it, and that adds up. Research on thermal styling found damage rises sharply with temperature, while extra heat adds very little extra hold. In practice, hotter isn't better.</p>
+<p>When I use a tong, I work on completely dry hair in small sections. I use the lowest temperature that holds your hair. I avoid going over the same section twice. If you tong at home, do the same. A heat protectant is worth using, but it won't make a very hot tool safe.</p>
 
 <figure class="blog-image">
-<img src="/images/blog/blog-20/careful-tong-heat-styling-chennai.webp" alt="Stylist uses a curling tong carefully on a dry hair section" width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/blog/blog-20/careful-tong-heat-styling-chennai.webp?v=2" alt="Stylist uses a curling tong carefully on a dry hair section" width="1200" height="800" loading="lazy" decoding="async" />
 <figcaption>Dry hair, small sections, and the lowest heat that works.</figcaption>
 </figure>
 
 <h2>How to make tong curls last for an event</h2>
 <ul>
-<li><strong>Tell me the schedule.</strong> Start time, end time, and whether it's indoors or outdoors.</li>
-<li><strong>Arrive with dry hair.</strong> Ask me at booking whether to wash it that morning or the day before.</li>
+<li><strong>Tell us the schedule.</strong> Start time, end time, and whether it's indoors or outdoors.</li>
+<li><strong>Arrive with dry hair.</strong> Ask us at booking whether to wash it that morning or the day before.</li>
 <li><strong>Share the outfit and accessories.</strong> A veil, flowers or a heavy clip changes where the curls need to sit.</li>
 <li><strong>Let the curls cool.</strong> I let each curl set before loosening it, because brushing a warm curl drops it.</li>
 <li><strong>Plan for multi-day functions.</strong> Don't expect one set to survive the night; ask about the next morning.</li>
@@ -1440,24 +1563,15 @@ A: Not always. It depends on your hair's condition, and it doesn't override a ke
 <p>Smaller sections give tighter curls that tend to hold longer. Bigger sections give softer waves that relax sooner. If you're stuck between the two, I'll show you both on a section before we commit.</p>
 
 <figure class="blog-image">
-<img src="/images/blog/blog-20/event-tong-curl-setting-chennai.webp" alt="Stylist lets a fresh tong curl cool before shaping it" width="1200" height="800" loading="lazy" decoding="async" />
+<img src="/images/blog/blog-20/event-tong-curl-setting-chennai.webp?v=2" alt="Stylist lets a fresh tong curl cool before shaping it" width="1200" height="800" loading="lazy" decoding="async" />
 <figcaption>Letting each curl cool helps it hold through the event.</figcaption>
 </figure>
 
-<p><strong>Getting ready for a wedding or function?</strong> Tell me the start time and the curl you want. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book Event Hair Styling →</a></p>
+<p><strong>Getting ready for a wedding or function?</strong> Tell us the start time and the curl you want. <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">Book Event Hair Styling →</a></p>
 
 <p>For event curls, see <a href="/services/hair-styling-chennai">hair styling at Anaplak</a>. For lasting curls, read my <a href="/blogs/hair-perming-chennai-guide">hair perming guide</a> and the <a href="/services/hair-treatment-chennai/hair-perming">perming service</a>. Every price is on the <a href="/menu">salon menu</a>.</p>
 
-<h2>Sources</h2>
-<ul>
-<li><a href="https://www.mdpi.com/2079-9284/3/4/34" target="_blank" rel="noopener noreferrer">Essentials of Hair Care Cosmetics</a>, Indian Journal of Dermatology, 2015.</li>
-<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8456181/" target="_blank" rel="noopener noreferrer">Perm-waved human hair: a thermorheologically complex shape memory composite</a>, Materials, 2021.</li>
-<li><a href="https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/admi.202300274" target="_blank" rel="noopener noreferrer">Humidity-Responsive Composites with Shape Memory Features for Hair-Styling</a>, Advanced Materials Interfaces, 2024.</li>
-<li><a href="https://pubmed.ncbi.nlm.nih.gov/21635843/" target="_blank" rel="noopener noreferrer">Thermal styling: efficacy, convenience, damage tradeoffs</a>, Journal of Cosmetic Science, 2011.</li>
-<li><a href="https://www.babylisspro.co.uk/on/demandware.static/-/Library-Sites-SiteGenesisSharedLibrary/en_GB/v1581742862620/information-booklets/BAB2876U_IB.pdf" target="_blank" rel="noopener noreferrer">Styling Advice</a>, BaByliss PRO.</li>
-</ul>
-
-<h3>Frequently Asked Questions</h3>
+<h2>Frequently Asked Questions</h2>
 
 <p><strong>Q: Is a perm better than curling your hair with a tong?</strong><br>
 A: A perm suits you if you want curls every day for months and your hair is untreated. A tong suits a single event or occasional curls.</p>
@@ -1478,14 +1592,51 @@ A: It can, especially with high heat and repeated use. Use dry hair, small secti
 A: It reduces it but doesn't cancel it. Keep the temperature moderate and avoid going over the same section twice.</p>
 
 <p><strong>Q: How can I make tong curls last for a wedding?</strong><br>
-A: Share the schedule and outfit with your stylist, arrive with dry hair, and let each curl cool before it's loosened.</p>
+A: Share the schedule and outfit with us, arrive with dry hair, and let each curl cool before it's loosened.</p>
 
 <p><strong>Q: Is a perm more damaging than heat styling?</strong><br>
 A: They're different risks. A perm is a one-time chemical change; tongs add heat each time. Your hair history decides which is safer for you.</p>
 
 <h2 class="blog-cta">Choose curls that suit your calendar</h2>
-<p class="blog-cta-text">For an event, book tong styling and tell me when you need to be ready. For curls that last, book a perm consultation first.</p>`,
-    image: "/images/blog/blog-20/perm-vs-curling-tong-chennai-2026.webp",
+<p class="blog-cta-text">For an event, book tong styling and tell us when you need to be ready. For curls that last, book a perm consultation first.</p>`,
+    sources: [
+      {
+        heading: "Two very different ways to make a curl",
+        sources: [
+          {
+            label: "Essential of Hair Care Cosmetics",
+            note: "Alessandrini and Piraccini, Cosmetics (MDPI), 2016",
+            url: "https://www.mdpi.com/2079-9284/3/4/34",
+          },
+          {
+            label: "Perm-waved human hair: a thermorheologically complex shape memory composite",
+            note: "Materials, 2021",
+            url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8456181/",
+          },
+        ],
+      },
+      {
+        heading: "How humidity affects tong curls",
+        sources: [
+          {
+            label: "Chemical bonds and hair behaviour: a review",
+            note: "International Journal of Cosmetic Science, 2024",
+            url: "https://onlinelibrary.wiley.com/doi/full/10.1111/ics.12967",
+          },
+        ],
+      },
+      {
+        heading: "Heat styling has a real cost too",
+        sources: [
+          {
+            label: "Thermal styling: efficacy, convenience, damage tradeoffs",
+            note: "Journal of Cosmetic Science, 2011",
+            url: "https://pubmed.ncbi.nlm.nih.gov/21635843/",
+          },
+        ],
+      },
+    ],
+    image: "/images/blog/blog-20/perm-vs-curling-tong-chennai-2026.webp?v=2",
     category: "Hair Care",
     tags: ["perm vs curling tong", "hair perming", "curling tong", "hair styling Chennai", "curls Chennai", "salon styling", "perming cost Chennai", "hair care"],
     keywords: ["perm vs curling tong", "curling tong Chennai", "hair perming Chennai", "salon curls Chennai", "perming cost Maduravoyal"],
@@ -1493,10 +1644,11 @@ A: They're different risks. A perm is a one-time chemical change; tongs add heat
     authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-11-01",
+    updatedAt: "2026-12-02",
     readTime: "6 min read",
     featured: false,
     ctaText: "Book Event Hair Styling",
-    whatsappMessage: "Hi, I read your perm vs curling tong blog and I'd like to book a consultation at Anaplak."
+    whatsappMessage: "Hi, I read your perm vs curling tong blog and I'd like to book event hair styling at Anaplak."
   },
   {
     id: "how-to-choose-perfect-bridal-makeup-artist",
@@ -1538,7 +1690,7 @@ A: They're different risks. A perm is a one-time chemical change; tongs add heat
 </ul>
 
 <div class="blog-mid-cta">
-<p><strong>Want to test the artist before the wedding?</strong> Book a trial at our Maduravoyal studio. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Bridal Trial →</a></p>
+<p><strong>Want to test the artist before the wedding?</strong> Book a trial at our Maduravoyal studio. <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a Bridal Trial →</a></p>
 </div>
 
 <h3>Frequently Asked Questions</h3>
@@ -1595,16 +1747,16 @@ A: Tell the artist before the trial. We patch test products and avoid anything t
 <p>Keratin usually lasts three to six months. Smoothening can last four to six months. Both need sulphate-free shampoo and regular conditioning. Neither is permanent. New hair grows in without treatment, so the roots will eventually need attention.</p>
 
 <h2>Cost</h2>
-<p>At Anaplak, keratin starts at ₹3,500 for a partial head and ₹7,000 for a full head. Smoothening is priced by length and density, and the final quote is confirmed after a consultation. Do not choose based on the lowest price alone.</p>
+<p>At Anaplak, <a href="/services/hair-treatment-chennai/keratin-treatment">keratin</a> starts at ₹3,500 for a partial head and ₹7,000 for a full head. Smoothening is priced by length and density, and the final quote is confirmed after a consultation. Do not choose based on the lowest price alone.</p>
 
 <h2>Which one to choose</h2>
 <p>If your main problem is frizz and you want soft, shiny hair with movement, keratin is usually the better fit. If your hair is strong and you want a straighter finish, smoothening may suit you. If the hair is breaking or has been bleached recently, repair it first.</p>
 
 <h2>Aftercare</h2>
-<p>Use sulphate-free shampoo. Wait at least 72 hours before washing after either treatment. Avoid chlorine and salt water for a week. Use a heat protectant. Book a top-up when the frizz returns, not when the hair is already unmanageable.</p>
+<p>Use sulphate-free shampoo. Wait for the first-wash time your stylist gives you, usually about 72 hours. Avoid chlorine and salt water for a week. Use a heat protectant. Book a top-up when the frizz returns, not when the hair is already unmanageable.</p>
 
 <div class="blog-mid-cta">
-<p><strong>Not sure which one suits your hair?</strong> Book a consultation and we will assess the hair before recommending either. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Hair Consultation →</a></p>
+<p><strong>Not sure which one suits your hair?</strong> Book a consultation and we will assess the hair before recommending either. <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a Hair Consultation →</a></p>
 </div>
 
 <h3>Frequently Asked Questions</h3>
@@ -1690,13 +1842,13 @@ A: Usually every three to six months, depending on growth and frizz. Do not stac
 </ul>
 
 <h2>Time and cost</h2>
-<p>Plan for two to three hours with me. A bridal trial at Anaplak is <strong>₹3,000</strong>. Package pricing for bridal makeup, hair and draping is on our <a href="/menu">salon menu</a>. Come with your date confirmed so I can hold the same artist for the wedding.</p>
+<p>Plan for two to three hours with us. A bridal trial at Anaplak is <strong>₹3,000</strong>. Package pricing for bridal makeup, hair and draping is on our <a href="/menu">salon menu</a>. Come with your date confirmed so we can hold the same artist for the wedding.</p>
 
 <h2>When to walk away</h2>
-<p>Ask questions if an artist does not look at your skin, does not check the base in daylight, or cannot explain why a product suits you. A trial that works in the salon mirror but not in your own camera roll is not finished. My <a href="/services/bridal-makeup-chennai">bridal makeup service</a> includes a skin and lighting check for that reason.</p>
+<p>Ask questions if an artist does not look at your skin, does not check the base in daylight, or cannot explain why a product suits you. A trial that works in the salon mirror but not in your own camera roll is not finished. Our <a href="/services/bridal-makeup-chennai">bridal makeup service</a> includes a skin and lighting check for that reason.</p>
 
 <div class="blog-mid-cta">
-<p><strong>Want to test your bridal look before the wedding?</strong> Book a trial at our Maduravoyal studio and leave with a written plan. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Bridal Trial →</a></p>
+<p><strong>Want to test your bridal look before the wedding?</strong> Book a trial at our Maduravoyal studio and leave with a written plan. <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a Bridal Trial →</a></p>
 </div>
 
 <h3>Frequently Asked Questions</h3>
@@ -1771,10 +1923,10 @@ A: I usually do trials at the salon because I need proper lighting and my full k
 <p>Oily skin does better with airbrush or a matte HD base, set carefully. Dry skin needs a hydrating base under either. Acne-prone or textured skin usually gets better coverage from HD with targeted concealing. Sensitive skin needs a patch test at the trial. Mature skin often prefers the lighter feel of airbrush, though HD with a satin finish works too.</p>
 
 <h2>Classic, HD, glossy or airbrush</h2>
-<p>HD and airbrush describe the application. The finish is a separate decision. My bridal packages run from <strong>Bridal Classic at ₹15,000</strong> and <strong>HD at ₹18,000</strong> to <strong>Glossy at ₹22,000</strong> and <strong>Airbrush at ₹30,000</strong>. Glossy is the dewy finish many 2026 brides ask for. Classic is softer and more natural. The full list is on our <a href="/menu">salon menu</a>.</p>
+<p>HD and airbrush describe the application. The finish is a separate decision. Our bridal packages run from <strong>Bridal Classic at ₹15,000</strong> and <strong>HD at ₹18,000</strong> to <strong>Glossy at ₹22,000</strong> and <strong>Airbrush at ₹30,000</strong>. Glossy is the dewy finish many 2026 brides ask for. Classic is softer and more natural. The full list is on our <a href="/menu">salon menu</a>.</p>
 
 <h2>How I help you choose</h2>
-<p>At the trial I show you the base in daylight, with flash, and again two hours later. Whichever still looks like skin at that point is the one I recommend. If you are torn, my <a href="/services/bridal-makeup-chennai">bridal makeup team</a> can test both finishes in one session.</p>
+<p>At the trial I show you the base in daylight, with flash, and again two hours later. Whichever still looks like skin at that point is the one I recommend. If you are torn, our <a href="/services/bridal-makeup-chennai">bridal makeup team</a> can test both finishes in one session.</p>
 
 <h2>What ruins either finish</h2>
 <ul>
@@ -1786,7 +1938,7 @@ A: I usually do trials at the salon because I need proper lighting and my full k
 </ul>
 
 <div class="blog-mid-cta">
-<p><strong>Still choosing between HD and airbrush?</strong> Book a trial and compare both finishes on your own skin before you commit. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Bridal Trial →</a></p>
+<p><strong>Still choosing between HD and airbrush?</strong> Book a trial and compare both finishes on your own skin before you commit. <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a Bridal Trial →</a></p>
 </div>
 
 <h3>Frequently Asked Questions</h3>
@@ -1846,7 +1998,7 @@ A: It can even out tone, but deep marks usually need targeted concealing first. 
 <h2>The base I build</h2>
 <p>I cleanse and mattify first, then use a lightweight oil-free moisturiser and a mattifying primer on the T-zone. Foundation goes on in two thin layers. One heavy layer moves more.</p>
 <p>Powder goes on the T-zone, chin and around the nose. I leave the cheeks luminous so the face does not look flat. Through the day, blot with tissue or blotting paper before adding powder. Powder over shine turns patchy.</p>
-<p>Oil-free and non-comedogenic formulas are the baseline. A matte or satin finish holds better than a high-gloss finish, though glossy bridal makeup can work with the right setting routine. My <a href="/services/bridal-makeup-chennai">bridal makeup service</a> matches the finish to your skin instead of applying one house style to every bride.</p>
+<p>Oil-free and non-comedogenic formulas are the baseline. A matte or satin finish holds better than a high-gloss finish, though glossy bridal makeup can work with the right setting routine. Our <a href="/services/bridal-makeup-chennai">bridal makeup service</a> matches the finish to your skin instead of applying one house style to every bride.</p>
 
 <h2>What goes in the touch-up kit</h2>
 <ul>
@@ -1862,7 +2014,7 @@ A: It can even out tone, but deep marks usually need targeted concealing first. 
 <p>Too much primer can pill under foundation. Powdering the whole face heavily at the start makes the base look flat. A dewy setting spray on an already oily base adds shine. Touching your face through the day makes it worse. And skipping the trial means nobody knows how your skin reacts.</p>
 
 <div class="blog-mid-cta">
-<p><strong>Worried about shine in your wedding photos?</strong> Book a trial and we will build a base and touch-up plan for your skin type. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Bridal Trial →</a></p>
+<p><strong>Worried about shine in your wedding photos?</strong> Book a trial and we will build a base and touch-up plan for your skin type. <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a Bridal Trial →</a></p>
 </div>
 
 <h3>Frequently Asked Questions</h3>
@@ -1937,7 +2089,7 @@ A: Yes. Press, do not rub, then touch up with a little powder. Keep blotting pap
 </ul>
 
 <div class="blog-mid-cta">
-<p><strong>Want a base matched to your skin tone?</strong> Book a trial and see what a proper undertone match does in photos. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Bridal Trial →</a></p>
+<p><strong>Want a base matched to your skin tone?</strong> Book a trial and see what a proper undertone match does in photos. <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a Bridal Trial →</a></p>
 </div>
 
 <h3>Frequently Asked Questions</h3>
@@ -1980,7 +2132,7 @@ A: Often yes. I go deeper on the eyes and lips because reception lighting is war
       "The look is a skin-matched base, defined eyes, traditional lips and jadai.",
       "Gold, bronze and maroon shadows pair naturally with temple jewellery.",
       "Pre-pleat and pin the saree; draping is an add-on at ₹2,000.",
-      "Book the trial early and allow 2 to 3 hours on the wedding morning.",
+      "Book the trial 4 to 8 weeks out and allow 4 to 6 hours on the wedding morning.",
     ],
     content: `<p>Muhurthams in Chennai often start before sunrise. By the time a bride reaches the temple, the makeup has to survive a car ride, a crowded hall and a photographer's flash. That is the standard I plan for.</p>
 
@@ -2002,16 +2154,16 @@ A: Often yes. I go deeper on the eyes and lips because reception lighting is war
 
 <h2>Jewellery and saree</h2>
 <p>Temple jewellery, a maang tikka, jhumkas and a nose ring all sit close to the face. Put them on before the final check so I can adjust the base and highlight around them. Heavy jewellery usually means a simpler eye and a stronger lip.</p>
-<p>The saree is part of the look. A Kanjeevaram that is pre-pleated and pinned correctly sits better, photographs better and saves time on the wedding morning. Saree draping at Anaplak is an add-on at <strong>₹2,000</strong>, and pre-pleating can be booked separately. My <a href="/services/bridal-makeup-chennai">bridal makeup service</a> coordinates draping with the makeup timeline so nothing is rushed.</p>
+<p>The saree is part of the look. A Kanjeevaram that is pre-pleated and pinned correctly sits better, photographs better and saves time on the wedding morning. Saree draping at Anaplak is an add-on at <strong>₹2,000</strong>, and pre-pleating can be booked separately. Our <a href="/services/bridal-makeup-chennai">bridal makeup service</a> coordinates draping with the makeup timeline so nothing is rushed.</p>
 
 <h2>Muhurtham and reception</h2>
 <p>For the muhurtham I keep the base softer, define the eyes, choose a traditional lip and set a low bun with jadai and flowers. For the reception I go deeper on the eyes and lips, change the hairstyle, and choose jewellery for the evening outfit. The base stays consistent so the photos look like the same bride.</p>
 
 <h2>Timing</h2>
-<p>Book the trial four to eight weeks before the wedding. Confirm the saree, jewellery and hair accessories at the trial. On the day, allow two to three hours for makeup, hair and draping, and add time if the family is also getting styled. Early muhurthams usually need a start time between 3 and 5 AM.</p>
+<p>Book the trial four to eight weeks before the wedding. Confirm the saree, jewellery and hair accessories at the trial. On the day, allow four to six hours for makeup, hair and draping, and add time if the family is also getting styled. Early muhurthams usually need a start time between 3 and 5 AM.</p>
 
 <div class="blog-mid-cta">
-<p><strong>Planning a traditional South Indian bridal look?</strong> Bring your Kanjeevaram, jewellery and accessories to a trial and we will put the full look together. <a href="https://www.welns.io/product/booking/WFRCHN984305/Anaplak?bk_src=GMAPS110" target="_blank" rel="noopener noreferrer">Book a Bridal Trial →</a></p>
+<p><strong>Planning a traditional South Indian bridal look?</strong> Bring your Kanjeevaram, jewellery and accessories to a trial and we will put the full look together. <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a Bridal Trial →</a></p>
 </div>
 
 <h3>Frequently Asked Questions</h3>
@@ -2130,6 +2282,7 @@ const serviceBlogMap: Record<string, string[]> = {
     "hd-vs-airbrush-bridal-makeup",
   ],
   "hair-styling-chennai": [
+    "perm-vs-curling-tong",
     "top-hair-styling-trends-women-2026",
     "top-hair-styling-trends-men-2026",
     "monsoon-hair-care-tips",
@@ -2150,6 +2303,13 @@ const serviceBlogMap: Record<string, string[]> = {
     "best-hair-treatments-for-damaged-hair",
     "hair-spa-benefits-explained",
   ],
+  "hair-treatment-chennai/keratin-treatment": [
+    "keratin-treatment-guide",
+    "partial-vs-full-keratin",
+    "keratin-aftercare-first-72-hours",
+    "keratin-on-coloured-hair",
+    "keratin-vs-smoothening",
+  ],
   "hair-treatment-chennai/hair-perming": [
     "hair-perming-chennai-guide",
     "perm-vs-curling-tong",
@@ -2161,9 +2321,17 @@ const serviceBlogMap: Record<string, string[]> = {
     "hair-spa-benefits-explained",
   ],
   "hair-coloring-chennai": [
+    "keratin-on-coloured-hair",
     "hair-color-trends",
     "top-hair-styling-trends-women-2026",
   ],
+  "hair-coloring-chennai/global-hair-colour": ["hair-color-trends", "keratin-on-coloured-hair"],
+  "hair-coloring-chennai/root-touch-up": ["hair-color-trends", "keratin-on-coloured-hair"],
+  "hair-coloring-chennai/hair-highlights": ["hair-color-trends", "keratin-on-coloured-hair"],
+  "hair-coloring-chennai/mens-hair-colour": ["top-hair-styling-trends-men-2026", "hair-color-trends"],
+  "hair-styling-chennai/womens-haircut": ["top-hair-styling-trends-women-2026", "monsoon-hair-care-tips"],
+  "hair-styling-chennai/mens-haircut": ["top-hair-styling-trends-men-2026"],
+  "hair-styling-chennai/blow-dry": ["perm-vs-curling-tong", "monsoon-hair-care-tips", "top-hair-styling-trends-women-2026"],
   "hair-extension-chennai": [
     "monsoon-hair-care-tips",
     "best-hair-treatments-for-damaged-hair",

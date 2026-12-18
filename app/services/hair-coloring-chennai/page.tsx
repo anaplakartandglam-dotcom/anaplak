@@ -6,7 +6,7 @@ const slug = "hair-coloring-chennai"
 
 export const metadata: Metadata = buildServiceMetadata({
     title: "Hair Colouring in Chennai from ₹1,800",
-    description: "Hair colouring in Chennai from ₹1,800 — highlights, global colour, balayage and ammonia-free options at Anaplak Art & Glam, Maduravoyal.",
+    description: "Hair colouring in Chennai at Anaplak, Maduravoyal. Root touch-up from ₹1,800, plus global colour, highlights, fashion shades and ammonia-free colour.",
     image: "/images/services/hair-coloring-chennai.webp",
     slug,
 })
@@ -18,8 +18,9 @@ export default function Page() {
             data={{
                 ...service,
                 heroTagline: "Hair Colouring in Chennai, Maduravoyal, Professional Colour Services for Every Style",
+                heroIntro: "Root touch-ups, global colour, highlights and fashion shades for men and women, with ammonia-free options. A root touch-up starts at ₹1,800 for men and ₹2,000 for women. We agree your shade at a consultation first.",
                 heroCta: "Book Your Colour Session",
-                whoItsFor: "Anyone looking to refresh or transform their hair colour ,  from subtle root touch-ups and highlights to complete colour transformations and creative fashion shades. Ammonia-free options available for sensitive scalps.",
+                whoItsFor: "Anyone looking to refresh or transform their hair colour, from subtle root touch-ups and highlights to complete colour transformations and creative fashion shades. Ammonia-free options available for sensitive scalps.",
                 expectedResult: "Vibrant, long-lasting colour with personalized consultation and maintenance guidance to keep your colour looking fresh and beautiful.",
                 pricing: { startingAt: "₹ 1,800", duration: "20 min to 3 hours", note: "Fashion and creative colours available. Ammonia-free options available.", disclaimer: "Final price depends on hair length, density, and the colour service selected." },
                 faqs: [

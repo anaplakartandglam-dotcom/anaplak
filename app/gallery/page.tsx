@@ -13,7 +13,7 @@ export const metadata: Metadata = {
         type: 'website',
         images: [
             {
-                url: '/images/brand/anaplak-art-and-glam-logo.webp',
+                url: '/images/og/anaplak-salon-chennai.jpg',
                 width: 1200,
                 height: 630,
                 alt: 'Anaplak Art & Glam salon portfolio'

@@ -9,6 +9,8 @@ import VideoPlayerModal from "@/components/video-player-modal"
 import Testimonials from "@/components/testimonials"
 import TrackLink from "@/components/track-link"
 import { businessInfo, whatsappDeepLink } from "@/data/businessInfo"
+import { createLinkContext } from "@/lib/internalLinks"
+import { linkifyText } from "@/components/linked-text"
 
 // FAQ Accordion Component
 function FAQAccordion() {
@@ -33,8 +35,11 @@ function FAQAccordion() {
         }
     ]
 
+    const linkCtx = createLinkContext("/about", 4)
+    const linkedAnswers = faqs.map((faq) => linkifyText(faq.answer, linkCtx))
+
     return (
-        <div className="space-y-4">
+        <div className="space-y-4 light-links">
             {faqs.map((faq, index) => (
                 <div key={index} className="border-b border-gray-200 pb-4">
                     <button
@@ -51,16 +56,16 @@ function FAQAccordion() {
                             {openIndex === index ? '−' : '+'}
                         </span>
                     </button>
-                    {openIndex === index && (
-                        <div 
-                            id={`faq-answer-${index}`}
-                            role="region"
-                            aria-labelledby={`faq-question-${index}`}
-                            className="mt-4 text-sm text-gray-600 leading-relaxed"
-                        >
-                            {faq.answer}
-                        </div>
-                    )}
+                    {/* Always in the HTML (hidden when closed) so the FAQPage schema matches page content. */}
+                    <div
+                        id={`faq-answer-${index}`}
+                        role="region"
+                        aria-labelledby={`faq-question-${index}`}
+                        hidden={openIndex !== index}
+                        className="mt-4 text-sm text-gray-600 leading-relaxed"
+                    >
+                        {linkedAnswers[index]}
+                    </div>
                 </div>
             ))}
         </div>
@@ -163,7 +168,7 @@ export default function AboutPage() {
                     label="About Us"
                     title="About"
                     titleAccent="Us"
-                    description="Discover our story, meet our expert team, and learn why 1000+ customers trust Anaplak for their beauty needs"
+                    description="Meet the team behind Anaplak Art and Glam in Maduravoyal, Chennai. Read how the salon started, what we offer and how we work with every client."
                 />
 
                 {/* Unique Beauty Section - Full Width */}
@@ -394,6 +399,7 @@ export default function AboutPage() {
                             <button
                                 onClick={() => setIsVideoOpen(true)}
                                 className="group relative"
+                                aria-label="Play the salon video tour"
                                 aria-controls="video-player-modal"
                                 aria-expanded={isVideoOpen}
                                 aria-haspopup="dialog"
@@ -605,7 +611,7 @@ export default function AboutPage() {
                                             </svg>
                                         </div>
                                         <h3 className="text-2xl font-bold text-white mb-2 group-hover:text-[#F8C8DC] transition-colors">Instagram</h3>
-                                        <p className="text-gray-400 text-sm mb-4">@anaplakartandglam</p>
+                                        <p className="text-gray-400 text-sm mb-4">@anaplak_art_and_glam_salon</p>
                                         <div className="text-[#F8C8DC] font-semibold group-hover:underline flex items-center justify-center gap-2">
                                             Follow Us
                                             <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">

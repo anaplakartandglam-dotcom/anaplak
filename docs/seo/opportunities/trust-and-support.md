@@ -1,5 +1,7 @@
 # Trust, support and content-hub pages
 
+Status for every page: `../planning/page-build-todo.md`.
+
 These pages rarely rank alone, but they improve E-E-A-T, internal linking and AI answers. They also give every service page a place to link.
 
 ## 1. Reviews hub — `/reviews`

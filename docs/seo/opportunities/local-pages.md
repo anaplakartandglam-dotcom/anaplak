@@ -1,5 +1,7 @@
 # Local and service-area pages
 
+Status for every page: `../planning/page-build-todo.md`.
+
 ## What already exists
 
 - `/salon-in-maduravoyal` — address, map, directions, parking line, nearby-area paragraph, FAQ, reviews.

@@ -6,7 +6,7 @@ const slug = "fashion-editorial-makeup-chennai"
 
 export const metadata: Metadata = buildServiceMetadata({
     title: "Fashion & Editorial Makeup Chennai",
-    description: "Fashion and editorial makeup in Chennai for photoshoots, campaigns and runway shows. Consultation-based pricing at Anaplak, Maduravoyal.",
+    description: "Fashion and editorial makeup in Chennai for photoshoots, brand campaigns and runway shows at Anaplak, Maduravoyal. Each project is quoted from your brief.",
     image: "/images/services/fashion-editorial-makeup-studio-chennai.webp",
     slug,
 })
@@ -18,9 +18,10 @@ export default function Page() {
             data={{
                 ...service,
                 heroTagline: "Fashion & Editorial Makeup in Chennai, Maduravoyal, Creative Looks for the Camera",
+                heroIntro: "Camera-ready makeup for photoshoots, brand campaigns, runway shows and creative projects. Send us your brief, references and shoot hours. We quote each project separately because no two briefs are the same.",
                 heroCta: "Book Creative Consultation",
                 whoItsFor: "Fashion designers, professional photographers, models, creative agencies, clothing and jewellery brands, magazine shoots, runway events, influencers, and content creators seeking professional beauty for creative projects.",
-                expectedResult: "High-fashion, camera-optimized makeup that performs under studio lighting, professional photography, and artistic direction ,  customized to your project's creative vision.",
+                expectedResult: "High-fashion, camera-optimized makeup that performs under studio lighting, professional photography, and artistic direction, customized to your project's creative vision.",
                 pricing: { startingAt: "Custom Quote", duration: "Varies by project", note: "Free initial consultation", disclaimer: "Pricing is based on project requirements and scope." },
                 faqs: [
                     { q: "Do you work on location?", a: "Yes. Location-based services can be arranged depending on project requirements and production needs." },
