@@ -5,7 +5,7 @@ import { pushEvent } from "@/lib/gtm"
 
 /**
  * Blog bodies are raw HTML, so their links can't use <TrackLink>.
- * This sends the same GTM events for booking and WhatsApp links clicked inside `.blog-article`.
+ * This sends the same GTM events for booking, WhatsApp and phone links clicked inside `.blog-article`.
  */
 export default function BlogLinkTracker({ slug }: { slug: string }) {
   useEffect(() => {
@@ -18,7 +18,9 @@ export default function BlogLinkTracker({ slug }: { slug: string }) {
         ? "booking_click"
         : href.includes("wa.me")
           ? "whatsapp_click"
-          : null
+          : href.startsWith("tel:")
+            ? "phone_click"
+            : null
       if (!kind) return
 
       pushEvent(kind, {

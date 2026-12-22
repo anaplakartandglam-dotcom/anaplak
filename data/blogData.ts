@@ -1,5 +1,6 @@
 import { businessInfo } from "@/data/businessInfo"
 import type { BlogSectionSources } from "@/lib/blogSources"
+import { isBlogReleased } from "@/data/blogSchedule"
 
 export interface Blog {
   id: string
@@ -8,7 +9,8 @@ export interface Blog {
   tldr?: string[]
   content: string
   sources?: BlogSectionSources[]
-  image: string
+  /** Leave out until the photo exists: pages then show a branded panel instead. */
+  image?: string
   category: string
   tags: string[]
   keywords: string[]
@@ -20,10 +22,15 @@ export interface Blog {
   readTime: string
   featured?: boolean
   ctaText?: string
+  /** Make the main CTA buttons call the salon instead of opening the booking page. */
+  ctaCall?: boolean
+  /** Where the header image comes from: "ai" shows an AI label on cards, "freepik" shows an "Image by Freepik" credit. */
+  imageLabel?: "ai" | "freepik"
   whatsappMessage?: string
 }
 
-export const blogData: Blog[] = [
+/** Every post, including ones scheduled for later. Use blogData on the site. */
+export const allBlogData: Blog[] = [
   {
     id: "bridal-makeup-trends-2026",
     title: "Bridal Makeup Trends 2026: 7 Looks for Chennai Brides",
@@ -75,6 +82,7 @@ A: Book the artist three to six months ahead for peak season. Hold the trial fou
 <h2 class="blog-cta">Book Your Bridal Trial</h2>
 <p class="blog-cta-text">Bring your outfit and references. We will find the version of the trend that suits your face, not the one on the mood board.</p>`,
     image: "/images/blog/blog-1/bridal-makeup-hairstyling-chennai.jpg",
+    imageLabel: "freepik",
     category: "Bridal",
     tags: ["bridal makeup", "wedding makeup", "makeup trends 2026", "bridal beauty", "HD bridal makeup", "airbrush bridal makeup", "natural bridal makeup", "South Indian bridal makeup", "North Indian bridal makeup", "bridal makeup Chennai", "bridal makeup Maduravoyal", "bridal consultation Chennai", "bridal studio Chennai", "bride makeup", "wedding day makeup", "bridal makeup package Chennai", "bridal makeup artist Maduravoyal", "luxury bridal makeup", "premium bridal makeup", "professional bridal makeup", "bridal party makeup", "bridal makeup and hair", "destination wedding makeup"],
     keywords: ["bridal makeup", "bridal makeup Chennai", "bridal makeup trends 2026", "wedding makeup Chennai", "bridal consultation Maduravoyal", "best bridal makeup artist Chennai", "top bridal makeup artist", "bridal makeup studio Chennai", "bridal makeup package Chennai", "bridal makeup Maduravoyal", "HD bridal makeup Chennai", "airbrush bridal makeup Chennai", "natural bridal makeup look", "South Indian bridal makeup Chennai", "North Indian bridal makeup Chennai", "traditional bridal makeup", "modern bridal makeup", "luxury bridal makeup Chennai", "premium bridal makeup", "professional bridal makeup artist", "bridal makeup trial", "bridal makeup consultation Chennai", "bridal party makeup", "bridal makeup and hair package", "destination wedding makeup Chennai", "bridal makeup at home Chennai", "bridal makeup home service", "wedding bridal makeup", "bridal makeup near me", "bridal makeup artist near me", "best bridal makeup Chennai", "top rated bridal makeup artist", "bridal makeup reviews Chennai", "bridal makeup portfolio", "bridal makeup specialist Chennai", "bridal makeup expert Maduravoyal", "celebrity bridal makeup", "glamorous bridal makeup", "bridal makeup styles", "bridal makeup ideas", "bridal makeup inspiration", "Kalpana bridal makeup", "Anaplak bridal studio", "Anaplak bridal makeup Chennai"],
@@ -82,7 +90,7 @@ A: Book the artist three to six months ahead for peak season. Hold the trial fou
     authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-04-04",
-    readTime: "8 min read",
+    readTime: "3 min read",
     featured: true,
     ctaText: "Book Bridal Consultation",
     whatsappMessage: "Hi, I just read your blog about bridal makeup trends and I'm interested. Can I book a consultation?"
@@ -153,6 +161,7 @@ A: Ask your doctor. Some formulas contain ingredients you may prefer to avoid.</
 <h2 class="blog-cta">Book a Keratin Consultation</h2>
 <p class="blog-cta-text">Bring your hair history. We will tell you if keratin is the right treatment or if your hair needs repair first.</p>`,
     image: "/images/blog/blog-2/keratin-treatment-chennai.jpg",
+    imageLabel: "freepik",
     category: "Hair Care",
     tags: ["keratin treatment", "hair treatment", "smooth hair", "frizzy hair", "hair care", "keratin Chennai", "hair smoothing", "hair straightening", "keratin Maduravoyal", "Brazilian keratin", "Japanese keratin", "keratin aftercare", "keratin for humid weather", "keratin treatment cost Chennai", "keratin salon Chennai", "keratin specialist Maduravoyal", "frizzy hair treatment Chennai", "hair spa Maduravoyal", "hair smoothing Chennai"],
     keywords: ["keratin treatment Chennai", "hair smoothening Chennai", "frizzy hair treatment Maduravoyal", "keratin hair treatment cost Chennai", "best keratin salon Chennai", "keratin treatment Maduravoyal", "hair treatment Chennai", "hair spa Chennai", "Brazilian keratin Chennai", "Japanese keratin Chennai", "keratin smoothing treatment", "hair straightening Chennai", "hair rebonding Chennai", "keratin for frizzy hair", "keratin aftercare tips", "keratin treatment duration", "how long does keratin last", "keratin maintenance", "deep conditioning Chennai", "hair conditioning treatment", "hair protein treatment", "keratin specialist Chennai", "best hair salon Maduravoyal", "Anaplak hair treatment", "hair smoothing Maduravoyal", "frizz control treatment Chennai", "anti frizz hair treatment", "silky hair treatment Chennai", "manageable hair Chennai", "low maintenance hair treatment", "humidity proof hair treatment Chennai", "keratin salon near me", "hair salon near me Maduravoyal", "professional hair treatment Chennai", "affordable keratin treatment Chennai", "premium keratin service"],
@@ -160,7 +169,7 @@ A: Ask your doctor. Some formulas contain ingredients you may prefer to avoid.</
     authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-04-07",
-    readTime: "8 min read",
+    readTime: "3 min read",
     ctaText: "Book Keratin Consultation",
     whatsappMessage: "Hi, I just read your blog about keratin treatments and I'm interested. Can I book a consultation?"
   },
@@ -180,7 +189,7 @@ A: Ask your doctor. Some formulas contain ingredients you may prefer to avoid.</
 <p>Facials cleanse deeper than daily washing, remove dead skin, support hydration and target specific concerns. They can calm congestion, improve brightness and help with dryness. They do not replace sunscreen, and they do not fix years of damage in one session.</p>
 
 <h2>Which facial for which concern</h2>
-<p>A classic cleanup suits regular maintenance. Skin brightening suits dullness and pigmentation. A hydrating facial suits dryness. A deep cleansing facial suits oily and acne-prone skin. Anti-aging facials suit fine lines and texture. At Anaplak, facials start at ₹2,000. Brightening is ₹3,000, skin miracle and avocado are ₹4,000, glutathione and Gensly are ₹5,000, and Casmara is ₹7,000.</p>
+<p>A classic cleanup suits regular maintenance. Skin brightening suits dullness and pigmentation. A hydrating facial suits dryness. A deep cleansing facial suits oily and acne-prone skin. Anti-aging facials suit fine lines and texture. At Anaplak, a classic cleanup is ₹2,000 and facials start at ₹3,000. Brightening is ₹3,000, skin miracle and avocado are ₹4,000, glutathione and Gensly are ₹5,000, and Casmara is ₹7,000.</p>
 
 <h2>How often</h2>
 <p>Most skin types do well with a facial every four to six weeks. Oily or congested skin may need every four weeks. Sensitive skin may need every six to eight weeks. More frequent facials can irritate the skin.</p>
@@ -215,6 +224,7 @@ A: Exfoliation for three days, direct sun for 24 hours and strong actives for a 
 <h2 class="blog-cta">Book a Facial</h2>
 <p class="blog-cta-text">Tell us your concern and your current routine. We will choose the facial that supports it instead of the strongest one on the menu.</p>`,
     image: "/images/blog/blog-3/skincare-routine-facial-treatments-chennai.webp",
+    imageLabel: "freepik",
     category: "Skincare",
     tags: ["facial", "skincare", "skin treatment", "beauty tips", "glowing skin", "facial Chennai", "skincare routine Chennai", "anti aging facial", "hydrating facial", "brightening facial", "deep cleansing facial", "gold facial", "diamond facial", " collagen facial", "vitamin C facial", "acne facial", "tan removal facial", "de-tan facial", "facial for sensitive skin", "facial for dry skin", "facial for oily skin", "facial for combination skin", "professional facial Chennai", "spa facial Chennai", "luxury facial Chennai", "facial treatment Maduravoyal", "skin care Chennai", "skin treatment Chennai", "beauty spa Maduravoyal", "facial price Chennai", "best facial salon Chennai", "facial specialist Chennai", "glow facial Chennai", "instant glow facial", "pre bridal facial", "bridal facial Chennai", "skin brightening Chennai", "skin rejuvenation Chennai", "healthy skin care", "skincare tips Chennai"],
     keywords: ["facial treatment Chennai", "best facial salon Maduravoyal", "skincare routine Chennai", "professional facial Chennai", "glowing skin treatment Chennai", "facial Chennai", "facial Maduravoyal", "facial salon Chennai", "beauty facial Chennai", "skin care Chennai", "skin treatment Chennai", "anti aging facial Chennai", "hydrating facial Chennai", "deep cleansing facial Chennai", "brightening facial Chennai", "gold facial Chennai", "diamond facial Chennai", "collagen facial Chennai", "vitamin C facial Chennai", "acne facial Chennai", "pimple treatment Chennai", "tan removal facial Chennai", "de-tan facial Chennai", "dark circle treatment Chennai", "under eye treatment Chennai", "pigmentation treatment Chennai", "skin brightening treatment Chennai", "skin rejuvenation Chennai", "facial for sensitive skin", "facial for dry skin", "facial for oily skin", "facial for acne prone skin", "facial for combination skin", "spa facial Maduravoyal", "luxury spa facial Chennai", "facial price Chennai", "facial cost Chennai", "facial packages Chennai", "facial offers Chennai", "facial deals Chennai", "monthly facial Chennai", "facial subscription Chennai", "facial for glowing skin", "instant glow facial Chennai", "pre wedding facial Chennai", "bridal facial package Chennai", "party facial Chennai", "occasion facial Chennai", "skin care tips Chennai", "healthy skin tips", "skincare for humid weather Chennai", "best facial near me", "facial studio Chennai", "beauty center Chennai", "skin clinic Chennai", "esthetician Chennai", "professional skin care Chennai", "Anaplak facial", "Anaplak skincare Chennai", "Maduravoyal beauty salon facial"],
@@ -222,7 +232,7 @@ A: Exfoliation for three days, direct sun for 24 hours and strong actives for a 
     authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-04-10",
-    readTime: "9 min read",
+    readTime: "3 min read",
     ctaText: "Book Facial Consultation",
     whatsappMessage: "Hi, I just read your blog about facial treatments and I'm interested. Can I book a consultation?"
   },
@@ -292,6 +302,7 @@ A: It can. Use a colour-safe shampoo and a weekly mask, and space out lightening
 <h2 class="blog-cta">Book a Colour Consultation</h2>
 <p class="blog-cta-text">Bring your references and your hair history. We will choose a shade you can maintain at home, not a shade that only works in the salon.</p>`,
     image: "/images/blog/blog-4/hair-color-trends-chennai.jpg",
+    imageLabel: "freepik",
     category: "Hair Color",
     tags: ["hair color", "balayage", "highlights", "hair coloring", "ombre", "hair color Chennai", "balayage Chennai", "hair highlights", "hair dye", "hair tinting", "hair coloring Chennai", "hair color Maduravoyal", "hair coloring services", "professional hair coloring", "balayage hair coloring", "ombre hair color", "sombre hair", "fashion hair colors", "vivid hair colors", "pastel hair colors", "natural hair colors", "hair color correction", "gray hair coverage", "root touch up", "hair color maintenance", "color treated hair care", "hair coloring price Chennai", "hair coloring offers Chennai", "hair coloring package Chennai"],
     keywords: ["hair coloring Chennai", "balayage Chennai", "hair highlights Maduravoyal", "best hair color salon Chennai", "ombre hair treatment Chennai", "hair color Chennai", "hair coloring Maduravoyal", "balayage hair coloring Chennai", "hair highlights Chennai", "foil highlights Chennai", "ombre hair color Chennai", "sombre hair coloring Chennai", "fashion colors Chennai", "vivid hair color Chennai", "pastel hair color Chennai", "natural hair color Chennai", "hair color specialist Chennai", "professional hair coloring Chennai", "hair dye Chennai", "hair tinting Maduravoyal", "hair color services Chennai", "hair color packages Chennai", "hair coloring price Chennai", "hair coloring cost Chennai", "hair coloring offers Chennai", "hair coloring deals Chennai", "gray coverage Chennai", "root touch up Chennai", "hair color correction Chennai", "post color treatment Chennai", "color safe shampoo Chennai", "hair coloring maintenance", "balayage maintenance", "hair color aftercare", "low maintenance hair color", "hair color for humid weather", "hair color for busy professionals", "hair color for sensitive scalp", "professional hair color near me", "best hair stylist for coloring Chennai", "Anaplak hair color", "Maduravoyal hair coloring", "hair salon for coloring Chennai"],
@@ -299,7 +310,7 @@ A: It can. Use a colour-safe shampoo and a weekly mask, and space out lightening
     authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-04-13",
-    readTime: "8 min read",
+    readTime: "3 min read",
     ctaText: "Book Color Consultation",
     whatsappMessage: "Hi, I just read your blog about hair coloring and I'm interested. Can I book a consultation?"
   },
@@ -366,6 +377,7 @@ A: It can help, but the hair needs to be healthy enough. Book a consultation fir
 <h2 class="blog-cta">Book a Monsoon Hair Check</h2>
 <p class="blog-cta-text">Bring your hair concerns. We will build a routine for the season instead of guessing at products.</p>`,
     image: "/images/blog/blog-5/damaged-hair-treatments-chennai.jpg",
+    imageLabel: "freepik",
     category: "Hair Care",
     tags: ["monsoon hair care", "hair care", "frizzy hair", "hair tips", "seasonal care", "monsoon hair care Chennai", "hair treatment Chennai", "hair spa Chennai", "rainy season hair care", "humidity hair care", "hair fall treatment", "anti dandruff treatment", "scalp treatment Chennai", "deep conditioning Chennai", "keratin monsoon", "hair frizz control", "hair protection monsoon", "monsoon hair solutions", "hair care tips rainy season", "hair styling Chennai"],
     keywords: ["monsoon hair care Chennai", "frizzy hair treatment Chennai", "hair care tips rainy season", "keratin treatment monsoon Chennai", "best hair salon Maduravoyal", "hair care Chennai", "hair treatment Maduravoyal", "hair spa Chennai", "rainy season hair care", "humidity hair care Chennai", "frizzy hair solutions Chennai", "hair fall treatment Chennai", "hair fall control Chennai", "anti dandruff treatment Chennai", "dandruff treatment Maduravoyal", "scalp treatment Chennai", "scalp care Chennai", "deep conditioning Chennai", "hair conditioning treatment Chennai", "hair spa Maduravoyal", "keratin for humidity", "anti frizz treatment Chennai", "monsoon hair protection", "hair protection Chennai", "hair care for humid weather", "professional hair care Chennai", "hair treatment packages Chennai", "monsoon hair solutions", "healthy hair monsoon", "hair care routine monsoon", "hair styling for rainy season", "low maintenance hairstyle monsoon", "haircut for humidity Chennai", "best hairstyle for Chennai weather", "Anaplak hair care Chennai", "Maduravoyal hair salon", "hair salon near me Chennai monsoon"],
@@ -373,7 +385,7 @@ A: It can help, but the hair needs to be healthy enough. Book a consultation fir
     authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-04-15",
-    readTime: "8 min read",
+    readTime: "3 min read",
     ctaText: "Book Monsoon Hair Care",
     whatsappMessage: "Hi, I just read your blog about monsoon hair care and I'm interested. Can I book a session?"
   },
@@ -440,6 +452,7 @@ A: Longer layers and a side part usually work well. Avoid heavy, blunt fringes.<
 <h2 class="blog-cta">Book a Hair Styling Appointment</h2>
 <p class="blog-cta-text">Bring two reference photos and your routine. We will choose a cut you can maintain at home.</p>`,
     image: "/images/blog/blog-8/womens-hair-styling-trends-2026-chennai.webp",
+    imageLabel: "freepik",
     category: "Hair Styling",
     tags: ["women hair styling", "hair styling", "hairstyles 2026", "hair trends women", "haircut Chennai", "womens hairstyle Chennai", "bob cut", "lob haircut", "layered haircut", "butterfly cut", "curtain bangs", "shag haircut", "hair trends 2026 women", "modern bob", "pixie cut", "face framing layers", "natural waves", "glass hair", "straight hair styling", "half up half down hairstyle", "women haircut Chennai", "hair styling for women", "hairstyling services Chennai", "women hair salon Chennai", "hair salon Maduravoyal", "best hair stylist women Chennai", "hair transformation Chennai", "trendy haircut 2026", "new hairstyle women", "hair styling ideas Chennai"],
     keywords: ["women hair styling Chennai", "haircut trends 2026 Chennai", "hairstyles for women Maduravoyal", "best hair stylist Chennai women", "hair styling service Chennai", "hair styling Chennai", "women hairstyle Chennai", "hairstyle for women Chennai", "hair trends 2026 Chennai", "latest hairstyles for women", "trendy haircuts 2026", "modern bob haircut Chennai", "lob hairstyle Chennai", "layered haircut Chennai", "butterfly cut Chennai", "curtain bangs Chennai", "shag haircut Chennai", "pixie cut Chennai", "short haircut women Chennai", "long haircut women Chennai", "medium haircut Chennai", "hair transformation Chennai", "hair styling services Chennai", "professional hair styling Chennai", "expert hair stylist Chennai", "hair styling near me", "beauty salon hair styling Chennai", "hair salon Maduravoyal women", "best hair salon for women Chennai", "hair makeover Chennai", "hairstyle consultation Chennai", "haircut package Chennai", "hair styling price Chennai", "haircut cost Chennai", "women hair salon near me", "Anaplak hair styling", "Anaplak women's haircut", "Maduravoyal hair salon for women", "Chennai women hair expert", "women hairstylist Chennai", "haircut for round face Chennai", "haircut for oval face Chennai", "haircut for square face Chennai", "hairstyle for humid weather Chennai", "low maintenance haircut Chennai", "easy hairstyle for busy women Chennai"],
@@ -447,7 +460,7 @@ A: Longer layers and a side part usually work well. Avoid heavy, blunt fringes.<
     authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-05-05",
-    readTime: "9 min read",
+    readTime: "3 min read",
     ctaText: "Book Hair Styling",
     whatsappMessage: "Hi, I just read your blog about top hair styling trends in 2026 for women and I'm interested. Can I book a consultation?"
   },
@@ -520,6 +533,7 @@ A: Premier stylist cuts start at ₹900, Top stylist at ₹1,100 and Salon Direc
 <h2 class="blog-cta">Book Men's Styling</h2>
 <p class="blog-cta-text">Bring a reference and tell us how much time you want to spend styling. We will keep the cut practical.</p>`,
     image: "/images/blog/blog-7/mens-hair-styling-trends-2026-chennai.webp",
+    imageLabel: "freepik",
     category: "Hair Styling",
     tags: ["men hair styling", "men haircut", "mens grooming", "hair trends 2026 men", "mens hairstyle Chennai", "men hair salon Chennai", "textured crop", "fade haircut men", "slick back men", "messy hair men", "taper fade", "beard styling men", "curly hair men", "buzz cut men", "men hair design", "mens hair trends 2026", "men hairstyle trends", "men haircut Chennai", "men hair styling Maduravoyal", "best men haircut Chennai", "men hair stylist Chennai", "men grooming Chennai", "men hair salon near me", "men haircut near me Chennai", "mens hairstylist Maduravoyal", "modern men haircut", "classic men haircut", "professional men haircut", "business haircut men", "casual men hairstyle", "trendy men haircut", "cool men haircut Chennai"],
     keywords: ["men hair styling Chennai", "haircut trends 2026 Chennai", "mens grooming Maduravoyal", "best hair stylist Chennai men", "hair styling service Chennai", "men hair styling Chennai", "men haircut Chennai", "men hairstyle Chennai", "men hair trends 2026", "mens hair trends Chennai", "hair styling for men Chennai", "men hair stylist Maduravoyal", "men hair salon Chennai", "men hair salon Maduravoyal", "men haircut near me Chennai", "best men haircut Chennai", "mens haircut Maduravoyal", "professional men haircut Chennai", "men hair grooming Chennai", "men styling services Chennai", "textured crop men Chennai", "fade haircut men Chennai", "slick back men Chennai", "taper fade men Chennai", "undercut men Chennai", "quiff men Chennai", "crew cut men Chennai", "buzz cut men Chennai", "pomade men hairstyle Chennai", "clay men hairstyle Chennai", "curly hair men Chennai", "wavy hair men styling Chennai", "medium length hair men Chennai", "long hair men styling Chennai", "men beard styling Chennai", "beard trim Chennai", "men facial Chennai", "men grooming packages Chennai", "men haircut price Chennai", "men haircut cost Chennai", "affordable men haircut Chennai", "premium men hair styling Chennai", "Anaplak men hair styling", "Anaplak men haircut Chennai", "Maduravoyal men hair salon", "Chennai men hair expert", "men hairstylist near me Chennai", "men haircut for round face Chennai", "men haircut for oval face Chennai", "men haircut for square face Chennai", "low maintenance men haircut Chennai", "easy men hairstyle for busy professionals Chennai", "men hairstyle for corporate Chennai", "men hairstyle for creative professionals Chennai"],
@@ -527,7 +541,7 @@ A: Premier stylist cuts start at ₹900, Top stylist at ₹1,100 and Salon Direc
     authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-04-28",
-    readTime: "8 min read",
+    readTime: "3 min read",
     ctaText: "Book Hair Styling",
     whatsappMessage: "Hi, I just read your blog about top hair styling trends in 2026 for men and I'm interested. Can I book a consultation?"
   },
@@ -553,11 +567,12 @@ A: Premier stylist cuts start at ₹900, Top stylist at ₹1,100 and Salon Direc
 <p>This is also the time to confirm timings with the family. Early muhurthams need a start time between 3 and 5 AM, and the artist needs to know how many people are getting ready.</p>
 
 <h2>Two weeks out</h2>
+<p>Do your last facial now. It should be one to two weeks before the wedding, so any redness has time to settle. If you colour your hair, get the final touch-up now too.</p>
 <p>Stop experimenting. Keep the routine you have used for months. Avoid new facials, strong actives, waxing or threading within three days of the wedding. If a breakout appears, treat it calmly. Do not pick at it.</p>
 <p>Confirm the final outfit, jewellery and saree. If you are booking draping, bring the saree in advance for pre-pleating.</p>
 
 <h2>One week out</h2>
-<p>Do your last facial at least five to seven days before. Get the final hair spa and colour touch-up if needed. Finish the manicure and pedicure, threading and waxing. Lay out the outfit and accessories. Pack the touch-up kit.</p>
+<p>Get a final hair spa if your hair feels dry. Finish the manicure and pedicure, threading and waxing. Lay out the outfit and accessories. Pack the touch-up kit.</p>
 
 <h2>The day before</h2>
 <p>Wash your hair the previous day, not the morning of. Sleep early. Hydrate. Do not try a new product on your face. Keep the evening simple.</p>
@@ -589,6 +604,7 @@ A: Blotting paper, powder, the exact lip colour, a concealer pen, cotton buds an
 <h2 class="blog-cta">Plan Your Bridal Prep</h2>
 <p class="blog-cta-text">Bring your date and your concerns to Anaplak in Maduravoyal. We will build a timeline that fits your skin, hair and wedding schedule.</p>`,
     image: "/images/blog/blog-6/bridal-beauty-checklist-chennai.webp",
+    imageLabel: "freepik",
     category: "Bridal",
     tags: ["bridal beauty", "wedding checklist", "bridal skincare", "bridal preparation", "bridal beauty checklist Chennai", "bride preparation Chennai", "pre wedding beauty", "bridal grooming", "wedding beauty timeline", "bridal beauty timeline", "bride to be beauty", "pre bridal packages", "bridal makeover", "wedding day preparation", "bridal skin care", "bridal hair care", "bridal makeup trial", "bridal facial Chennai", "bridal hair styling Chennai", "bridal packages Chennai", "bridal services Maduravoyal", "bridal studio Chennai", "best bridal studio Chennai", "bridal beauty services Chennai"],
     keywords: ["bridal makeup", "bridal beauty checklist Chennai", "wedding preparation checklist Chennai", "bride beauty tips Maduravoyal", "bridal skincare timeline Chennai", "best bridal salon Chennai", "bridal beauty checklist", "wedding beauty checklist Chennai", "bridal preparation timeline", "pre wedding beauty checklist", "bride preparation checklist Chennai", "bridal skincare routine", "bridal hair care routine", "bridal makeup timeline Chennai", "wedding beauty timeline Chennai", "bridal beauty preparation", "bridal beauty services Chennai", "bridal makeup services Maduravoyal", "bridal hairstyling Chennai", "bridal packages Chennai", "bridal makeup price Chennai", "bridal makeup cost Chennai", "bridal makeup studio Chennai", "bridal studio Maduravoyal", "bridal studio near me Chennai", "best bridal makeup Chennai", "top bridal makeup artist Chennai", "professional bridal makeup Chennai", "luxury bridal makeup Chennai", "premium bridal services Chennai", "bridal beauty salon Chennai", "bridal beauty studio Maduravoyal", "wedding makeup and hair Chennai", "bridal package includes", "bridal trial session Chennai", "bridal consultation Chennai", "pre wedding facial Chennai", "bridal facial packages Chennai", "bridal skincare treatment Chennai", "Anaplak bridal services", "Anaplak bridal makeup Chennai", "Kalpana bridal studio Chennai", "Maduravoyal bridal salon", "Chennai bridal services near me"],
@@ -596,7 +612,7 @@ A: Blotting paper, powder, the exact lip colour, a concealer pen, cotton buds an
     authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-04-24",
-    readTime: "10 min read",
+    readTime: "4 min read",
     featured: true,
     ctaText: "Book Bridal Beauty Consultation",
     whatsappMessage: "Hi, I just read your blog about bridal beauty checklist before your wedding and I'm interested. Can I book a consultation?"
@@ -623,7 +639,7 @@ A: Blotting paper, powder, the exact lip colour, a concealer pen, cotton buds an
 <p>Vitamin C in the morning supports brightness and helps with pigmentation. A moisturiser keeps the barrier healthy. Neither works overnight. Give them eight to twelve weeks.</p>
 
 <h2>In-salon treatments</h2>
-<p>Facials every four to six weeks support the home routine. At Anaplak, facials start at ₹2,000. Brightening facials are ₹3,000, skin miracle and avocado facials are ₹4,000, glutathione and Gensly facials are ₹5,000, and Casmara is ₹7,000. None of these replace sunscreen or retinol.</p>
+<p>Facials every four to six weeks support the home routine. At Anaplak, a classic cleanup is ₹2,000 and facials start at ₹3,000. Brightening facials are ₹3,000, skin miracle and avocado facials are ₹4,000, glutathione and Gensly facials are ₹5,000, and Casmara is ₹7,000. None of these replace sunscreen or retinol.</p>
 
 <h2>What not to do</h2>
 <p>Do not start three new products in one week. Do not over-exfoliate. Do not expect a facial to fix years of sun damage in one session. Do not skip sleep and water and then look for a cream to fix it.</p>
@@ -655,6 +671,7 @@ A: Many people use vitamin C in the morning and retinol at night. If your skin i
 <h2 class="blog-cta">Book a Skin Consultation</h2>
 <p class="blog-cta-text">Bring your current routine and your concerns. We will remove what you do not need and keep what works.</p>`,
     image: "/images/blog/blog-9/anti-aging-skincare-routine-chennai.jpg",
+    imageLabel: "freepik",
     category: "Skincare",
     tags: ["anti-aging", "skincare routine", "anti-aging skincare", "skincare", "wrinkle treatment", "anti-aging Chennai", "anti-aging facial Chennai", "skincare routine Chennai", "retinol", "vitamin C serum", "sunscreen", "anti-aging treatment Maduravoyal", "best anti-aging facial Chennai", "collagen facial Chennai", "gold facial Chennai", "anti-aging products", "fine lines treatment", "wrinkle reduction Chennai", "aging skin treatment", "skin rejuvenation Chennai", "anti-aging tips Chennai", "skincare for aging skin", "premature aging treatment", "anti-aging salon Chennai", "professional anti-aging facial", "night skincare routine", "morning skincare routine", "youthful skin Chennai", "glowing skin treatment Chennai"],
     keywords: ["anti-aging skincare routine Chennai", "best anti-aging facial Chennai", "skincare routine for aging skin", "anti-aging treatment Maduravoyal", "wrinkle treatment Chennai", "fine lines treatment Chennai", "anti-aging facial Chennai", "collagen facial Chennai", "gold facial Chennai", "vitamin C facial Chennai", "anti-aging salon Chennai", "skincare clinic Maduravoyal", "retinol treatment Chennai", "skin rejuvenation Chennai", "anti-aging tips Chennai", "best anti-aging products", "sunscreen importance anti-aging", "night skincare routine Chennai", "morning skincare routine", "prevent aging Chennai", "youthful skin treatment Chennai", "professional anti-aging facial Chennai", "anti-aging facials near me", "anti-aging skincare tips", "how to prevent wrinkles", "best anti-aging routine", "skincare for 30s", "skincare for 40s", "skincare for 20s prevention", "Anaplak anti-aging facial", "Maduravoyal skincare", "Chennai skin clinic", "best facial for aging skin Chennai"],
@@ -662,7 +679,7 @@ A: Many people use vitamin C in the morning and retinol at night. If your skin i
     authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-05-12",
-    readTime: "9 min read",
+    readTime: "3 min read",
     featured: false,
     ctaText: "Book Skincare Consultation",
     whatsappMessage: "Hi, I just read your blog about anti-aging skincare routine and I'm interested. Can I book a consultation?"
@@ -721,6 +738,7 @@ A: Yes, if the ends are split. Otherwise the damage travels up the strand.</p>
 <h2 class="blog-cta">Book a Hair Treatment Consultation</h2>
 <p class="blog-cta-text">Bring your hair history and your concerns. We will match the treatment to the damage instead of selling you the strongest one.</p>`,
     image: "/images/blog/blog-10/best-hair-treatments-damaged-hair-chennai.jpg",
+    imageLabel: "freepik",
     category: "Hair Care",
     tags: ["hair treatment", "damaged hair", "hair repair", "hair spa", "keratin treatment", "Olaplex", "hair botox", "deep conditioning", "hair treatment Chennai", "damaged hair repair Chennai", "hair spa Chennai", "keratin treatment for damaged hair", "Olaplex treatment Chennai", "hair botox Chennai", "scalp detox treatment", "dry hair treatment", "frizzy hair treatment", "hair damage repair Maduravoyal", "best hair treatment Chennai", "professional hair treatment Chennai", "hair conditioning treatment", "hair repair salon Chennai", "hair treatment for colored hair", "hair treatment for heat damaged hair", "post bleach hair treatment Chennai", "hair treatment packages Chennai", "best salon for hair treatment Chennai"],
     keywords: ["best hair treatment for damaged hair Chennai", "hair damage repair Chennai", "hair treatment Maduravoyal", "Olaplex treatment Chennai", "keratin treatment for damaged hair", "hair botox Chennai", "hair spa Chennai", "deep conditioning treatment Chennai", "scalp detox treatment Chennai", "best hair treatment salon Chennai", "professional hair treatment Chennai", "damaged hair repair salon", "dry hair treatment Chennai", "frizzy hair treatment Chennai", "hair repair Chennai", "hair conditioning treatment", "hair spa Maduravoyal", "best hair spa Chennai", "hair treatment for colored hair Chennai", "hair treatment for heat damage Chennai", "post bleach hair treatment", "hair botox treatment cost Chennai", "Olaplex treatment cost Chennai", "keratin treatment for frizzy hair Chennai", "hair treatment packages Chennai", "best salon for hair treatment Maduravoyal", "affordable hair treatment Chennai", "premium hair treatment Chennai", "Anaplak hair treatment", "hair treatment near me Chennai", "hair repair treatment near me", "hair damage treatment salon", "professional hair care Chennai", "salon hair treatment Chennai", "hair treatment for humid weather Chennai", "hair treatment for pollution damage Chennai", "split ends treatment Chennai", "breakage treatment Chennai", "hair strengthening treatment Chennai", "hair smoothing treatment Chennai"],
@@ -728,7 +746,7 @@ A: Yes, if the ends are split. Otherwise the damage travels up the strand.</p>
     authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-05-13",
-    readTime: "9 min read",
+    readTime: "3 min read",
     featured: false,
     ctaText: "Book Hair Treatment",
     whatsappMessage: "Hi, I just read your blog about best hair treatments for damaged hair and I'm interested. Can I book a consultation?"
@@ -747,6 +765,7 @@ A: Yes, if the ends are split. Otherwise the damage travels up the strand.</p>
 
 <h2>Month one: basics</h2>
 <p>Start with a cleanser, a moisturiser and sunscreen. That is the whole routine. If you already use these, keep them. The goal is consistency, not a shelf full of products.</p>
+<p>For hair, trials and everything else on the calendar, use my <a href="/blogs/bridal-beauty-checklist-before-wedding">bridal beauty checklist</a> alongside this plan.</p>
 <p>Book a facial suited to your skin type. If you have acne or pigmentation, see a dermatologist and get a plan. Do not start strong actives and a new facial in the same week.</p>
 <p>Drink water, eat vegetables, sleep seven to eight hours. It sounds ordinary because it works.</p>
 
@@ -786,6 +805,7 @@ A: New products, strong actives, waxing, threading, and facials later than one w
 <h2 class="blog-cta">Book Your Bridal Skin Assessment</h2>
 <p class="blog-cta-text">Bring your skin concerns and your wedding date. We will build a plan you can actually follow for three months.</p>`,
     image: "/images/blog/blog-11/bridal-skincare-routine-3-month-plan-chennai.jpg",
+    imageLabel: "freepik",
     category: "Bridal",
     tags: ["bridal skincare", "bridal skincare routine", "3 months plan", "bridal glow", "bridal facial", "bridal skincare Chennai", "bridal facial Chennai", "bridal glow plan", "bridal skin preparation", "pre wedding skincare", "bridal beauty routine", "bridal skin care Maduravoyal", "bridal facials Chennai", "best bridal facial Chennai", "bridal glow facial", "gold facial bridal", "bridal skincare timeline", "wedding skin prep", "bridal skin care plan", "bridal facial packages Chennai", "bridal skin consultation", "bridal brightening facial", "bridal hydrating facial", "anti aging bridal facial", "bridal makeup preparation Chennai", "skincare before wedding", "bridal face glow tips", "bridal skincare for Chennai weather", "pre wedding facial Chennai"],
     keywords: ["bridal makeup", "bridal skincare routine 3 months plan Chennai", "bridal facial Chennai", "bridal glow plan Maduravoyal", "bridal skincare timeline Chennai", "pre wedding skincare Chennai", "bridal facial packages Chennai", "best bridal facial Chennai", "bridal glow facial Chennai", "bridal skin preparation Chennai", "bridal skincare for Chennai weather", "gold facial for brides Chennai", "bridal brightening facial Chennai", "3 month bridal skincare plan", "bridal skin consultation Chennai", "wedding skin prep Chennai", "bridal beauty routine Chennai", "bridal skin care Maduravoyal", "bridal facial near me Chennai", "pre wedding facial Chennai", "bridal skincare tips Chennai", "bridal glow tips before wedding", "bridal facial cost Chennai", "bridal skincare package Chennai", "bridal facial for oily skin Chennai", "bridal facial for dry skin Chennai", "bridal skincare routine step by step", "Anaplak bridal facial", "bridal salon Maduravoyal", "bridal skincare expert Chennai"],
@@ -793,7 +813,7 @@ A: New products, strong actives, waxing, threading, and facials later than one w
     authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-05-14",
-    readTime: "10 min read",
+    readTime: "3 min read",
     featured: false,
     ctaText: "Book Bridal Skincare",
     whatsappMessage: "Hi, I just read your blog about bridal skincare routine 3 months plan and I'm interested. Can I book a consultation?"
@@ -863,6 +883,7 @@ A: A classic hair spa at Anaplak is ₹3,000. Shea and 3TENX start at ₹4,000.<
 <h2 class="blog-cta">Book a Hair Spa</h2>
 <p class="blog-cta-text">Tell us how your hair feels and how often you wash it. We will choose the right spa and aftercare.</p>`,
     image: "/images/blog/blog-12/hair-spa-benefits-chennai.jpg",
+    imageLabel: "freepik",
     category: "Hair Care",
     tags: ["hair spa benefits", "hair spa treatment", "hair care", "dry hair", "frizzy hair", "hair fall", "dandruff care", "scalp health", "hair repair", "hair spa Chennai"],
     keywords: ["hair spa benefits explained", "hair spa treatment Chennai", "benefits of hair spa", "hair spa for dry hair", "hair spa for frizzy hair", "hair spa for hair fall", "hair spa for dandruff", "scalp treatment Chennai", "professional hair spa Chennai", "best hair spa Maduravoyal"],
@@ -870,7 +891,7 @@ A: A classic hair spa at Anaplak is ₹3,000. Shea and 3TENX start at ₹4,000.<
     authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-05-19",
-    readTime: "8 min read",
+    readTime: "4 min read",
     featured: false,
     ctaText: "Book Hair Spa",
     whatsappMessage: "Hi, I just read your blog about hair spa benefits and I'm interested. Can I book a hair spa treatment?"
@@ -993,29 +1014,9 @@ A: Humidity won't undo a perm, but it can make curls look fuller or frizzier on 
         heading: "What actually happens to your hair during a perm",
         sources: [
           {
-            label: "Essential of Hair Care Cosmetics",
-            note: "Alessandrini and Piraccini, Cosmetics (MDPI), 2016",
-            url: "https://www.mdpi.com/2079-9284/3/4/34",
-          },
-          {
             label: "Chemical bonds and hair behaviour: a review",
             note: "International Journal of Cosmetic Science, 2024",
             url: "https://onlinelibrary.wiley.com/doi/full/10.1111/ics.12967",
-          },
-          {
-            label: "Coloring and perming tips for healthier-looking hair",
-            note: "American Academy of Dermatology",
-            url: "https://www.aad.org/public/everyday-care/hair-scalp-care/hair/coloring-perming-tips",
-          },
-        ],
-      },
-      {
-        heading: "Picking a curl pattern: waves, spirals and root lift",
-        sources: [
-          {
-            label: "Types of Perms for Every Hair Type and Length",
-            note: "Hair.com by L'Oréal",
-            url: "https://www.hair.com/types-of-perms.html",
           },
         ],
       },
@@ -1031,6 +1032,7 @@ A: Humidity won't undo a perm, but it can make curls look fuller or frizzier on 
       },
     ],
     image: "/images/blog/blog-24/hair-perming-chennai-2026.webp?v=2",
+    imageLabel: "ai",
     category: "Hair Care",
     tags: ["hair perming", "hair perm Chennai", "curls Chennai", "partial perming", "full head perming", "perming aftercare", "hair treatment", "hair styling", "hair care", "salon Maduravoyal"],
     keywords: ["hair perming Chennai", "hair perming cost Chennai", "partial perming Chennai", "full head perming Chennai", "perming aftercare", "curls Chennai", "hair perm Maduravoyal", "perming near me"],
@@ -1039,7 +1041,7 @@ A: Humidity won't undo a perm, but it can make curls look fuller or frizzier on 
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-11-26",
     updatedAt: "2026-12-02",
-    readTime: "7 min read",
+    readTime: "8 min read",
     featured: false,
     ctaText: "Book a Perm Consultation",
     whatsappMessage: "Hi, I read your hair perming blog and I'd like to book a consultation at Anaplak."
@@ -1179,6 +1181,7 @@ A: It can help frizzy hair that's in reasonable condition. Weak, breaking or hea
       },
     ],
     image: "/images/blog/blog-23/partial-vs-full-keratin-chennai-2026.webp?v=2",
+    imageLabel: "ai",
     category: "Hair Care",
     tags: ["partial keratin", "full head keratin", "keratin treatment", "hair care", "keratin cost Chennai", "hair smoothening", "frizzy hair", "keratin Maduravoyal", "hair treatment Chennai"],
     keywords: ["partial vs full keratin", "partial keratin Chennai", "full head keratin Chennai", "keratin treatment cost Chennai", "keratin consultation Maduravoyal"],
@@ -1187,7 +1190,7 @@ A: It can help frizzy hair that's in reasonable condition. Weak, breaking or hea
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-11-20",
     updatedAt: "2026-12-02",
-    readTime: "6 min read",
+    readTime: "7 min read",
     featured: false,
     ctaText: "Book a Keratin Consultation",
     whatsappMessage: "Hi, I read your partial vs full keratin blog and I'd like a consultation at Anaplak."
@@ -1299,38 +1302,9 @@ A: Use the one I recommend for your system. Many smoothing systems suggest a sul
           },
         ],
       },
-      {
-        heading: "Sleeping in the first three nights",
-        sources: [
-          {
-            label: "Frequently asked questions",
-            note: "Beauty as Well",
-            url: "https://www.beautyaswell.com/en/frequently-asked-questions/",
-          },
-        ],
-      },
-      {
-        heading: "Sweat, workouts and Chennai rain",
-        sources: [
-          {
-            label: "Keratin Aftercare: The First 72 Hours",
-            note: "Keratin Research",
-            url: "https://www.keratinresearch.com/guides/keratin-aftercare-first-72-hours",
-          },
-        ],
-      },
-      {
-        heading: "When can I oil my hair or shampoo it again?",
-        sources: [
-          {
-            label: "Keratin Treatment FAQs and Help Center",
-            note: "Inova Professional",
-            url: "https://inovaprofessional.com/en-au/pages/faq",
-          },
-        ],
-      },
     ],
     image: "/images/blog/blog-22/keratin-aftercare-chennai-2026.webp?v=2",
+    imageLabel: "ai",
     category: "Hair Care",
     tags: ["keratin aftercare", "keratin wash", "sulphate free shampoo", "keratin care Chennai", "keratin treatment", "hair care", "frizzy hair", "salon aftercare"],
     keywords: ["keratin aftercare", "when to wash hair after keratin", "keratin shampoo", "keratin care Chennai", "keratin treatment Maduravoyal"],
@@ -1465,18 +1439,9 @@ A: Not always. It depends on your hair's condition, and it doesn't override a ke
           },
         ],
       },
-      {
-        heading: "Does keratin fade hair colour?",
-        sources: [
-          {
-            label: "Keratin Treatment FAQs and Help Center",
-            note: "Inova Professional",
-            url: "https://inovaprofessional.com/en-au/pages/faq",
-          },
-        ],
-      },
     ],
     image: "/images/blog/blog-21/keratin-coloured-hair-chennai-2026.webp?v=2",
+    imageLabel: "ai",
     category: "Hair Care",
     tags: ["keratin on coloured hair", "keratin after colour", "bleached hair keratin", "keratin treatment Chennai", "hair colour Chennai", "hair care", "keratin consultation", "hair treatment Maduravoyal"],
     keywords: ["keratin on coloured hair", "keratin after colouring", "keratin bleached hair", "keratin treatment Chennai", "keratin consultation Maduravoyal"],
@@ -1601,21 +1566,6 @@ A: They're different risks. A perm is a one-time chemical change; tongs add heat
 <p class="blog-cta-text">For an event, book tong styling and tell us when you need to be ready. For curls that last, book a perm consultation first.</p>`,
     sources: [
       {
-        heading: "Two very different ways to make a curl",
-        sources: [
-          {
-            label: "Essential of Hair Care Cosmetics",
-            note: "Alessandrini and Piraccini, Cosmetics (MDPI), 2016",
-            url: "https://www.mdpi.com/2079-9284/3/4/34",
-          },
-          {
-            label: "Perm-waved human hair: a thermorheologically complex shape memory composite",
-            note: "Materials, 2021",
-            url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8456181/",
-          },
-        ],
-      },
-      {
         heading: "How humidity affects tong curls",
         sources: [
           {
@@ -1637,6 +1587,7 @@ A: They're different risks. A perm is a one-time chemical change; tongs add heat
       },
     ],
     image: "/images/blog/blog-20/perm-vs-curling-tong-chennai-2026.webp?v=2",
+    imageLabel: "ai",
     category: "Hair Care",
     tags: ["perm vs curling tong", "hair perming", "curling tong", "hair styling Chennai", "curls Chennai", "salon styling", "perming cost Chennai", "hair care"],
     keywords: ["perm vs curling tong", "curling tong Chennai", "hair perming Chennai", "salon curls Chennai", "perming cost Maduravoyal"],
@@ -1645,7 +1596,7 @@ A: They're different risks. A perm is a one-time chemical change; tongs add heat
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-11-01",
     updatedAt: "2026-12-02",
-    readTime: "6 min read",
+    readTime: "7 min read",
     featured: false,
     ctaText: "Book Event Hair Styling",
     whatsappMessage: "Hi, I read your perm vs curling tong blog and I'd like to book event hair styling at Anaplak."
@@ -1713,6 +1664,7 @@ A: Tell the artist before the trial. We patch test products and avoid anything t
 <h2 class="blog-cta">Book Your Bridal Makeup Consultation</h2>
 <p class="blog-cta-text">Bring your outfit, references and questions. We will talk through the look, the timings and the budget before you commit.</p>`,
     image: "/images/blog/blog-13/choose-bridal-makeup-artist-chennai.jpg",
+    imageLabel: "freepik",
     category: "Bridal",
     tags: ["bridal makeup artist", "bridal makeup", "wedding makeup", "bridal makeup Chennai", "bridal makeup artist Chennai", "wedding makeup artist", "bridal makeup trial", "bridal makeup Maduravoyal", "best bridal makeup artist Chennai", "bridal makeup tips", "how to choose bridal makeup artist", "bridal makeup guide", "airbrush bridal makeup Chennai", "HD bridal makeup Chennai", "bridal makeup consultation", "bridal makeup portfolio", "bridal makeup packages Chennai", "bridal makeup cost Chennai", "bridal makeup review", "bridal makeup studio Chennai", "south Indian bridal makeup", "bridal makeup for Chennai weather", "bridal makeup trial Chennai", "professional bridal makeup Chennai"],
     keywords: ["bridal makeup", "how to choose perfect bridal makeup artist Chennai", "bridal makeup artist Chennai", "wedding makeup artist Maduravoyal", "best bridal makeup Chennai", "bridal makeup trial Chennai", "bridal makeup tips Chennai", "bridal makeup consultation Chennai", "bridal makeup packages Chennai", "bridal makeup cost Chennai", "bridal makeup guide Chennai", "airbrush bridal makeup Chennai", "HD bridal makeup Chennai", "bridal makeup studio Chennai", "professional bridal makeup artist Chennai", "bridal makeup portfolio Chennai", "bridal makeup for Chennai weather", "south Indian bridal makeup Chennai", "bridal makeup artist near me Chennai", "bridal makeup review Chennai", "bridal makeup trial session Chennai", "how to find bridal makeup artist", "bridal makeup tips for brides", "bridal makeup mistakes to avoid", "Anaplak bridal makeup", "bridal makeup salon Maduravoyal", "wedding day makeup Chennai"],
@@ -1720,7 +1672,7 @@ A: Tell the artist before the trial. We patch test products and avoid anything t
     authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-05-20",
-    readTime: "10 min read",
+    readTime: "3 min read",
     featured: false,
     ctaText: "Book Bridal Makeup Consultation",
     whatsappMessage: "Hi, I just read your blog about how to choose the perfect bridal makeup artist and I'm interested. Can I book a consultation?"
@@ -1779,6 +1731,7 @@ A: Usually every three to six months, depending on growth and frizz. Do not stac
 <h2 class="blog-cta">Book a Hair Consultation</h2>
 <p class="blog-cta-text">Bring your hair history. We will tell you which treatment suits your hair, and which one to avoid.</p>`,
     image: "/images/blog/blog-14/keratin-vs-smoothening-chennai.jpg",
+    imageLabel: "freepik",
     category: "Hair Care",
     tags: ["keratin vs smoothening", "keratin treatment", "hair smoothening", "keratin", "smoothening", "keratin treatment Chennai", "hair smoothening Chennai", "keratin vs smoothening comparison", "which is better keratin or smoothening", "keratin treatment benefits", "hair smoothening benefits", "keratin treatment for frizzy hair", "smoothening for straight hair", "keratin treatment cost Chennai", "hair smoothening cost Chennai", "best hair treatment Chennai", "hair treatment Maduravoyal", "frizzy hair solution Chennai", "straight hair treatment Chennai", "keratin smoothening difference", "hair treatment comparison Chennai", "Anaplak keratin treatment", "Anaplak hair smoothening"],
     keywords: ["keratin vs smoothening", "keratin vs smoothening Chennai", "keratin treatment Chennai", "hair smoothening Chennai", "keratin vs smoothening which is better", "keratin treatment for frizzy hair Chennai", "hair smoothening for straight hair Chennai", "best hair treatment for frizzy hair Chennai", "keratin treatment cost Chennai", "hair smoothening cost Chennai", "keratin treatment benefits", "hair smoothening benefits", "difference between keratin and smoothening", "keratin treatment duration", "hair smoothening duration", "keratin treatment process Chennai", "hair smoothening process Chennai", "keratin treatment aftercare", "hair smoothening aftercare", "hair treatment comparison Chennai", "hair salon Maduravoyal", "best hair treatment salon Chennai", "frizzy hair solution Chennai", "straight hair treatment Chennai", "Anaplak keratin treatment", "Anaplak hair smoothening"],
@@ -1786,7 +1739,7 @@ A: Usually every three to six months, depending on growth and frizz. Do not stac
     authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-05-21",
-    readTime: "9 min read",
+    readTime: "3 min read",
     featured: false,
     ctaText: "Book Hair Treatment",
     whatsappMessage: "Hi, I just read your blog about keratin vs smoothening and I'm interested. Can I book a consultation?"
@@ -1809,6 +1762,7 @@ A: Usually every three to six months, depending on growth and frizz. Do not stac
 
 <h2>When to book</h2>
 <p>Four to eight weeks before the wedding works for most brides. For dates between November and March, when Chennai books up fast, I ask for three to six months. Book the trial and the wedding date together. A trial without a confirmed date is just a nice afternoon.</p>
+<p>My <a href="/blogs/bridal-beauty-checklist-before-wedding">bridal beauty checklist</a> shows where the trial fits with your facials, hair colour and final trim.</p>
 <p>If you are still shortlisting artists, read <a href="/blogs/how-to-choose-perfect-bridal-makeup-artist">how to choose a bridal makeup artist</a> first.</p>
 
 <h2>What happens in the session</h2>
@@ -1870,7 +1824,8 @@ A: I usually do trials at the salon because I need proper lighting and my full k
 
 <h2 class="blog-cta">Book Your Bridal Makeup Trial</h2>
 <p class="blog-cta-text">Bring your outfit, jewellery and references to Anaplak Art and Glam in Maduravoyal. I will build a look you can trust in photos and in person, and you will know exactly what to expect on the wedding morning.</p>`,
-    image: "/images/blog/blog-15/bridal-makeup-trial-chennai-2026.webp",
+    image: "/images/blog/blog-15/bridal-makeup-trial-chennai-2026.webp?v=2",
+    imageLabel: "ai",
     category: "Bridal",
     tags: ["bridal makeup trial", "bridal makeup trial questions", "bridal makeup trial cost", "what to expect at a bridal makeup trial", "bridal trial checklist", "bridal makeup Chennai", "bridal makeup Maduravoyal", "bridal makeup artist Chennai", "wedding makeup trial", "bridal consultation", "bridal makeup package", "South Indian bride", "wedding makeup checklist"],
     keywords: ["bridal makeup trial", "bridal makeup trial Chennai", "bridal makeup trial cost", "what to expect at a bridal makeup trial", "bridal makeup trial questions to ask", "bridal makeup trial checklist", "bridal makeup trial near me", "bridal makeup artist Chennai", "bridal makeup Maduravoyal", "wedding makeup trial Chennai", "bridal consultation Chennai", "bridal trial outfit", "bridal trial tips", "bridal makeup package Chennai", "bridal makeup price Chennai", "HD bridal makeup trial", "airbrush bridal makeup trial", "bridal makeup booking", "wedding makeup appointment", "bridal makeup trial before booking", "Anaplak bridal trial", "Kalpana bridal makeup"],
@@ -1878,7 +1833,7 @@ A: I usually do trials at the salon because I need proper lighting and my full k
     authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-10-26",
-    readTime: "8 min read",
+    readTime: "5 min read",
     featured: false,
     ctaText: "Book Bridal Trial",
     whatsappMessage: "Hi, I just read your blog about bridal makeup trials and I'd like to book one. Can you share availability?"
@@ -1961,6 +1916,7 @@ A: It can even out tone, but deep marks usually need targeted concealing first. 
 <h2 class="blog-cta">Book Your Bridal Makeup Consultation</h2>
 <p class="blog-cta-text">Bring your outfit, references and questions. I will test the finish that suits your skin and your wedding timings, and explain how it will hold through a Chennai ceremony.</p>`,
     image: "/images/blog/blog-16/hd-vs-airbrush-bridal-makeup-chennai-2026.webp",
+    imageLabel: "freepik",
     category: "Bridal",
     tags: ["HD bridal makeup", "airbrush bridal makeup", "HD vs airbrush", "bridal makeup Chennai", "bridal makeup Maduravoyal", "bridal makeup artist Chennai", "wedding makeup", "long-lasting bridal makeup", "bridal makeup for humidity", "airbrush makeup Chennai", "HD makeup Chennai", "bridal makeup trial", "bridal makeup price Chennai", "South Indian bridal makeup"],
     keywords: ["HD vs airbrush bridal makeup", "airbrush vs HD bridal makeup", "which makeup is best for bridal HD or airbrush", "difference between airbrush and HD makeup", "HD bridal makeup Chennai", "airbrush bridal makeup Chennai", "bridal makeup Chennai", "bridal makeup Maduravoyal", "best bridal makeup for Chennai humidity", "long-lasting bridal makeup", "airbrush makeup cost Chennai", "HD makeup price Chennai", "bridal makeup artist Chennai", "bridal makeup trial Chennai", "wedding makeup Chennai", "bridal makeup for oily skin", "bridal makeup photography", "flash photography makeup", "bridal makeup finish", "glossy bridal makeup", "bridal makeup package Chennai"],
@@ -1968,7 +1924,7 @@ A: It can even out tone, but deep marks usually need targeted concealing first. 
     authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-10-27",
-    readTime: "8 min read",
+    readTime: "4 min read",
     featured: false,
     ctaText: "Book Bridal Consultation",
     whatsappMessage: "Hi, I just read your blog comparing HD and airbrush bridal makeup. Which one would you recommend for my wedding?"
@@ -2037,6 +1993,7 @@ A: Yes. Press, do not rub, then touch up with a little powder. Keep blotting pap
 <h2 class="blog-cta">Book Your Bridal Makeup Consultation</h2>
 <p class="blog-cta-text">Bring your skin concerns and your wedding timings. I will plan the prep, the base and the touch-up kit so your makeup looks fresh from the first photo to the last.</p>`,
     image: "/images/blog/blog-17/bridal-makeup-oily-skin-chennai-2026.webp",
+    imageLabel: "freepik",
     category: "Bridal",
     tags: ["bridal makeup for oily skin", "oily skin bridal makeup", "wedding makeup oily skin", "bridal makeup Chennai humidity", "long-lasting bridal makeup", "bridal makeup Chennai", "bridal makeup Maduravoyal", "bridal makeup trial", "bridal skincare", "foundation for oily skin", "matte bridal makeup", "bridal makeup tips"],
     keywords: ["bridal makeup for oily skin", "wedding makeup for oily skin", "best bridal makeup for oily skin", "bridal foundation for oily skin", "bridal makeup for oily skin Chennai", "bridal makeup Chennai humidity", "long-lasting bridal makeup Chennai", "bridal makeup Maduravoyal", "matte bridal makeup", "oil-free foundation bridal", "bridal makeup touch-up kit", "bridal skincare routine", "facial before wedding", "bridal makeup trial Chennai", "bridal makeup artist Chennai", "bridal makeup for oily dusky skin", "wedding makeup tips Chennai", "bridal makeup products"],
@@ -2044,7 +2001,7 @@ A: Yes. Press, do not rub, then touch up with a little powder. Keep blotting pap
     authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-10-28",
-    readTime: "8 min read",
+    readTime: "4 min read",
     featured: false,
     ctaText: "Book Bridal Consultation",
     whatsappMessage: "Hi, I have oily skin and I'm getting married in Chennai. Can we plan a bridal trial and a humidity-proof base?"
@@ -2112,6 +2069,7 @@ A: Often yes. I go deeper on the eyes and lips because reception lighting is war
 <h2 class="blog-cta">Book Your Bridal Makeup Consultation</h2>
 <p class="blog-cta-text">Bring your outfit, jewellery and reference photos. I will match the base to your skin tone, choose shades that show up in photos, and test everything before the wedding day.</p>`,
     image: "/images/blog/blog-18/bridal-makeup-dusky-skin-chennai-2026.webp",
+    imageLabel: "freepik",
     category: "Bridal",
     tags: ["bridal makeup for dusky skin", "dusky skin bridal makeup", "bridal makeup for brown skin", "wheatish skin bridal makeup", "Indian bridal makeup", "bridal makeup Chennai", "bridal makeup Maduravoyal", "foundation matching", "bridal makeup for dark skin", "South Indian bridal makeup", "bridal makeup tips"],
     keywords: ["bridal makeup for dusky skin", "bridal makeup for dusky skin tone", "bridal makeup for dark skin Indian", "bridal makeup for brown skin", "bridal makeup for wheatish skin tone", "wedding makeup for dusky skin", "bridal makeup for dark skin tone", "bridal makeup Chennai", "bridal makeup Maduravoyal", "foundation for dusky skin", "best lipstick for dusky skin", "blush for dusky skin", "bridal makeup undertone", "bridal makeup photography", "South Indian bridal makeup for dusky skin", "bridal makeup artist Chennai", "bridal makeup trial Chennai"],
@@ -2119,7 +2077,7 @@ A: Often yes. I go deeper on the eyes and lips because reception lighting is war
     authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-10-29",
-    readTime: "8 min read",
+    readTime: "4 min read",
     featured: false,
     ctaText: "Book Bridal Consultation",
     whatsappMessage: "Hi, I have dusky skin and I'd like bridal makeup that matches my tone. Can I book a trial?"
@@ -2185,7 +2143,8 @@ A: You can, but most brides change the hairstyle and deepen the eyes or lips. Ke
 
 <h2 class="blog-cta">Book Your South Indian Bridal Look</h2>
 <p class="blog-cta-text">Bring your saree, jewellery and references to Anaplak Art and Glam in Maduravoyal. I will plan the makeup, hair, draping and timings so the morning stays calm and the look holds through every ceremony.</p>`,
-    image: "/images/blog/blog-19/south-indian-bridal-makeup-chennai-2026.webp",
+    image: "/images/blog/blog-19/south-indian-bridal-makeup-chennai-2026.webp?v=2",
+    imageLabel: "ai",
     category: "Bridal",
     tags: ["South Indian bridal makeup", "South Indian bride", "Kanjeevaram bridal look", "temple jewellery bridal", "jadai hairstyle", "saree draping", "bridal makeup Chennai", "bridal makeup Maduravoyal", "muhurtham makeup", "South Indian wedding makeup", "bridal hairstyle", "bridal makeup trial"],
     keywords: ["South Indian bridal makeup", "South Indian bridal makeup look", "South Indian bride makeup Chennai", "South Indian bridal makeup for dusky skin", "South Indian bridal makeup artist near me", "South Indian bridal makeup and hairstyle", "Kanjeevaram bridal look", "temple jewellery bridal makeup", "jadai hairstyle bridal", "saree draping Chennai", "bridal saree pre-pleating", "muhurtham bridal makeup", "South Indian wedding makeup Chennai", "bridal makeup Chennai", "bridal makeup Maduravoyal", "bridal hairstyle Chennai", "bridal makeup trial Chennai", "traditional bridal makeup", "bridal makeup artist Chennai"],
@@ -2193,12 +2152,685 @@ A: You can, but most brides change the hairstyle and deepen the eyes or lips. Ke
     authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
     authorRole: "Chief Stylist & Founder",
     createdAt: "2026-10-30",
-    readTime: "9 min read",
+    readTime: "4 min read",
     featured: false,
     ctaText: "Book South Indian Bridal Look",
     whatsappMessage: "Hi, I'm planning a South Indian bridal look and would like to book a trial. Can you share availability?"
+  },
+  {
+    id: "cleanup-vs-facial",
+    title: "Cleanup vs Facial: What's the Difference and Which Do You Need?",
+    description: "Cleanup vs facial: compare the steps, time and price, then see which one suits your skin. Cleanups are ₹2,000 at our salon in Maduravoyal, Chennai.",
+    tldr: [
+      "A cleanup is a shorter, basic service that cleans the skin and clears light congestion.",
+      "A facial takes longer and usually adds a massage, a mask and care chosen for your skin.",
+      "Plan about 30 to 45 minutes for a cleanup and 60 to 90 minutes for a facial.",
+      "A Classic Cleanup is ₹2,000 on our menu, and facials start at ₹3,000.",
+    ],
+    image: "/images/blog/blog-25/cleanup-vs-facial-chennai-2026.webp",
+    imageLabel: "ai",
+    content: `<p><strong>Cleanup vs facial</strong> comes down to depth. A cleanup is a shorter service that cleans the skin, lifts dead cells and clears light congestion. A facial takes longer and usually adds a massage, a mask and products chosen for your skin. If your skin only needs a reset, I'd start with the cleanup.</p>
+<p>I like this question because the honest answer can save you money. The longer service isn't automatically the better one. It depends on what your skin needs this month, and on how much time you have.</p>
+
+<h2>Cleanup vs facial at a glance</h2>
+<table>
+<thead><tr><th>Compare</th><th>Cleanup</th><th>Facial</th></tr></thead>
+<tbody>
+<tr><td>Main purpose</td><td>Basic cleaning and upkeep</td><td>Deeper care for a specific concern</td></tr>
+<tr><td>Usual steps</td><td>Cleanse, scrub, steam, light extraction, moisturise</td><td>Cleanse, exfoliate, massage, mask, moisturise</td></tr>
+<tr><td>Typical time</td><td>About 30 to 45 minutes</td><td>About 60 to 90 minutes</td></tr>
+<tr><td>Massage and mask</td><td>Usually not included</td><td>Usually included</td></tr>
+<tr><td>How often</td><td>Every 2 to 3 weeks if your skin needs it</td><td>Every 4 to 6 weeks</td></tr>
+<tr><td>Price on our menu</td><td>₹2,000</td><td>₹3,000 to ₹7,000</td></tr>
+</tbody>
+</table>
+<p>Times and steps vary from salon to salon, so treat these as typical ranges. We'll tell you what your appointment includes before we begin.</p>
+
+<h2>What happens in a face cleanup?</h2>
+<p>A cleanup covers the basics and does them well. Your skin is cleansed, gently scrubbed and often steamed. Light extraction clears some of the blackheads that sit around the nose and chin. A moisturiser finishes it off.</p>
+<p>It suits skin that feels oily, rough or a little clogged. It also works well if you're new to salon skincare and want to see how your skin responds. A Classic Cleanup is ₹2,000 on our menu.</p>
+
+<h2>What does a facial add?</h2>
+<p>Time, mostly, and what we do with it. A standard facial usually includes cleansing, exfoliation, a mask and a moisturiser. It also includes a light massage of the face and neck. Steam and extraction may be part of it too.</p>
+<p>The mask is where a facial becomes personal. Dry skin and oily skin shouldn't get the same one. That's why I'd rather talk about your skin first and choose the facial second.</p>
+<p>Our facials start at ₹3,000 for Skin Brightening and go up to ₹7,000 for the Casmara Facial. The names can be confusing on a menu, so please ask us what each one is for.</p>
+
+<figure class="blog-image">
+<img src="/images/blog/blog-25/facial-mask-application-chennai.webp" alt="Skin therapist applying a facial mask with a soft brush" width="1200" height="800" loading="lazy" decoding="async" />
+<figcaption>A mask chosen for your skin is what makes a facial personal.</figcaption>
+</figure>
+
+<h2>Which one should you book?</h2>
+<p><strong>Choose a cleanup if:</strong></p>
+<ul>
+<li>Your skin feels congested but otherwise comfortable.</li>
+<li>You have less than an hour.</li>
+<li>You want simple upkeep between facials.</li>
+</ul>
+<p><strong>Choose a facial if:</strong></p>
+<ul>
+<li>Your skin looks dull or feels dry and tight.</li>
+<li>You'd like the massage and the time to relax.</li>
+<li>You have a function coming up in a few weeks.</li>
+</ul>
+<p>Still unsure? I'd book the cleanup. You can always move up to a facial next time, once we've seen how your skin behaves.</p>
+
+<h2>When should you wait?</h2>
+<p>Please don't try either one for the first time a day before a big event. Some people get a few breakouts after a first facial, and these can take a week or two to settle. For a wedding or a function, keep your last facial one to two weeks ahead.</p>
+<p>Wait, too, if your skin is sunburnt, broken or stinging. If you have painful acne, eczema or rosacea, speak to a dermatologist first. A salon service can care for your skin, but it can't treat a medical condition.</p>
+<p>Tell us about any retinol, acids or acne medicines you use. They can make your skin more sensitive, and we'd want to know before we start.</p>
+
+<p><strong>Want our advice first?</strong> <a href="${businessInfo.phone.primaryHref}">Call us for a consultation: ${businessInfo.phone.primaryDisplay}</a> or <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">book your visit online</a>.</p>
+<p>You can also see our <a href="/services/facial-treatments-chennai">facial treatments</a>, read <a href="/blogs/skincare-routine-facial-treatments">what each facial does</a> or check the full <a href="/menu">salon menu</a>.</p>
+
+<h2>Frequently Asked Questions</h2>
+
+<p><strong>Q: Is a cleanup the same as a facial?</strong><br>
+A: No. A cleanup is shorter and covers basic cleansing, scrubbing and light extraction. A facial usually adds a massage, a mask and products chosen for your skin.</p>
+
+<p><strong>Q: Which is better, a cleanup or a facial?</strong><br>
+A: A cleanup is enough for regular upkeep and light congestion. A facial is the better choice for dull or dry skin, or when you want deeper care.</p>
+
+<p><strong>Q: Can I get a facial after a cleanup?</strong><br>
+A: You rarely need both on the same day, because a facial already includes cleansing and exfoliation. Alternate them on separate visits instead.</p>
+
+<p><strong>Q: How long does a face cleanup take?</strong><br>
+A: A cleanup usually takes about 30 to 45 minutes. A facial usually takes about 60 to 90 minutes.</p>
+
+<p><strong>Q: How often should I get a cleanup or a facial?</strong><br>
+A: A common guide is a cleanup every two to three weeks if your skin needs it. For a facial, every four to six weeks works well for most people.</p>
+
+<p><strong>Q: How much does a face cleanup cost at Anaplak?</strong><br>
+A: A Classic Cleanup is ₹2,000 on our menu. Facials range from ₹3,000 to ₹7,000.</p>
+
+<h2 class="blog-cta">Not sure what your skin needs?</h2>
+<p class="blog-cta-text">Call us and describe how your skin has been feeling. We'll help you choose between a cleanup and a facial. We'll also confirm the time and price before you visit our salon in Maduravoyal.</p>`,
+    sources: [
+      {
+        heading: "What does a facial add?",
+        sources: [
+          {
+            label: "What Is a Facial?",
+            note: "Cleveland Clinic",
+            url: "https://health.clevelandclinic.org/what-is-a-facial",
+          },
+        ],
+      },
+    ],
+    category: "Skincare",
+    tags: ["skincare", "facial", "face cleanup", "cleanup vs facial", "facial Chennai"],
+    keywords: ["cleanup vs facial", "difference between cleanup and facial", "face cleanup or facial which is better", "face cleanup price in Chennai", "facial after cleanup", "how often to do a face cleanup"],
+    author: "Kalpana",
+    authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
+    authorRole: "Chief Stylist & Founder",
+    createdAt: "2026-12-22",
+    readTime: "5 min read",
+    featured: false,
+    ctaText: "Call Us for a Consultation",
+    ctaCall: true,
+    whatsappMessage: "Hi, I read your cleanup vs facial blog and I'd like help choosing one at Anaplak."
+  },
+  {
+    id: "detan-vs-facial-vs-bleach",
+    title: "Detan vs Facial vs Bleach: Which One Actually Removes Tan?",
+    description: "Detan vs facial vs bleach: see what each one does to a tan, how long it takes and when to skip it. Face and neck detan is ₹1,300 at our Chennai salon.",
+    tldr: [
+      "Detan is the most direct choice for a recent tan because it works on the skin's surface.",
+      "A facial is better for dull or dry skin, and any effect on a tan is mild.",
+      "Bleach lightens facial hair. It can also irritate skin, and it isn't on our menu.",
+      "A tan starts to fade within a few weeks by itself, and sunscreen helps stop it from coming back.",
+    ],
+    image: "/images/blog/blog-26/detan-vs-facial-vs-bleach-chennai-2026.webp?v=2",
+    imageLabel: "ai",
+    content: `<p>In the <strong>detan vs facial vs bleach</strong> question, detan is the most direct choice for a recent tan. It lifts some of the darker, dead cells from the surface of your skin. A facial improves how your skin looks and feels overall. Bleach mainly lightens facial hair, and it needs the most caution.</p>
+<p>I want to be clear about one thing first. The aim is to fade a tan and bring back your own skin tone. No salon service should promise to make you fairer, and we don't.</p>
+
+<h2>Detan vs facial vs bleach at a glance</h2>
+<table>
+<thead><tr><th>Compare</th><th>Detan</th><th>Facial</th><th>Bleach</th></tr></thead>
+<tbody>
+<tr><td>What it does</td><td>Lifts tanned surface cells</td><td>Cleans, hydrates and refreshes</td><td>Lightens facial hair</td></tr>
+<tr><td>Effect on a tan</td><td>Most direct of the three</td><td>Mild</td><td>Temporary brightening at best</td></tr>
+<tr><td>Typical time</td><td>About 45 to 60 minutes</td><td>About 60 to 90 minutes</td><td>Up to 15 minutes on the skin</td></tr>
+<tr><td>Best for</td><td>Recent sun exposure</td><td>Dull, dry or tired skin</td><td>Making facial hair less visible</td></tr>
+<tr><td>Price on our menu</td><td>₹1,300 for face and neck</td><td>From ₹3,000</td><td>Not on our menu</td></tr>
+</tbody>
+</table>
+<p>These times are typical ranges. We'll confirm yours when you book.</p>
+
+<h2>How does detan work?</h2>
+<p>A tan sits in your skin cells. As your skin sheds those cells and makes new ones, the tan fades. Gentle exfoliation helps by lifting the pigmented dead cells on top, and that's the idea behind a detan.</p>
+<p>So yes, detan can help. You may see a difference after one session, but a deep tan usually needs more time. Anyone who promises to clear months of sun in one afternoon is promising too much.</p>
+<p>Detan also works beyond the face. If you ride a two-wheeler in Chennai, you know the line where the sleeve ends. On our menu, full arms are ₹700, feet are ₹400 and full legs are ₹1,100.</p>
+
+<h2>Can a facial remove a tan?</h2>
+<p>Only a little. A facial includes exfoliation, so your skin may look fresher afterwards. Its real strengths are hydration, massage and care for your skin type.</p>
+<p>If your main worry is a tan line, I'd book the detan. If your skin feels dry and tired as well, tell us. We'll look at your skin and suggest what to do first, so you don't pay for something you don't need.</p>
+
+<figure class="blog-image">
+<img src="/images/blog/blog-26/detan-pack-forearm-chennai.webp" alt="Therapist applying a detan pack to a client's forearm" width="1200" height="800" loading="lazy" decoding="async" />
+<figcaption>Detan works on arms, feet and legs as well as the face.</figcaption>
+</figure>
+
+<h2>Is detan the same as bleach?</h2>
+<p>No, although people often mix them up. Facial bleach usually relies on hydrogen peroxide, sometimes with ammonia. It lightens the fine hair on your face, which can make the skin look brighter for a while. The tan underneath may still be there.</p>
+<p>I'm cautious about it. Chennai dermatologists have listed irritation, redness and darkening in the sun among the side effects of over-the-counter lightening products. Bleach isn't on our menu. If you use bleach at home, do a patch test and never go past the time on the pack.</p>
+
+<h2>Can you combine a detan with a facial or bleach?</h2>
+<p>You can have both a detan and a facial, but I'd leave some space between them. One common guide is to wait two to three days after a detan before a facial, so your skin has time to settle. If you want both before a function, call us and we'll plan the dates.</p>
+<p>I wouldn't combine a detan with bleach. Doing both can be too much for your skin barrier. If you've bleached recently, tell us before we start.</p>
+
+<h2>When should you skip a detan?</h2>
+<p>Wait if your skin is sunburnt, peeling, cut or already stinging. Exfoliating sore skin can make it worse. Give it time to heal, then call us.</p>
+<p>Doing it more often won't help, either. Too much exfoliation can cause dark spots on deeper skin tones, which is the opposite of what you came for. If a detan ever burns, tell us at once and we'll remove it.</p>
+<p>See a dermatologist about dark patches that don't fade or that keep spreading. They may not be a tan at all.</p>
+
+<h2>How do you stop the tan from coming back?</h2>
+<p>Sunscreen. Choose a broad-spectrum one with SPF 30 or higher. When you're outdoors, reapply it every two hours and after sweating. In Chennai, I'd say that second part matters as much as the first.</p>
+<p>A cotton scarf, full sleeves and a cap do plenty of work too. I'd rather see you once for a detan and then help you protect your skin.</p>
+
+<p><strong>Want our advice first?</strong> <a href="${businessInfo.phone.primaryHref}">Call us for a consultation: ${businessInfo.phone.primaryDisplay}</a> or <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">book your visit online</a>.</p>
+<p>See our <a href="/services/facial-treatments-chennai">facial treatments</a>, compare a <a href="/blogs/cleanup-vs-facial">cleanup and a facial</a> or find every detan price on the <a href="/menu#facials">salon menu</a>.</p>
+
+<h2>Frequently Asked Questions</h2>
+
+<p><strong>Q: Which is better for tan removal, detan or a facial?</strong><br>
+A: Detan is better for a tan because it targets the darker cells on the surface. A facial is better for dull or dry skin.</p>
+
+<p><strong>Q: Is detan a type of bleach?</strong><br>
+A: They're different services. A detan mainly exfoliates tanned surface cells, while facial bleach uses chemicals such as hydrogen peroxide to lighten hair. Detan products vary, so ask what's in yours.</p>
+
+<p><strong>Q: Does detan remove a tan in one session?</strong><br>
+A: One session may lighten it, but a deep tan often needs more time. A tan usually starts to fade within a few weeks, even without treatment.</p>
+
+<p><strong>Q: Can I get a facial after a detan?</strong><br>
+A: Yes, but it's sensible to wait two to three days. That gives your skin time to settle between the two.</p>
+
+<p><strong>Q: How long does a detan take?</strong><br>
+A: A face detan session usually takes about 45 to 60 minutes. Adding your arms, legs or back can change the total time.</p>
+
+<p><strong>Q: Does detan make your skin fairer?</strong><br>
+A: No. It can help fade a tan so that your natural skin tone shows again. It doesn't change your natural colour.</p>
+
+<p><strong>Q: How much does a detan cost at Anaplak?</strong><br>
+A: Face and neck detan is ₹1,300. Other areas start at ₹400, and the full list is on our menu.</p>
+
+<h2 class="blog-cta">Have a tan you'd like to fade?</h2>
+<p class="blog-cta-text">Call us and tell us where the tan is and how your skin usually reacts. We'll help you choose between a detan and a facial. We'll also confirm the time and price before you visit us in Maduravoyal.</p>`,
+    sources: [
+      {
+        heading: "Detan vs facial vs bleach at a glance",
+        sources: [
+          {
+            label: "Detan Facial FAQs",
+            note: "Kosmoderma",
+            url: "https://www.kosmoderma.com/?p=32058",
+          },
+          {
+            label: "Face Bleach: Correct Method and Precautions",
+            note: "VLCC",
+            url: "https://www.vlccproducts.com/content/cms/face-bleach-correct-method-and-precautions",
+          },
+        ],
+      },
+      {
+        heading: "How does detan work?",
+        sources: [
+          {
+            label: "How to Remove a Tan",
+            note: "Medical News Today",
+            url: "https://www.medicalnewstoday.com/articles/326261",
+          },
+        ],
+      },
+      {
+        heading: "Is detan the same as bleach?",
+        anchor: "Chennai dermatologists have listed",
+        sources: [
+          {
+            label: "Skin Lightening Practices in India",
+            note: "CosmoDerma",
+            url: "https://cosmoderma.org/skin-lightening-practices-in-india/",
+          },
+        ],
+      },
+      {
+        heading: "Can you combine a detan with a facial or bleach?",
+        sources: [
+          {
+            label: "Detan vs Facial vs Cleanup",
+            note: "Foxtale",
+            url: "https://foxtale.in/blogs/brightening-skin/detan-vs-facial-vs-cleanup-know-the-difference",
+          },
+        ],
+      },
+      {
+        heading: "How do you stop the tan from coming back?",
+        sources: [
+          {
+            label: "How to Apply Sunscreen",
+            note: "American Academy of Dermatology",
+            url: "https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-apply-sunscreen",
+          },
+        ],
+      },
+    ],
+    category: "Skincare",
+    tags: ["skincare", "facial", "detan", "tan removal", "detan vs bleach", "detan Chennai"],
+    keywords: ["detan vs facial", "detan vs bleach", "is detan bleach", "detan or facial which is better", "tan removal in Chennai", "detan price in Chennai", "does detan really work"],
+    author: "Kalpana",
+    authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
+    authorRole: "Chief Stylist & Founder",
+    createdAt: "2026-12-23",
+    readTime: "6 min read",
+    featured: false,
+    ctaText: "Call Us for a Consultation",
+    ctaCall: true,
+    whatsappMessage: "Hi, I read your detan vs facial blog and I'd like advice on tan removal at Anaplak."
+  },
+  {
+    id: "layer-cut-vs-step-cut-vs-butterfly-cut",
+    title: "Layer Cut vs Step Cut vs Butterfly Cut: Which Suits Your Hair?",
+    description: "Layer cut vs step cut vs butterfly cut: how each one looks, who it suits and what to ask for. Women's haircuts start at ₹1,200 at our Chennai salon.",
+    tldr: [
+      "A layer cut blends softly and is the safest choice for straight or fine hair.",
+      "A step cut shows clear levels and works best on wavy, curly or thick hair.",
+      "A butterfly cut has short pieces around the face and keeps its length at the back.",
+      "Women's haircuts are ₹1,200 to ₹1,800 on our menu, depending on the stylist level.",
+    ],
+    image: "/images/blog/blog-27/layer-cut-vs-step-cut-vs-butterfly-cut-chennai-2026.webp",
+    imageLabel: "ai",
+    content: `<p>The <strong>layer cut vs step cut</strong> question is really about how much of the cut you want people to see. Layers blend into each other softly. Steps are meant to show. A butterfly cut keeps your length and adds shorter, face-framing pieces in front. Your hair texture should help you decide between them.</p>
+<p>Plenty of haircut regret starts with a word that meant one thing to the client and another to the stylist. So here's how I'd explain all three before anyone picks up the scissors.</p>
+
+<h2>Layer, step and butterfly cuts at a glance</h2>
+<table>
+<thead><tr><th>Compare</th><th>Layer cut</th><th>Step cut</th><th>Butterfly cut</th></tr></thead>
+<tbody>
+<tr><td>How it looks</td><td>Soft and blended</td><td>Clear, visible levels</td><td>Short in front, long at the back</td></tr>
+<tr><td>Works best on</td><td>Straight or fine hair</td><td>Wavy, curly or thick hair</td><td>Most textures, medium to long</td></tr>
+<tr><td>Take care if</td><td>You want a bold shape</td><td>Your hair is thin and straight</td><td>You never style your hair</td></tr>
+<tr><td>Styling effort</td><td>Low</td><td>Low to medium</td><td>Medium</td></tr>
+<tr><td>Keeping the shape</td><td>Every 6 to 8 weeks</td><td>Every 6 to 8 weeks</td><td>Every 6 to 8 weeks</td></tr>
+</tbody>
+</table>
+
+<h2>What is a layer cut?</h2>
+<p>In a layer cut, the lengths change gradually, so you can't easily see where one layer ends and the next begins. You get movement without an obvious shape.</p>
+<p>It's the one I'd suggest to anyone who feels nervous about a change. It suits straight and fine hair, and it grows out quietly. If your hair is thin, I'd keep the layers long and light. Too many short ones can leave the ends looking sparse.</p>
+
+<h2>What is a step cut?</h2>
+<p>A step cut leaves visible space between the levels. That's its charm. On wavy or curly hair, each level adds bounce and shape.</p>
+<p>On thin, straight hair, the same cut can look harsh because there's nothing to soften the edges. If you love the look but your hair is poker straight, I'd steer you towards softer layers instead.</p>
+<p>Curls spring up as they dry. Tell your stylist how you normally wear your hair, and ask them to allow for that shrinkage.</p>
+
+<h2>What is a butterfly cut?</h2>
+<p>A butterfly cut pairs short, wispy layers around the face with long layers through the rest of your hair. Pin up the length and the front can almost pass for a shorter cut. Let it down and you still have your long hair.</p>
+<p>It works on most textures, from fine to thick. The front pieces look their best with a quick blow-dry and a round brush. If you usually wash your hair, tie it and leave for work, please say so. I'd choose a layer cut for mornings like that.</p>
+
+<figure class="blog-image">
+<img src="/images/blog/blog-27/butterfly-cut-face-framing-layers-chennai.webp" alt="Woman with a butterfly cut showing short front layers and long lengths" width="1200" height="800" loading="lazy" decoding="async" />
+<figcaption>A butterfly cut keeps the length and adds short pieces in front.</figcaption>
+</figure>
+
+<h2>Step cut vs butterfly cut: what's the difference?</h2>
+<p>Both have a visible shape, but it sits in different places. A step cut shows its levels through the length of your hair. A butterfly cut keeps the shortest pieces around your face and lets the rest fall long.</p>
+<p>If your hair is thick or wavy and you like a defined shape, I'd go for the step cut. If you want movement near your face and don't mind styling the front, I'd pick the butterfly cut.</p>
+
+<h2>Which cut suits your face shape?</h2>
+<p>I treat face shape as a guide. It should never overrule what you like.</p>
+<ul>
+<li><strong>Round:</strong> Longer layers that begin below the chin help the face look longer.</li>
+<li><strong>Heart or diamond:</strong> Soft layers from around the chin balance a narrower jaw.</li>
+<li><strong>Long:</strong> Curtain bangs or shorter front pieces add width.</li>
+<li><strong>Oval:</strong> Most shapes work, so let your texture decide.</li>
+</ul>
+<p>Your hair's density, its natural parting and the way you tie it matter just as much. A cut that suits your face but fights your routine won't make you happy for long.</p>
+
+<h2>What should you tell your stylist?</h2>
+<p>Bring two or three photos of hair that looks like yours in texture and length. Then answer these questions before the cut begins:</p>
+<ol>
+<li>What's the shortest length you'd be comfortable with?</li>
+<li>How often do you tie your hair up?</li>
+<li>How many minutes will you spend styling it?</li>
+<li>Have you had any colour or smoothing done?</li>
+</ol>
+<p>Show the length with your fingers instead of saying "just a little". My "little" and yours may be two inches apart.</p>
+
+<h2>How long does it take, and what does it cost?</h2>
+<p>Plan for about an hour if you're having a wash and blow-dry with your haircut. Long or thick hair can take longer, and a cut without the extras is quicker. We'll confirm the time when you book.</p>
+<p>On our menu, a haircut is ₹1,200 with a Premier Stylist, ₹1,500 with a Top Stylist and ₹1,800 with the Salon Director. A hair trim is ₹1,000. Hair wash and blow-dry have their own prices on the menu, so tell us what you'd like to include.</p>
+
+<p><strong>Want our advice first?</strong> <a href="${businessInfo.phone.primaryHref}">Call us for a consultation: ${businessInfo.phone.primaryDisplay}</a> or <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">book your haircut online</a>.</p>
+<p>You can also see our <a href="/services/hair-styling-chennai/womens-haircut">women's haircut service</a>, browse <a href="/blogs/top-hair-styling-trends-women-2026">women's hair trends for 2026</a> or check the <a href="/menu#hair-styling">salon menu</a>.</p>
+
+<h2>Frequently Asked Questions</h2>
+
+<p><strong>Q: What is the difference between a layer cut and a step cut?</strong><br>
+A: A layer cut blends the lengths so that they flow into each other. A step cut leaves clear, visible levels in the hair.</p>
+
+<p><strong>Q: Is a layer cut or a butterfly cut better?</strong><br>
+A: Choose a layer cut for easy upkeep. Choose a butterfly cut if you want shorter pieces around your face and don't mind some styling.</p>
+
+<p><strong>Q: Does a layer cut suit thin hair?</strong><br>
+A: Yes, if the layers are long and light. Too many short layers can make the ends look thinner.</p>
+
+<p><strong>Q: Does a step cut suit straight hair?</strong><br>
+A: It can look harsh on thin, straight hair because the levels show clearly. Thick or wavy hair usually carries it better.</p>
+
+<p><strong>Q: Which haircut is best for a round face?</strong><br>
+A: Longer layers that start below the chin are a good place to begin. They add length without widening the face.</p>
+
+<p><strong>Q: How much does a women's haircut cost at Anaplak?</strong><br>
+A: It's ₹1,200, ₹1,500 or ₹1,800, depending on the stylist level. A hair trim is ₹1,000.</p>
+
+<h2 class="blog-cta">Can't decide between the three?</h2>
+<p class="blog-cta-text">Call us before you book. Tell us your hair length, your texture and how much time you spend on styling. We'll help you choose a cut and a stylist level. Then bring your photos to our salon in Maduravoyal.</p>`,
+    category: "Hair Styling",
+    tags: ["hair care", "hair styling", "layer cut", "step cut", "butterfly cut", "women's haircut Chennai"],
+    keywords: ["layer cut vs step cut", "layer cut vs butterfly cut", "step cut for wavy hair", "layer cut for thin hair", "layer cut for round face", "women's haircut price in Chennai"],
+    author: "Kalpana",
+    authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
+    authorRole: "Chief Stylist & Founder",
+    createdAt: "2026-12-24",
+    readTime: "6 min read",
+    featured: false,
+    ctaText: "Call Us for a Consultation",
+    ctaCall: true,
+    whatsappMessage: "Hi, I read your layer cut vs step cut blog and I'd like help choosing a haircut at Anaplak."
+  },
+  {
+    id: "hair-spa-for-hair-fall-and-dandruff",
+    title: "Can a Hair Spa Reduce Hair Fall or Dandruff? An Honest Answer",
+    description: "Can a hair spa reduce hair fall or dandruff? Learn what it helps, how to tell breakage from hair fall, and when to see a doctor before you book.",
+    tldr: [
+      "A hair spa won't stop hair fall that starts at the root.",
+      "It can make dry hair softer and easier to detangle, which may mean less breakage.",
+      "Dandruff needs scalp care, usually starting with an anti-dandruff shampoo.",
+      "Losing 50 to 100 hairs a day is normal. See a dermatologist about thinning or bald patches.",
+    ],
+    image: "/images/blog/blog-28/hair-spa-hair-fall-dandruff-chennai-2026.webp",
+    imageLabel: "ai",
+    content: `<p><strong>Can a hair spa reduce hair fall?</strong> It won't stop hair from falling at the root. It can soften dry, tangled hair so that less of it snaps when you comb. Dandruff is a scalp condition, so a regular hair spa won't clear that either. The right first step depends on what's really happening.</p>
+<p>I run a salon, so you might expect me to say yes and book you in. I'd rather you spend your money on the thing that helps.</p>
+
+<h2>Is it hair fall or breakage?</h2>
+<p>Collect a few strands from your comb and look at them in good light.</p>
+<table>
+<thead><tr><th>Compare</th><th>Hair fall (shedding)</th><th>Breakage</th></tr></thead>
+<tbody>
+<tr><td>Length</td><td>Usually a full-length strand</td><td>Usually shorter pieces</td></tr>
+<tr><td>The end</td><td>May have a tiny white bulb</td><td>Often frayed or uneven</td></tr>
+<tr><td>Where it starts</td><td>At the scalp</td><td>Anywhere along the strand</td></tr>
+<tr><td>Can a hair spa help?</td><td>No, find the cause first</td><td>It can help dry, rough hair</td></tr>
+</tbody>
+</table>
+<p>I'd treat this as a clue. It can't give you a diagnosis. New hair is short too, so a few short strands near your hairline may simply be growing in.</p>
+
+<h2>How much hair fall is normal?</h2>
+<p>It's normal to shed 50 to 100 hairs a day. You may notice more of them on wash day, which can look alarming if you haven't combed for a while.</p>
+<p>Shedding can also rise a few months after a high fever, childbirth, an operation, major weight loss or a very stressful time. Once the trigger has passed, hair often regains its fullness within six to nine months. A hair spa won't speed that up. Patience, and sometimes a doctor, will do more.</p>
+
+<h2>What can a hair spa really do?</h2>
+<p>I think of it as deep conditioning with time and care. It softens the hair, reduces tangles and makes it easier to manage. The massage is relaxing as well, and that's a perfectly good reason to book one.</p>
+<p>If your hair is dry, coloured or rough at the ends, that softness matters. Hair that detangles easily is less likely to snap in your comb. You may see less hair on the floor, although the root was never the problem.</p>
+<p>A Classic Hair Spa is ₹3,000 on our menu and takes about 30 to 45 minutes. The Shea and 3TENX options start at ₹4,000.</p>
+
+<figure class="blog-image">
+<img src="/images/blog/blog-28/hair-spa-cream-application-chennai.webp" alt="Stylist applying hair spa cream to damp dark hair" width="1200" height="800" loading="lazy" decoding="async" />
+<figcaption>A hair spa softens dry lengths, so hair is less likely to snap.</figcaption>
+</figure>
+
+<h2>Can a hair spa remove dandruff?</h2>
+<p>It may loosen some flakes for a short while, but it won't treat the cause. Dandruff is a mild form of a scalp condition called seborrhoeic dermatitis. A yeast that lives on the skin is thought to play a part. Poor hygiene doesn't cause it, so please don't feel embarrassed.</p>
+<p>Start with an anti-dandruff shampoo and use it for up to four weeks. Look for ketoconazole or salicylic acid on the label, and ask a pharmacist how to use it. Dandruff often comes back, so you may need to keep up some care even after it clears.</p>
+<p>We also have a separate dandruff treatment from ₹4,000, which usually takes 45 minutes to an hour. It's cosmetic care for a flaky scalp. It can't replace medical treatment, and I won't call it a permanent cure.</p>
+
+<h2>When should you see a doctor?</h2>
+<p>Skip the salon and see a dermatologist if you notice:</p>
+<ul>
+<li>Bald patches, a widening parting or a receding hairline.</li>
+<li>Heavy shedding that worries you or doesn't settle.</li>
+<li>A scalp that's red, swollen or very itchy.</li>
+<li>Dandruff that's still there after four weeks of the right shampoo.</li>
+<li>Flaky, itchy patches on your face or body.</li>
+</ul>
+<p>My advice is to go early. Hair loss is usually easier to manage when it's caught soon. If your scalp is sore or infected, we'd ask you to get it checked before we work on it.</p>
+
+<h2>What should you book?</h2>
+<ul>
+<li><strong>Dry, rough or tangled hair:</strong> a hair spa.</li>
+<li><strong>Light flaking on a calm scalp:</strong> the right shampoo first, then ask us about the dandruff treatment.</li>
+<li><strong>Hair coming out from the root:</strong> a dermatologist first.</li>
+</ul>
+
+<p><strong>Want our advice first?</strong> <a href="${businessInfo.phone.primaryHref}">Call us for a consultation: ${businessInfo.phone.primaryDisplay}</a> or <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">book your visit online</a>.</p>
+<p>See our <a href="/services/hair-spa-chennai">hair spa service</a>, read about <a href="/blogs/hair-spa-benefits-explained">hair spa benefits</a> or compare <a href="/blogs/best-hair-treatments-for-damaged-hair">treatments for damaged hair</a>.</p>
+
+<h2>Frequently Asked Questions</h2>
+
+<p><strong>Q: Can a hair spa stop hair fall?</strong><br>
+A: No. It can reduce breakage in dry hair, but it doesn't treat hair falling from the root. Ongoing hair fall needs a dermatologist.</p>
+
+<p><strong>Q: Can a hair spa cause hair fall?</strong><br>
+A: Washing and massage can release hairs that were already ready to shed. If you see heavy or lasting hair fall afterwards, have it checked.</p>
+
+<p><strong>Q: Is a hair spa good for dandruff?</strong><br>
+A: It may loosen flakes for a short time, but it won't treat dandruff. An anti-dandruff shampoo is the usual first step.</p>
+
+<p><strong>Q: Can dandruff be cured permanently?</strong><br>
+A: It often comes back, so most people manage it over time. The right shampoo can keep it under control.</p>
+
+<p><strong>Q: How long does a hair spa take?</strong><br>
+A: Our Classic Hair Spa takes about 30 to 45 minutes. A dandruff treatment usually takes 45 minutes to an hour.</p>
+
+<p><strong>Q: How much does a hair spa cost at Anaplak?</strong><br>
+A: A Classic Hair Spa is ₹3,000. Shea, 3TENX and dandruff treatments start at ₹4,000.</p>
+
+<h2 class="blog-cta">Not sure if it's hair fall or breakage?</h2>
+<p class="blog-cta-text">Call us and tell us what you've noticed, how long it's been going on and what you've used on your hair. If a hair spa suits you, we'll explain which one. If you need a doctor first, we'll say so.</p>`,
+    sources: [
+      {
+        heading: "How much hair fall is normal?",
+        anchor: "Shedding can also rise",
+        sources: [
+          {
+            label: "Do You Have Hair Loss or Hair Shedding?",
+            note: "American Academy of Dermatology",
+            url: "https://www.aad.org/public/diseases/hair-loss/insider/shedding",
+          },
+        ],
+      },
+      {
+        heading: "Can a hair spa remove dandruff?",
+        sources: [
+          {
+            label: "Seborrhoeic Dermatitis",
+            note: "DermNet",
+            url: "https://dermnetnz.org/topics/seborrhoeic-dermatitis",
+          },
+        ],
+      },
+      {
+        heading: "Can a hair spa remove dandruff?",
+        anchor: "Start with an anti-dandruff shampoo",
+        sources: [
+          {
+            label: "Dandruff",
+            note: "NHS",
+            url: "https://www.nhs.uk/conditions/dandruff/",
+          },
+        ],
+      },
+    ],
+    category: "Hair Care",
+    tags: ["hair care", "hair spa", "hair fall", "dandruff", "scalp care", "hair spa Chennai"],
+    keywords: ["can hair spa reduce hair fall", "hair spa for dandruff", "can hair spa remove dandruff", "hair breakage vs hair fall", "dandruff treatment in Chennai", "does hair spa cause hair fall"],
+    author: "Kalpana",
+    authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
+    authorRole: "Chief Stylist & Founder",
+    createdAt: "2026-12-25",
+    readTime: "5 min read",
+    featured: false,
+    ctaText: "Call Us for a Consultation",
+    ctaCall: true,
+    whatsappMessage: "Hi, I read your hair spa and hair fall blog and I'd like a consultation at Anaplak."
+  },
+  {
+    id: "root-touch-up-vs-global-colour",
+    title: "Root Touch-Up vs Global Colour: Which You Need and How Often",
+    description: "Root touch-up vs global hair colour: compare cover, time, price and how often to book. Root touch-ups start at ₹1,800 at our salon in Chennai.",
+    tldr: [
+      "Book a root touch-up when the lengths still look good and only the new growth shows.",
+      "Book global colour for a new shade, or when your lengths have faded unevenly.",
+      "Most people need their roots done every 4 to 6 weeks.",
+      "For women, a root touch-up is ₹2,000 and global colour is ₹4,500 on our menu.",
+    ],
+    image: "/images/blog/blog-29/root-touch-up-vs-global-colour-chennai-2026.webp",
+    imageLabel: "ai",
+    content: `<p><strong>Root touch-up vs global hair colour</strong> is a simple choice once you look at your lengths. If they still look good and only the regrowth bothers you, book a root touch-up. If you want a new shade, or the lengths have faded unevenly, book global colour. Most people need their roots done every 4 to 6 weeks.</p>
+<p>If a touch-up will do the job, that's what I'd choose. It costs less, takes less time and leaves your lengths alone.</p>
+
+<h2>Root touch-up vs global colour at a glance</h2>
+<table>
+<thead><tr><th>Compare</th><th>Root touch-up</th><th>Global colour</th></tr></thead>
+<tbody>
+<tr><td>What gets coloured</td><td>New growth near the scalp</td><td>All your hair, root to tip</td></tr>
+<tr><td>Best for</td><td>Greys or a visible regrowth line</td><td>A new shade or faded lengths</td></tr>
+<tr><td>Typical time</td><td>About 1 to 2 hours</td><td>About 1.5 to 3 hours</td></tr>
+<tr><td>How often</td><td>Every 4 to 6 weeks</td><td>Every 6 to 12 weeks, only if the lengths fade</td></tr>
+<tr><td>Women's price</td><td>₹2,000</td><td>₹4,500</td></tr>
+<tr><td>Men's price</td><td>₹1,800</td><td>₹3,500</td></tr>
+<tr><td>Ammonia-free, women</td><td>₹2,200</td><td>₹5,000</td></tr>
+<tr><td>Ammonia-free, men</td><td>₹2,000</td><td>₹4,000</td></tr>
+</tbody>
+</table>
+<p>Long or thick hair takes longer. We'll confirm the time and price with you before we start.</p>
+
+<h2>When is a root touch-up enough?</h2>
+<p>Stand in daylight and look at your hair from the ears down. Does the colour still look rich and even? Then your lengths are fine, and only the new growth needs attention.</p>
+<p>A root touch-up colours that new growth to match the rest. It's the usual booking for greys along the parting and temples. If your shade is close to your natural colour, the join is also easier to hide.</p>
+
+<h2>When should you choose global colour?</h2>
+<p>I'd suggest global colour in three cases:</p>
+<ul>
+<li>You're colouring your whole head for the first time.</li>
+<li>You want a different shade.</li>
+<li>Your lengths have faded so much that fresh roots would look like a separate colour.</li>
+</ul>
+<p>That last one catches people out. New colour at the root beside dull, coppery ends can look more obvious than the greys did. If you're not sure, send us a photo taken in daylight.</p>
+<p>Going much lighter is a different conversation. It may need lightening, and that depends on your hair's history and condition.</p>
+
+<figure class="blog-image">
+<img src="/images/blog/blog-29/root-touch-up-application-chennai.webp" alt="Gloved colourist brushing colour onto grey roots" width="1200" height="800" loading="lazy" decoding="async" />
+<figcaption>A root touch-up covers the new growth and leaves the lengths alone.</figcaption>
+</figure>
+
+<h2>How often should you touch up your roots?</h2>
+<p>Hair grows about half an inch a month, so the line usually starts to show after a few weeks. Every 4 to 6 weeks is a common guide. If you have only a few greys, you may be able to wait closer to 8.</p>
+<p>Dark hair with a lot of grey shows sooner, because the contrast is strong. A softer shade near your natural colour buys you more time. If you have a function coming up, I'd book your touch-up a week or two ahead. That leaves time to adjust anything.</p>
+
+<h2>Do you need global colour every time?</h2>
+<p>No, and I'd advise against it. Your lengths already hold colour. Putting them through the full process each time means extra chemical work on the oldest part of your hair.</p>
+<p>Do the roots regularly, and colour the lengths only when they need it. If they do fade, a global refresh every 6 to 12 weeks is a common range. If they've just lost some shine, ask us whether a colour refresh would be enough. That starts at ₹4,000 for women and ₹3,000 for men on our menu.</p>
+
+<h2>What should you tell us before colouring?</h2>
+<ul>
+<li>Any past reaction to hair dye, even a small one.</li>
+<li>Henna, home colour or bleach, and roughly when you used it.</li>
+<li>Perming, smoothing or any other chemical treatment.</li>
+<li>A sore, sunburnt or irritated scalp.</li>
+</ul>
+<p>The US Food and Drug Administration advises a patch test every time you colour. It also advises waiting at least 14 days after bleaching, relaxing or perming. Ask us about a patch test when you book, so there's time to do it before your appointment. If you've reacted to dye before, speak to a dermatologist first.</p>
+
+<p><strong>Want our advice first?</strong> <a href="${businessInfo.phone.primaryHref}">Call us for a consultation: ${businessInfo.phone.primaryDisplay}</a> or <a href="${businessInfo.bookingUrl}" target="_blank" rel="noopener noreferrer">book your colour visit online</a>.</p>
+<p>See our <a href="/services/hair-coloring-chennai/root-touch-up">root touch-up</a> and <a href="/services/hair-coloring-chennai/global-hair-colour">global hair colour</a> services, browse <a href="/blogs/hair-color-trends">hair colour trends for 2026</a> or check the <a href="/menu#hair-colour">salon menu</a>.</p>
+
+<h2>Frequently Asked Questions</h2>
+
+<p><strong>Q: What is the difference between a root touch-up and global colour?</strong><br>
+A: A root touch-up colours only the new growth near your scalp. Global colour covers all your hair from root to tip.</p>
+
+<p><strong>Q: How often should I get a root touch-up?</strong><br>
+A: Most people need one every 4 to 6 weeks. If you have only a few greys, you may be able to wait closer to 8.</p>
+
+<p><strong>Q: How often should I get global hair colour?</strong><br>
+A: Only when your lengths need it. If they fade, every 6 to 12 weeks is a common range. Keep up the roots in between.</p>
+
+<p><strong>Q: How long does a root touch-up take?</strong><br>
+A: Plan for about 1 to 2 hours. Global colour usually takes about 1.5 to 3 hours, depending on your hair's length and thickness.</p>
+
+<p><strong>Q: Is a root touch-up enough to cover grey hair?</strong><br>
+A: Yes, if the greys show only in the new growth. If they show through your lengths as well, ask us about global colour.</p>
+
+<p><strong>Q: Does a root touch-up cause more grey hair?</strong><br>
+A: Colour works on the hair you can see, while greying starts in the follicle under the skin. You notice more greys as the uncoloured roots grow in.</p>
+
+<p><strong>Q: How much does a root touch-up cost at Anaplak?</strong><br>
+A: It's ₹2,000 for women and ₹1,800 for men. The ammonia-free option is ₹2,200 for women and ₹2,000 for men.</p>
+
+<h2 class="blog-cta">Roots or full colour? Ask us first</h2>
+<p class="blog-cta-text">Call us and tell us when you last coloured your hair, what was used and what's bothering you now. We'll help you choose. We'll also confirm the time and price before you visit our salon in Maduravoyal.</p>`,
+    sources: [
+      {
+        heading: "Root touch-up vs global colour at a glance",
+        sources: [
+          {
+            label: "Salon Colour Guide",
+            note: "Ulta Beauty",
+            url: "https://www.ulta.com/beautyservices/hair-salon/hair-color-services",
+          },
+        ],
+      },
+      {
+        heading: "How often should you touch up your roots?",
+        sources: [
+          {
+            label: "Grey Root Touch-Up Guide",
+            note: "Wella Professionals",
+            url: "https://www.wella.com/professional/en-US/blog/hair-color/grey-root-touch-up-guide",
+          },
+        ],
+      },
+      {
+        heading: "Do you need global colour every time?",
+        sources: [
+          {
+            label: "Root Touch-Up vs Global Color",
+            note: "Spin Salon",
+            url: "https://spinsalon.in/?p=10429",
+          },
+        ],
+      },
+      {
+        heading: "What should you tell us before colouring?",
+        anchor: "The US Food and Drug Administration advises",
+        sources: [
+          {
+            label: "Hair Dyes",
+            note: "US Food and Drug Administration",
+            url: "https://www.fda.gov/cosmetics/cosmetic-products/hair-dyes",
+          },
+        ],
+      },
+    ],
+    category: "Hair Color",
+    tags: ["hair care", "hair styling", "hair colour", "root touch-up", "global hair colour", "grey coverage"],
+    keywords: ["root touch up vs global hair colour", "how often root touch up", "root touch up price in Chennai", "global hair colour price", "grey hair root touch up", "root touch up time"],
+    author: "Kalpana",
+    authorImage: "/images/team/kalpana-bridal-makeup-artist-chennai.jpg",
+    authorRole: "Chief Stylist & Founder",
+    createdAt: "2026-12-26",
+    readTime: "5 min read",
+    featured: false,
+    ctaText: "Call Us for a Consultation",
+    ctaCall: true,
+    whatsappMessage: "Hi, I read your root touch-up vs global colour blog and I'd like a colour consultation at Anaplak."
   }
 ]
+
+/** Posts that are live in this build (see data/blogSchedule.ts). */
+export const blogData: Blog[] = allBlogData.filter((blog) => isBlogReleased(blog.id))
 
 export function getBlogBySlug(slug: string): Blog | undefined {
   return blogData.find(blog => blog.id === slug)
@@ -2282,12 +2914,14 @@ const serviceBlogMap: Record<string, string[]> = {
     "hd-vs-airbrush-bridal-makeup",
   ],
   "hair-styling-chennai": [
+    "layer-cut-vs-step-cut-vs-butterfly-cut",
     "perm-vs-curling-tong",
     "top-hair-styling-trends-women-2026",
     "top-hair-styling-trends-men-2026",
     "monsoon-hair-care-tips",
   ],
   "hair-spa-chennai": [
+    "hair-spa-for-hair-fall-and-dandruff",
     "hair-spa-benefits-explained",
     "monsoon-hair-care-tips",
     "best-hair-treatments-for-damaged-hair",
@@ -2321,15 +2955,16 @@ const serviceBlogMap: Record<string, string[]> = {
     "hair-spa-benefits-explained",
   ],
   "hair-coloring-chennai": [
+    "root-touch-up-vs-global-colour",
     "keratin-on-coloured-hair",
     "hair-color-trends",
     "top-hair-styling-trends-women-2026",
   ],
-  "hair-coloring-chennai/global-hair-colour": ["hair-color-trends", "keratin-on-coloured-hair"],
-  "hair-coloring-chennai/root-touch-up": ["hair-color-trends", "keratin-on-coloured-hair"],
+  "hair-coloring-chennai/global-hair-colour": ["root-touch-up-vs-global-colour", "hair-color-trends", "keratin-on-coloured-hair"],
+  "hair-coloring-chennai/root-touch-up": ["root-touch-up-vs-global-colour", "hair-color-trends", "keratin-on-coloured-hair"],
   "hair-coloring-chennai/hair-highlights": ["hair-color-trends", "keratin-on-coloured-hair"],
   "hair-coloring-chennai/mens-hair-colour": ["top-hair-styling-trends-men-2026", "hair-color-trends"],
-  "hair-styling-chennai/womens-haircut": ["top-hair-styling-trends-women-2026", "monsoon-hair-care-tips"],
+  "hair-styling-chennai/womens-haircut": ["layer-cut-vs-step-cut-vs-butterfly-cut", "top-hair-styling-trends-women-2026", "monsoon-hair-care-tips"],
   "hair-styling-chennai/mens-haircut": ["top-hair-styling-trends-men-2026"],
   "hair-styling-chennai/blow-dry": ["perm-vs-curling-tong", "monsoon-hair-care-tips", "top-hair-styling-trends-women-2026"],
   "hair-extension-chennai": [
@@ -2337,6 +2972,8 @@ const serviceBlogMap: Record<string, string[]> = {
     "best-hair-treatments-for-damaged-hair",
   ],
   "facial-treatments-chennai": [
+    "cleanup-vs-facial",
+    "detan-vs-facial-vs-bleach",
     "skincare-routine-facial-treatments",
     "anti-aging-skincare-routine",
     "bridal-skincare-routine-3-months-plan",

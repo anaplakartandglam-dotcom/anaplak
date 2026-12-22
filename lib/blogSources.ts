@@ -24,27 +24,18 @@ function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 }
 
-function domainOf(url: string): string {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "")
-  } catch {
-    return ""
-  }
-}
-
 function renderContainer(sources: BlogSource[]): string {
   const items = sources
     .map((source) => {
-      const domain = source.url ? domainOf(source.url) : ""
-      const meta = [source.note, domain].filter(Boolean).map((v) => escapeHtml(v as string)).join(" · ")
-      const button = source.url
-        ? `<a class="blog-source-button" href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer" aria-label="Click here to open the source: ${escapeHtml(source.label)} (opens in a new tab)">Click here</a>`
-        : ""
-      return `<div class="blog-source-item"><p class="blog-source-text"><span class="blog-source-label">Source:</span> <span class="blog-source-title">${escapeHtml(source.label)}</span>${meta ? `<span class="blog-source-meta">${meta}</span>` : ""}</p>${button}</div>`
+      const label = escapeHtml(source.label)
+      const title = source.url
+        ? `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${label}</a>`
+        : label
+      return source.note ? `${title}, ${escapeHtml(source.note)}` : title
     })
-    .join("")
+    .join("; ")
 
-  return `<aside class="blog-source" aria-label="Source for the paragraph above">${items}</aside>`
+  return `<p class="blog-source"><em>${sources.length > 1 ? "Sources" : "Source"}: ${items}</em></p>`
 }
 
 export function injectSectionSources(html: string, groups?: BlogSectionSources[]): string {

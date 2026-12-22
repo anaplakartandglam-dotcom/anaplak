@@ -21,6 +21,9 @@ interface Props {
   params: Promise<{ slug: string }>
 }
 
+// Shared link preview for posts that have no photo yet.
+const DEFAULT_OG_IMAGE = "/images/og/anaplak-salon-chennai.jpg"
+
 const categoryServiceLinks: Record<string, string> = {
   Bridal: "/services/bridal-makeup-chennai",
   "Hair Care": "/services/hair-treatment-chennai",
@@ -55,7 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       authors: [blog.author],
       images: [
         {
-          url: blog.image,
+          url: blog.image ?? DEFAULT_OG_IMAGE,
           alt: blog.title,
         },
       ],
@@ -64,7 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title: `${blog.title}`,
       description: blog.description,
-      images: [blog.image],
+      images: [blog.image ?? DEFAULT_OG_IMAGE],
     },
   }
 }
@@ -94,6 +97,10 @@ export default async function BlogPage({ params }: Props) {
 
   const relatedBlogs = getRelatedBlogs(blog, 3)
 
+  const primaryCta = blog.ctaCall
+    ? { kind: "phone_click", href: businessInfo.phone.primaryHref }
+    : { kind: "booking_click", href: businessInfo.bookingUrl, target: "_blank", rel: "noopener noreferrer" }
+
   // Contextual internal links first, then the per-paragraph source boxes.
   const processedContent = injectSectionSources(
     linkifyHtml(
@@ -119,7 +126,7 @@ export default async function BlogPage({ params }: Props) {
       <article className="pt-20 pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <nav className="mb-8">
-            <ol className="flex items-center gap-2 text-sm text-gray-400">
+            <ol className="flex items-center mt-2 md:-mt-4 gap-2 text-sm text-gray-400">
               <li>
                 <Link href="/" className="hover:text-[#F8C8DC] transition">
                   Home
@@ -188,16 +195,29 @@ export default async function BlogPage({ params }: Props) {
 
           <AiSummaryBar url={`${businessInfo.url}/blogs/${blog.id}`} />
 
-          <div className="relative w-full h-[300px] md:h-[450px] mb-12 rounded-2xl overflow-hidden">
-            <Image
-              src={blog.image}
-              alt={blog.title}
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 800px, 1000px"
-              className="object-cover"
-              priority
-            />
-          </div>
+          {blog.image && (
+            <div className="relative w-full aspect-video mb-12 rounded-2xl overflow-hidden">
+              {/* 16:9 matches the header photos, so nothing (including the AI label) is cropped off */}
+              <Image
+                src={blog.image}
+                alt={blog.title}
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 800px, 1000px"
+                className="object-cover"
+                priority
+              />
+              {blog.imageLabel === "freepik" && (
+                <a
+                  href="https://www.freepik.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="absolute bottom-3 right-3 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white no-underline hover:bg-black/80"
+                >
+                  Image by Freepik
+                </a>
+              )}
+            </div>
+          )}
 
           {blog.tldr && blog.tldr.length > 0 && (
             <section className="mb-12 rounded-2xl border border-[#F8C8DC]/30 bg-[#1B1B1B] p-6 md:p-8">
@@ -238,10 +258,7 @@ export default async function BlogPage({ params }: Props) {
                   <p className="cta-text">{cta.text}</p>
                   <div className="cta-actions">
                     <TrackLink
-                      kind="booking_click"
-                      href={businessInfo.bookingUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      {...primaryCta}
                       className="cta-btn-primary"
                     >
                       {blog.ctaText || "Book Appointment"}
@@ -328,10 +345,7 @@ export default async function BlogPage({ params }: Props) {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <TrackLink
-              kind="booking_click"
-              href={businessInfo.bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...primaryCta}
               className="group inline-flex items-center gap-2 px-8 py-4 bg-[#F8C8DC] text-black font-semibold rounded-full hover:bg-white transition-all duration-300 hover:scale-105"
             >
               {blog.ctaText || "Book Appointment"}

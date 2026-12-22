@@ -173,7 +173,7 @@ export const servicePages: ServicePageData[] = [
         slug: "hair-spa-chennai",
         category: "Hair",
         title: "Hair Spa in Chennai, Maduravoyal",
-        description: "Hair spa in Chennai from ₹3,000 at Anaplak, Maduravoyal. Classic, Shea and 3TENX hair spas for dry, frizzy or chemically treated hair, in 30 to 45 minutes.",
+        description: "Hair spa in Chennai from ₹3,000 at Anaplak, Maduravoyal. Classic, Shea and 3TENX hair spas for dry, frizzy or chemically treated hair, in 30 to 60 minutes.",
         image: "/images/services/hair-treatment-chennai.jpg",
         details: "A hair spa is deep conditioning with a scalp massage. It is not a medical treatment and it will not repair hair that is breaking from the inside, but it makes dry, dull and frizzy hair softer and easier to manage. At Anaplak Art and Glam Salon in Maduravoyal, Chennai, every session starts with a look at your hair type and scalp, then a mask is chosen for your hair. The scalp is cleansed, the mask is applied, and the hair is steamed or wrapped to help absorption. A massage is part of the service, and it ends with a rinse and a blow-dry.",
         benefits: [

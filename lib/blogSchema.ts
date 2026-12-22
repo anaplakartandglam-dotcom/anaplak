@@ -24,7 +24,7 @@ export function extractFAQs(html: string): FAQ[] {
 export function generateBlogSchema(blog: {
     title: string
     description: string
-    image: string
+    image?: string
     author: string
     authorRole: string
     createdAt: string
@@ -41,7 +41,7 @@ export function generateBlogSchema(blog: {
         "@type": "Article",
         "headline": blog.title,
         "description": blog.description,
-        "image": `${siteUrl}${blog.image}`,
+        ...(blog.image ? { "image": `${siteUrl}${blog.image}` } : {}),
         "author": {
             "@type": "Person",
             "name": blog.author,

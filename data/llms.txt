@@ -1,6 +1,6 @@
 # Anaplak Art & Glam Salon
 
-> Anaplak Art & Glam Salon is a premium beauty, hair and bridal salon in Maduravoyal (MMDA Colony), Chennai, Tamil Nadu, India. Founded in 2020 by Kalpana (Chief Stylist & Bridal Makeup Artist), it offers 13 service lines — bridal and event makeup, hair styling, keratin & smoothing treatments, hair colouring, hair extensions, facials, anti-aging skin treatments, manicure & pedicure, nail art & extensions, and threading & waxing — with a transparent price list on the /menu page. Open daily 10:00 AM–9:00 PM. Book via website, WhatsApp, phone or walk-in.
+> Anaplak Art & Glam Salon is a premium beauty, hair and bridal salon in Maduravoyal (MMDA Colony), Chennai, Tamil Nadu, India. Founded in 2020 by Kalpana (Chief Stylist & Bridal Makeup Artist), it offers bridal and event makeup, hair styling, keratin & smoothing treatments, hair spa, hair colouring, hair extensions, facials, anti-aging skin treatments, manicure & pedicure, nail art & extensions, and threading & waxing — with a transparent price list on the /menu page. Open daily 10:00 AM–9:00 PM. Book via website, WhatsApp, phone or walk-in.
 
 ## BUSINESS INFO
 
@@ -10,10 +10,10 @@
 - **Founded:** 2020
 - **Taglines:** "Always Be Anaplak" · "Where beauty meets confidence" · "Transform Your Look with Expert Care"
 - **Brand colours:** Primary green (#53675C), secondary pink (#F8C8DC), accent beige (#F2D2BD), black background (#0E0E0E)
-- **Tech stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS, hosted on Vercel
+- **Tech stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS
 - **Structured data:** BeautySalon, Organization, WebSite, BreadcrumbList, Service, FAQPage, Article, ItemList
 - **Tag Manager:** GTM-5N7G5WN4
-- **Services:** 14 service pages across Bridal, Makeup, Hair, Skin and Salon categories
+- **Services:** 24 service pages across Bridal, Makeup, Hair, Skin and Salon categories
 
 ## FOUNDER
 
@@ -34,7 +34,7 @@
 - **Booking:** Welns.io — https://www.welns.io/product/booking/WFRCHN984305/Anaplak
 - **Hours:** Mon–Sun, 10:00 AM – 9:00 PM (7 days a week)
 - **Location page:** https://anaplakartandglamsalon.com/salon-in-maduravoyal
-- **Service areas:** Maduravoyal, MMDA Colony, Porur, Koyambedu, Virugambakkam, Vadapalani, Ashok Nagar, West Chennai, Anna Nagar, and wider Chennai
+- **Getting here from nearby areas:** The salon is in MMDA Colony, Maduravoyal. Approximate road distances: Arumbakkam 2 km, Koyambedu 2 km, Virugambakkam 3 km, Mogappair 3 km, Anna Nagar 4 km, Ambattur 7 km. Clients also travel from Nerkundram, Vanagaram, Alapakkam, Valasaravakkam and Porur. These are neighbourhoods near the salon, not separate branches.
 
 ## SOCIAL MEDIA
 
@@ -44,7 +44,7 @@
 
 ## GOOGLE REVIEWS
 
-- On-site display: rated 4.8/5 by 1000+ customers (as displayed on the site; live counts come from Google Business Profile)
+- Rated 4.8/5 from 154 Google reviews (last recorded count; the live figure is on the Google Business Profile)
 - Reviews are loaded through the /api/reviews endpoint (Google Places API) with a labelled static fallback
 - Common themes: professional bridal makeup & saree draping, clean classy ambience, friendly staff, attention to detail
 
@@ -63,7 +63,7 @@ Prices below are from the salon's public price list (/menu) and are a guide; the
 - **Keratin & Smoothing (Hair Treatment)** (/services/hair-treatment-chennai) — keratin partial ₹3,500+, keratin full ₹7,000+, perming partial ₹3,500+, perming ₹7,000+, hair botox ₹8,000, botoplex ₹8,000, nano plastia ₹9,000 (customised); hair spa from ₹3,000; dandruff treatment from ₹4,000; results last ~3–6 months
 - **Keratin Treatment** (/services/hair-treatment-chennai/keratin-treatment) — partial ₹3,500+, full head ₹7,000+, about 2–4 hours; results around 3–6 months with sulfate-free care; first wash usually after about 72 hours (depends on formula); keep hair loose and dry until then
 - **Hair Perming** (/services/hair-treatment-chennai/hair-perming) — partial ₹3,500+, full head ₹7,000+, about 2–3 hours; curls last around 3–6 months; not suitable if you have had any hair treatment
-- **Hair Spa** (/services/hair-spa-chennai) — Classic Hair Spa ₹3,000 (about 30–45 min); Shea and 3TENX hair spa ₹4,000+; dandruff treatment ₹4,000+; &Done bond strengthening ₹5,000+
+- **Hair Spa** (/services/hair-spa-chennai) — Classic Hair Spa ₹3,000 (about 30–45 min); Shea and 3TENX hair spa ₹4,000+ (about 45–60 min); dandruff treatment ₹4,000+; &Done bond strengthening ₹5,000+
 - **Hair Botox Treatment** (/services/hair-botox-treatment-chennai) — from ₹8,000, 2–3 hours; deep-conditioning repair for dry, damaged and over-processed hair; does not straighten; results last 4–6 weeks
 - **Hair Colouring** (/services/hair-coloring-chennai) — root touch-up ₹1,800 (men)/₹2,000 (women); global colour ₹3,500/₹4,500; partial highlights ₹3,000+/₹4,500+; full highlights ₹5,000+/₹6,000+; fashion colour ₹5,000+/₹7,000+; creative colour ₹5,000+/₹7,000+; ammonia-free options available at a premium
 - **Global Hair Colour** (/services/hair-coloring-chennai/global-hair-colour) — women ₹4,500, men ₹3,500; ammonia-free ₹5,000 / ₹4,000
@@ -103,7 +103,7 @@ Anaplak Academy runs hands-on beauty courses at the Maduravoyal salon. Kalpana i
 
 ## BLOGS
 
-24 guides authored for the salon; see full list at /blogs:
+{{GUIDE_COUNT}} guides authored for the salon; see full list at /blogs:
 - [Bridal Makeup Trends 2026: 7 Looks for Chennai Brides](https://anaplakartandglamsalon.com/blogs/bridal-makeup-trends-2026)
 - [Keratin Treatment: What to Know Before You Book](https://anaplakartandglamsalon.com/blogs/keratin-treatment-guide)
 - [Facials Explained: What Each Treatment Really Does](https://anaplakartandglamsalon.com/blogs/skincare-routine-facial-treatments)
@@ -128,6 +128,11 @@ Anaplak Academy runs hands-on beauty courses at the Maduravoyal salon. Kalpana i
 - [Keratin Aftercare: What to Do (and Avoid) in the First 72 Hours](https://anaplakartandglamsalon.com/blogs/keratin-aftercare-first-72-hours)
 - [Partial vs Full Keratin: Cost, Coverage and How It Grows Out](https://anaplakartandglamsalon.com/blogs/partial-vs-full-keratin)
 - [Hair Perming in Chennai: Cost, Curl Types and Who Should Wait](https://anaplakartandglamsalon.com/blogs/hair-perming-chennai-guide)
+- [Cleanup vs Facial: What's the Difference and Which Do You Need?](https://anaplakartandglamsalon.com/blogs/cleanup-vs-facial)
+- [Detan vs Facial vs Bleach: Which One Actually Removes Tan?](https://anaplakartandglamsalon.com/blogs/detan-vs-facial-vs-bleach)
+- [Layer Cut vs Step Cut vs Butterfly Cut: Which Suits Your Hair?](https://anaplakartandglamsalon.com/blogs/layer-cut-vs-step-cut-vs-butterfly-cut)
+- [Can a Hair Spa Reduce Hair Fall or Dandruff? An Honest Answer](https://anaplakartandglamsalon.com/blogs/hair-spa-for-hair-fall-and-dandruff)
+- [Root Touch-Up vs Global Colour: Which You Need and How Often](https://anaplakartandglamsalon.com/blogs/root-touch-up-vs-global-colour)
 
 ## FAQ (SUMMARY)
 
@@ -151,7 +156,7 @@ Anaplak Academy runs hands-on beauty courses at the Maduravoyal salon. Kalpana i
 ## LINKS
 
 - [Home](https://anaplakartandglamsalon.com/): Salon homepage — hero, services showcase, testimonials, blog preview
-- [Services](https://anaplakartandglamsalon.com/services): Catalogue hub for all 13 services
+- [Services](https://anaplakartandglamsalon.com/services): Catalogue hub for all services
 - [Bridal Makeup](https://anaplakartandglamsalon.com/services/bridal-makeup-chennai): Bridal makeup packages from ₹15,000
 - [Engagement Makeup](https://anaplakartandglamsalon.com/services/engagement-makeup-chennai): Engagement makeup from ₹15,000 incl. hairstyling
 - [Party Makeup](https://anaplakartandglamsalon.com/services/party-makeup-chennai): Party/evening makeup at ₹10,000

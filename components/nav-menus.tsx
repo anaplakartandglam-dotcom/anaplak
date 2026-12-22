@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import Image from "next/image"
 import { ArrowRight, Clock, Droplets, GraduationCap, Hand, Scissors, Sparkles } from "lucide-react"
 import { ACADEMY_COURSES, MENU_SECTIONS, SERVICE_GROUPS, type NavBlog, type NavGroup } from "@/data/navigation"
 import { businessInfo, whatsappDeepLink } from "@/data/businessInfo"
 import TrackLink from "@/components/track-link"
+import BlogCover from "@/components/blog/BlogCover"
 
 export type MenuKey = "services" | "academy" | "menu" | "blogs"
 
@@ -178,10 +178,9 @@ export function BlogsPanel({ blogs, onNavigate }: { blogs: NavBlog[] | null; onN
               className="group/blog block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F8C8DC]"
             >
               <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-white/5">
-                <Image
+                <BlogCover
                   src={blog.image}
                   alt=""
-                  fill
                   sizes="260px"
                   className="object-cover transition-transform duration-500 group-hover/blog:scale-105"
                 />
@@ -301,7 +300,7 @@ export function MobileBlogs({ blogs, onNavigate }: { blogs: NavBlog[] | null; on
           <li key={blog.href}>
             <Link href={blog.href} onClick={onNavigate} className="group flex gap-3 rounded-lg p-1 hover:bg-white/[0.04]">
               <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-white/5">
-                <Image src={blog.image} alt="" fill sizes="80px" className="object-cover" />
+                <BlogCover src={blog.image} alt="" sizes="80px" />
               </div>
               <div className="min-w-0">
                 <p className="line-clamp-2 text-[14px] font-semibold leading-snug text-white group-hover:text-[#F8C8DC]">{blog.title}</p>

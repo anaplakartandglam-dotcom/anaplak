@@ -1,5 +1,13 @@
+// Scheduled blogs (data/blogSchedule.ts) go live on the first build on or after their date.
+// Fixed here so the server and browser bundles agree on the same day.
+const BLOG_PUBLISH_DATE =
+  process.env.BLOG_PUBLISH_DATE ||
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date())
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  env: { BLOG_PUBLISH_DATE },
+
   images: {
     qualities: [25, 50, 75, 90],
     localPatterns: [
@@ -173,6 +181,31 @@ const nextConfig = {
       {
         source: '/services/engagement-makeup',
         destination: '/services/engagement-makeup-chennai',
+        permanent: true,
+      },
+      {
+        source: '/services/threading-waxing',
+        destination: '/services/threading-waxing-chennai',
+        permanent: true,
+      },
+      {
+        source: '/services/fashion-editorial-makeup',
+        destination: '/services/fashion-editorial-makeup-chennai',
+        permanent: true,
+      },
+      {
+        source: '/services/bridal-makeup',
+        destination: '/services/bridal-makeup-chennai',
+        permanent: true,
+      },
+      {
+        source: '/services/hair-spa',
+        destination: '/services/hair-spa-chennai',
+        permanent: true,
+      },
+      {
+        source: '/services/anti-aging-treatments',
+        destination: '/services/anti-aging-treatments-chennai',
         permanent: true,
       },
       {

@@ -40,9 +40,18 @@ export default function BlogsPage() {
     return filteredBlogs.slice(start, start + BLOGS_PER_PAGE)
   }, [filteredBlogs, currentPage])
 
+  // Keep the page number in the URL (?page=2) so a refresh or a shared link opens the same page.
   useEffect(() => {
-    setCurrentPage(1)
-  }, [searchQuery, activeCategory, sortBy])
+    const page = Number(new URLSearchParams(window.location.search).get("page"))
+    if (Number.isInteger(page) && page > 1) setCurrentPage(page)
+  }, [])
+
+  useEffect(() => {
+    const url = new URL(window.location.href)
+    if (currentPage > 1) url.searchParams.set("page", String(currentPage))
+    else url.searchParams.delete("page")
+    window.history.replaceState(window.history.state, "", url)
+  }, [currentPage])
 
   useEffect(() => {
     if (currentPage > totalPages) {
@@ -52,10 +61,17 @@ export default function BlogsPage() {
 
   const handleSearch = (query: string) => {
     setSearchQuery(query)
+    setCurrentPage(1)
   }
 
   const handleCategoryFilter = (category: string | null) => {
     setActiveCategory(category)
+    setCurrentPage(1)
+  }
+
+  const handleSortChange = (sort: BlogSort) => {
+    setSortBy(sort)
+    setCurrentPage(1)
   }
 
   const handlePageChange = (page: number) => {
@@ -82,7 +98,7 @@ export default function BlogsPage() {
             categories={categories}
             activeCategory={activeCategory}
             sortBy={sortBy}
-            onSortChange={setSortBy}
+            onSortChange={handleSortChange}
           />
 
           <div ref={listTopRef} className="scroll-mt-28" />

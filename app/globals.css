@@ -396,7 +396,7 @@ html {
 
 /* IN-CONTENT LINKS: theme colour, always underlined */
 .content-link,
-.blog-article p a:not([class*="btn"]):not(.blog-source-button),
+.blog-article p a:not([class*="btn"]),
 .blog-article li a {
   color: #F8C8DC;
   text-decoration: underline;
@@ -406,81 +406,21 @@ html {
 }
 
 .content-link:hover,
-.blog-article p a:not([class*="btn"]):not(.blog-source-button):hover,
+.blog-article p a:not([class*="btn"]):hover,
 .blog-article li a:hover {
   color: #fff;
 }
 
-/* SOURCE BOX: sits under the paragraph it backs up */
-.blog-article .blog-source {
-  margin: -0.25rem 0 1.75rem;
-  padding: 0.85rem 1rem;
-  border-radius: 0.75rem;
-  background: #12231a;
-  border: 2px solid #4f9a6a;
-}
-
-.blog-article .blog-source-item {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem 1rem;
-}
-
-.blog-article .blog-source-item + .blog-source-item {
-  margin-top: 0.75rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid rgba(127, 206, 155, 0.2);
-}
-
-.blog-article p.blog-source-text {
-  flex: 1 1 16rem;
-  margin: 0;
-  font-size: 0.9rem;
+/* SOURCE LINE: small italic note under the paragraph it backs up */
+.blog-article p.blog-source {
+  margin: -0.5rem 0 1.5rem;
+  font-size: 0.85rem;
   line-height: 1.5;
-  color: #d7eadc;
+  color: #9ca3af;
 }
 
-.blog-article .blog-source-label {
-  font-weight: 700;
-  color: #9fd8b2;
-}
-
-.blog-article .blog-source-title {
-  color: #f2fbf4;
-  font-weight: 600;
-}
-
-.blog-article .blog-source-meta {
-  display: block;
-  margin-top: 0.15rem;
-  font-size: 0.78rem;
-  color: #a7cdb4;
-}
-
-.blog-article a.blog-source-button {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  padding: 0.45rem 1rem;
-  border-radius: 9999px;
-  background: #2f7a4a;
-  color: #fff;
-  font-size: 0.82rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background 0.2s;
-}
-
-.blog-article a.blog-source-button:hover {
-  background: #3a8c58;
-  color: #fff;
-}
-
-.blog-article a.blog-source-button:focus-visible {
-  outline: 2px solid #9fd8b2;
-  outline-offset: 2px;
+.blog-article p.blog-source a {
+  color: #d1d5db;
 }
 
 .blog-article h3 {

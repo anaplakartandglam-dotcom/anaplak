@@ -229,7 +229,7 @@ Each title below has search evidence in `priority-services-content-map.md` Part 
 | Planned blog title | Status |
 |---|---|
 | Hair Spa vs Keratin vs Botox: Which One Does Your Hair Need? | ⬜ Not created |
-| Can a Hair Spa Reduce Hair Fall or Dandruff? An Honest Answer | ⬜ Not created |
+| Can a Hair Spa Reduce Hair Fall or Dandruff? An Honest Answer | 🟡 Not deployed (built with photos; copy: `docs/seo/blog-content/hair-spa-for-hair-fall-and-dandruff.md`) |
 | How Often Should You Get a Hair Spa? And How Long It Lasts | ⬜ Not created |
 | What Happens in a Salon Hair Spa? Steps, Time and Aftercare | ⬜ Not created |
 | Hair Spa After Colour, Smoothing or Botox: How Long to Wait | ⬜ Not created |
@@ -263,7 +263,7 @@ Each title below has search evidence in `priority-services-content-map.md` Part 
 #### Hair Styling (13)
 | Planned blog title | Status |
 |---|---|
-| Layer Cut vs Step Cut vs Butterfly Cut: Which Suits Your Hair? | ⬜ Not created |
+| Layer Cut vs Step Cut vs Butterfly Cut: Which Suits Your Hair? | 🟡 Not deployed (built with photos; copy: `docs/seo/blog-content/layer-cut-vs-step-cut-vs-butterfly-cut.md`) |
 | Haircuts for Thin Hair: Does a Layer Cut Add or Remove Volume? | ⬜ Not created |
 | Haircut for Your Face Shape: Round, Oval and Long Faces | ⬜ Not created |
 | How Often Should Women Get a Haircut? A Guide by Hair Length | ⬜ Not created |
@@ -285,7 +285,7 @@ Each title below has search evidence in `priority-services-content-map.md` Part 
 | Global Hair Colour Side Effects: Hair Fall, Dryness and Safety | ⬜ Not created |
 | Does Hair Colour Cause More Grey Hair? Myths and Facts | ⬜ Not created |
 | Why Grey Hair Won't Take Colour, and How Salons Cover It | ⬜ Not created |
-| Root Touch-Up vs Global Colour: Which You Need and How Often | ⬜ Not created |
+| Root Touch-Up vs Global Colour: Which You Need and How Often | 🟡 Not deployed (built with photos; copy: `docs/seo/blog-content/root-touch-up-vs-global-colour.md`) |
 | Ammonia-Free Hair Colour: Is It Safe and Does It Last? ⚠ 6.1 | ⬜ Not created |
 | Henna vs Hair Colour: Which Is Better, and Can You Switch? | ⬜ Not created |
 | Hair Colour for Indian Skin Tones: Shades for Brown, Dusky Skin | ⬜ Not created |
@@ -300,8 +300,8 @@ Each title below has search evidence in `priority-services-content-map.md` Part 
 #### Facials (15)
 | Planned blog title | Status |
 |---|---|
-| Cleanup vs Facial: What's the Difference and Which Do You Need? | ⬜ Not created |
-| Detan vs Facial vs Bleach: Which One Actually Removes Tan? | ⬜ Not created |
+| Cleanup vs Facial: What's the Difference and Which Do You Need? | 🟡 Not deployed (built with photos; copy: `docs/seo/blog-content/cleanup-vs-facial.md`) |
+| Detan vs Facial vs Bleach: Which One Actually Removes Tan? | 🟡 Not deployed (built with photos; copy: `docs/seo/blog-content/detan-vs-facial-vs-bleach.md`) |
 | Does Detan Really Work? Why It Stings and How Often to Do It | ⬜ Not created |
 | Bridal Facial: How Many Days Before the Wedding, and Which One | ⬜ Not created |
 | Facial Before Makeup: How Many Days Before a Function? | ⬜ Not created |

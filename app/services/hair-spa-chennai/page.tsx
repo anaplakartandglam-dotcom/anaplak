@@ -7,7 +7,7 @@ const slug = "hair-spa-chennai"
 
 export const metadata: Metadata = buildServiceMetadata({
     title: "Hair Spa in Chennai, Maduravoyal",
-    description: "Hair spa in Chennai from ₹3,000 at Anaplak, Maduravoyal. Classic, Shea and 3TENX hair spas for dry, frizzy or chemically treated hair, in 30 to 45 minutes.",
+    description: "Hair spa in Chennai from ₹3,000 at Anaplak, Maduravoyal. Classic, Shea and 3TENX hair spas for dry, frizzy or chemically treated hair, in 30 to 60 minutes.",
     image: "/images/services/hair-treatment-chennai.jpg",
     slug,
 })
@@ -20,11 +20,11 @@ export default function Page() {
             data={{
                 ...service,
                 heroTagline: "Hair Spa in Chennai, Maduravoyal",
-                heroIntro: "Deep conditioning for dry, frizzy or chemically treated hair. A classic hair spa is ₹3,000, and the Shea and 3TENX spas start at ₹4,000. Each session takes 30 to 45 minutes.",
+                heroIntro: "Deep conditioning for dry, frizzy or chemically treated hair. A classic hair spa is ₹3,000, and the Shea and 3TENX spas start at ₹4,000. A classic session takes 30 to 45 minutes, and the others take 45 minutes to an hour.",
                 heroCta: "Book a Hair Spa",
                 whoItsFor: "Anyone whose hair feels dry, frizzy, dull or rough, especially after colouring, heat styling or a long stretch of Chennai humidity. It also suits you if your scalp feels tight and you want a slower, massage-led service rather than a treatment that changes the hair structure.",
                 expectedResult: "Softer, smoother and easier-to-manage hair that holds its shape for two to four weeks with the right aftercare. A hair spa is maintenance, not a repair treatment, so hair that is breaking or thinning needs a separate assessment.",
-                pricing: { startingAt: "₹ 3,000", duration: "30 to 45 minutes", note: "Shea and 3TENX hair spa start at ₹4,000", disclaimer: "Final price depends on the hair spa type and hair length." },
+                pricing: { startingAt: "₹ 3,000", duration: "30 to 60 minutes", note: "Shea and 3TENX hair spa start at ₹4,000", disclaimer: "Final price depends on the hair spa type and hair length." },
                 faqs: [
                     { q: "What is included in a hair spa?", a: "The scalp is cleansed, a conditioning mask is applied, and the hair is steamed or wrapped to help absorption. A scalp massage is part of the service. It ends with a rinse and a blow-dry." },
                     { q: "How long does a hair spa take?", a: "A classic hair spa takes about 30 to 45 minutes. Shea and 3TENX hair spas take about 45 minutes to an hour." },

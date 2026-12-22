@@ -8,6 +8,8 @@
  * first so "keratin aftercare" wins over "keratin".
  */
 
+import { isBlogReleased } from "@/data/blogSchedule"
+
 export interface InternalLinkRule {
   pattern: RegExp
   href: string
@@ -18,7 +20,7 @@ const rule = (phrases: string[], href: string): InternalLinkRule => ({
   href,
 })
 
-export const INTERNAL_LINK_RULES: InternalLinkRule[] = [
+const ALL_RULES: InternalLinkRule[] = [
   // Blog guides (specific phrases first)
   rule(["bridal makeup trials?", "makeup trials?"], "/blogs/bridal-makeup-trial-guide"),
   rule(["HD vs airbrush", "airbrush makeup"], "/blogs/hd-vs-airbrush-bridal-makeup"),
@@ -34,6 +36,10 @@ export const INTERNAL_LINK_RULES: InternalLinkRule[] = [
   rule(["dusky skin", "deeper skin tones?"], "/blogs/bridal-makeup-dusky-skin-tones"),
   rule(["damaged hair"], "/blogs/best-hair-treatments-for-damaged-hair"),
   rule(["monsoon"], "/blogs/monsoon-hair-care-tips"),
+  rule(["clean-?ups?"], "/blogs/cleanup-vs-facial"),
+  rule(["de-?tan"], "/blogs/detan-vs-facial-vs-bleach"),
+  rule(["butterfly cuts?", "step cuts?", "layer cuts?"], "/blogs/layer-cut-vs-step-cut-vs-butterfly-cut"),
+  rule(["hair fall"], "/blogs/hair-spa-for-hair-fall-and-dandruff"),
   rule(["saree draping course"], "/academy/saree-draping-course-chennai"),
   rule(["makeup course", "makeup masterclass"], "/academy/makeup-course-chennai"),
   rule(["nail art course"], "/academy/nail-art-course-chennai"),
@@ -63,6 +69,11 @@ export const INTERNAL_LINK_RULES: InternalLinkRule[] = [
   rule(["nail art", "nail extensions?"], "/services/nail-art-extension-chennai"),
   rule(["salon menu", "price list", "full menu"], "/menu"),
 ]
+
+/** Rules for live pages only: a scheduled blog gets no links until it is released. */
+export const INTERNAL_LINK_RULES: InternalLinkRule[] = ALL_RULES.filter(
+  (r) => !r.href.startsWith("/blogs/") || isBlogReleased(r.href.slice("/blogs/".length)),
+)
 
 export interface LinkContext {
   /** Path of the page being rendered, never linked to itself. */

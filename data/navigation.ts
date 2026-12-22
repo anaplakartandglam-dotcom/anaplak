@@ -100,7 +100,7 @@ export const ACADEMY_COURSES: NavCourse[] = [
 export interface NavBlog {
   title: string
   href: string
-  image: string
+  image?: string
   category: string
   date: string
   readTime: string
