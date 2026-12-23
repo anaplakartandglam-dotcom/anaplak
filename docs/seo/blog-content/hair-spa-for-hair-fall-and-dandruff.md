@@ -1,10 +1,10 @@
-# Can a Hair Spa Reduce Hair Fall or Dandruff? An Honest Answer
+# Hair Spa for Hair Fall and Dandruff: What It Can and Can't Fix
 
 ## SEO data
 
 | Field | Value |
 |---|---|
-| Meta title | Can a Hair Spa Reduce Hair Fall or Dandruff? An Honest Answer |
+| Meta title | Hair Spa for Hair Fall and Dandruff: What It Can and Can't Fix |
 | Meta description | Can a hair spa reduce hair fall or dandruff? Learn what it helps, how to tell breakage from hair fall, and when to see a doctor before you book. |
 | Slug | `/blogs/hair-spa-for-hair-fall-and-dandruff` |
 | Canonical URL | https://anaplakartandglamsalon.com/blogs/hair-spa-for-hair-fall-and-dandruff |

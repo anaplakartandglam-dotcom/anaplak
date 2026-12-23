@@ -1,11 +1,11 @@
-# Cleanup vs Facial: What's the Difference and Which Do You Need?
+# Cleanup vs Facial: What Each One Does and Which Your Skin Needs
 
 ## SEO data
 
 | Field | Value |
 |---|---|
-| Meta title | Cleanup vs Facial: What's the Difference and Which Do You Need? |
-| Meta description | Cleanup vs facial: compare the steps, time and price, then see which one suits your skin. Cleanups are ₹2,000 at our salon in Maduravoyal, Chennai. |
+| Meta title | Cleanup vs Facial: What Each One Does and Which Your Skin Needs |
+| Meta description | Cleanup vs facial: a cleanup clears light congestion in 30 to 45 minutes, and a facial adds massage, a mask and skin-specific care. See which you need. |
 | Slug | `/blogs/cleanup-vs-facial` |
 | Canonical URL | https://anaplakartandglamsalon.com/blogs/cleanup-vs-facial |
 | Primary keyword | cleanup vs facial |

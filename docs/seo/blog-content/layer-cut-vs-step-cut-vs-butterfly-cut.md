@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Meta title | Layer Cut vs Step Cut vs Butterfly Cut: Which Suits Your Hair? |
-| Meta description | Layer cut vs step cut vs butterfly cut: how each one looks, who it suits and what to ask for. Women's haircuts start at ₹1,200 at our Chennai salon. |
+| Meta description | Layer cut vs step cut vs butterfly cut: which one suits fine, wavy or thick hair, which flatters your face shape, and exactly what to tell your stylist. |
 | Slug | `/blogs/layer-cut-vs-step-cut-vs-butterfly-cut` |
 | Canonical URL | https://anaplakartandglamsalon.com/blogs/layer-cut-vs-step-cut-vs-butterfly-cut |
 | Primary keyword | layer cut vs step cut |

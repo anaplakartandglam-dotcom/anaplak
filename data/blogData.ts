@@ -2159,8 +2159,8 @@ A: You can, but most brides change the hairstyle and deepen the eyes or lips. Ke
   },
   {
     id: "cleanup-vs-facial",
-    title: "Cleanup vs Facial: What's the Difference and Which Do You Need?",
-    description: "Cleanup vs facial: compare the steps, time and price, then see which one suits your skin. Cleanups are ₹2,000 at our salon in Maduravoyal, Chennai.",
+    title: "Cleanup vs Facial: What Each One Does and Which Your Skin Needs",
+    description: "Cleanup vs facial: a cleanup clears light congestion in 30 to 45 minutes, and a facial adds massage, a mask and skin-specific care. See which you need.",
     tldr: [
       "A cleanup is a shorter, basic service that cleans the skin and clears light congestion.",
       "A facial takes longer and usually adds a massage, a mask and care chosen for your skin.",
@@ -2273,7 +2273,7 @@ A: A Classic Cleanup is ₹2,000 on our menu. Facials range from ₹3,000 to ₹
   {
     id: "detan-vs-facial-vs-bleach",
     title: "Detan vs Facial vs Bleach: Which One Actually Removes Tan?",
-    description: "Detan vs facial vs bleach: see what each one does to a tan, how long it takes and when to skip it. Face and neck detan is ₹1,300 at our Chennai salon.",
+    description: "Detan vs facial vs bleach: detan works best on a recent tan, and bleach mainly lightens facial hair. Learn when to skip each and how to keep a tan away.",
     tldr: [
       "Detan is the most direct choice for a recent tan because it works on the skin's surface.",
       "A facial is better for dull or dry skin, and any effect on a tan is mild.",
@@ -2431,7 +2431,7 @@ A: Face and neck detan is ₹1,300. Other areas start at ₹400, and the full li
   {
     id: "layer-cut-vs-step-cut-vs-butterfly-cut",
     title: "Layer Cut vs Step Cut vs Butterfly Cut: Which Suits Your Hair?",
-    description: "Layer cut vs step cut vs butterfly cut: how each one looks, who it suits and what to ask for. Women's haircuts start at ₹1,200 at our Chennai salon.",
+    description: "Layer cut vs step cut vs butterfly cut: which one suits fine, wavy or thick hair, which flatters your face shape, and exactly what to tell your stylist.",
     tldr: [
       "A layer cut blends softly and is the safest choice for straight or fine hair.",
       "A step cut shows clear levels and works best on wavy, curly or thick hair.",
@@ -2541,7 +2541,7 @@ A: It's ₹1,200, ₹1,500 or ₹1,800, depending on the stylist level. A hair t
   },
   {
     id: "hair-spa-for-hair-fall-and-dandruff",
-    title: "Can a Hair Spa Reduce Hair Fall or Dandruff? An Honest Answer",
+    title: "Hair Spa for Hair Fall and Dandruff: What It Can and Can't Fix",
     description: "Can a hair spa reduce hair fall or dandruff? Learn what it helps, how to tell breakage from hair fall, and when to see a doctor before you book.",
     tldr: [
       "A hair spa won't stop hair fall that starts at the root.",
@@ -2678,8 +2678,8 @@ A: A Classic Hair Spa is ₹3,000. Shea, 3TENX and dandruff treatments start at 
   },
   {
     id: "root-touch-up-vs-global-colour",
-    title: "Root Touch-Up vs Global Colour: Which You Need and How Often",
-    description: "Root touch-up vs global hair colour: compare cover, time, price and how often to book. Root touch-ups start at ₹1,800 at our salon in Chennai.",
+    title: "Root Touch-Up vs Global Colour: Which to Book and How Often",
+    description: "Root touch-up vs global hair colour: when roots alone are enough, when to colour the full length, and why most people need roots redone every 4 to 6 weeks.",
     tldr: [
       "Book a root touch-up when the lengths still look good and only the new growth shows.",
       "Book global colour for a new shade, or when your lengths have faded unevenly.",

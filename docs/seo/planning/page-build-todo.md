@@ -229,7 +229,7 @@ Each title below has search evidence in `priority-services-content-map.md` Part 
 | Planned blog title | Status |
 |---|---|
 | Hair Spa vs Keratin vs Botox: Which One Does Your Hair Need? | ⬜ Not created |
-| Can a Hair Spa Reduce Hair Fall or Dandruff? An Honest Answer | 🟡 Not deployed (built with photos; copy: `docs/seo/blog-content/hair-spa-for-hair-fall-and-dandruff.md`) |
+| Hair Spa for Hair Fall and Dandruff: What It Can and Can't Fix | 🟡 Not deployed (built with photos; copy: `docs/seo/blog-content/hair-spa-for-hair-fall-and-dandruff.md`) |
 | How Often Should You Get a Hair Spa? And How Long It Lasts | ⬜ Not created |
 | What Happens in a Salon Hair Spa? Steps, Time and Aftercare | ⬜ Not created |
 | Hair Spa After Colour, Smoothing or Botox: How Long to Wait | ⬜ Not created |
@@ -285,7 +285,7 @@ Each title below has search evidence in `priority-services-content-map.md` Part 
 | Global Hair Colour Side Effects: Hair Fall, Dryness and Safety | ⬜ Not created |
 | Does Hair Colour Cause More Grey Hair? Myths and Facts | ⬜ Not created |
 | Why Grey Hair Won't Take Colour, and How Salons Cover It | ⬜ Not created |
-| Root Touch-Up vs Global Colour: Which You Need and How Often | 🟡 Not deployed (built with photos; copy: `docs/seo/blog-content/root-touch-up-vs-global-colour.md`) |
+| Root Touch-Up vs Global Colour: Which to Book and How Often | 🟡 Not deployed (built with photos; copy: `docs/seo/blog-content/root-touch-up-vs-global-colour.md`) |
 | Ammonia-Free Hair Colour: Is It Safe and Does It Last? ⚠ 6.1 | ⬜ Not created |
 | Henna vs Hair Colour: Which Is Better, and Can You Switch? | ⬜ Not created |
 | Hair Colour for Indian Skin Tones: Shades for Brown, Dusky Skin | ⬜ Not created |
@@ -300,7 +300,7 @@ Each title below has search evidence in `priority-services-content-map.md` Part 
 #### Facials (15)
 | Planned blog title | Status |
 |---|---|
-| Cleanup vs Facial: What's the Difference and Which Do You Need? | 🟡 Not deployed (built with photos; copy: `docs/seo/blog-content/cleanup-vs-facial.md`) |
+| Cleanup vs Facial: What Each One Does and Which Your Skin Needs | 🟡 Not deployed (built with photos; copy: `docs/seo/blog-content/cleanup-vs-facial.md`) |
 | Detan vs Facial vs Bleach: Which One Actually Removes Tan? | 🟡 Not deployed (built with photos; copy: `docs/seo/blog-content/detan-vs-facial-vs-bleach.md`) |
 | Does Detan Really Work? Why It Stings and How Often to Do It | ⬜ Not created |
 | Bridal Facial: How Many Days Before the Wedding, and Which One | ⬜ Not created |

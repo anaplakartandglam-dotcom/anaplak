@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Meta title | Detan vs Facial vs Bleach: Which One Actually Removes Tan? |
-| Meta description | Detan vs facial vs bleach: see what each one does to a tan, how long it takes and when to skip it. Face and neck detan is ₹1,300 at our Chennai salon. |
+| Meta description | Detan vs facial vs bleach: detan works best on a recent tan, and bleach mainly lightens facial hair. Learn when to skip each and how to keep a tan away. |
 | Slug | `/blogs/detan-vs-facial-vs-bleach` |
 | Canonical URL | https://anaplakartandglamsalon.com/blogs/detan-vs-facial-vs-bleach |
 | Primary keyword | detan vs facial |

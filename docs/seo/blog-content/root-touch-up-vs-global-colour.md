@@ -1,11 +1,11 @@
-# Root Touch-Up vs Global Colour: Which You Need and How Often
+# Root Touch-Up vs Global Colour: Which to Book and How Often
 
 ## SEO data
 
 | Field | Value |
 |---|---|
-| Meta title | Root Touch-Up vs Global Colour: Which You Need and How Often |
-| Meta description | Root touch-up vs global hair colour: compare cover, time, price and how often to book. Root touch-ups start at ₹1,800 at our salon in Chennai. |
+| Meta title | Root Touch-Up vs Global Colour: Which to Book and How Often |
+| Meta description | Root touch-up vs global hair colour: when roots alone are enough, when to colour the full length, and why most people need roots redone every 4 to 6 weeks. |
 | Slug | `/blogs/root-touch-up-vs-global-colour` |
 | Canonical URL | https://anaplakartandglamsalon.com/blogs/root-touch-up-vs-global-colour |
 | Primary keyword | root touch up vs global hair colour |
